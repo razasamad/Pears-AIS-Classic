@@ -11,7 +11,7 @@ Go
 Set QUOTED_IDENTIFIER On
 Go
 /***************************************************************
-Module      : usp_Get_MonthlySalaryPaymentSheet
+Module      : usp_Get_PaidSalaryBalanceSheet
 Created By  : Raza us Samad (raza)
 Created On  : Dec 25, 2011
 Description : get Member info against LoginId
@@ -32,7 +32,10 @@ BEGIN
 			
 	Set	@iEmpID = 0
 
-	Select @iUsingPolicy = [FkPolicyID] From PolicyUsage
+	Select	@iUsingPolicy = PU.[FkPolicyID]
+	From	PolicyUsage PU
+	Where	MONTH(PU.[SalaryMonth]) = MONTH(@rdtSalaryOfMonth)
+	And		YEAR(PU.[SalaryMonth]) = YEAR(@rdtSalaryOfMonth)
 
 	If(@iUsingPolicy is Null)
 		Select	@iUsingPolicy = Policy.[PkSalaryPaymentPolicyID] From SalaryPaymentPolicy Policy
@@ -58,24 +61,28 @@ BEGIN
 				And		YEAR(OpSal.[SalaryOfMonth]) = YEAR(@rdtSalaryOfMonth)
 				Group by OpSal.[FkOperatorID]
 			) [tmp]
-
+			
 	;With CTE
 	As
 	(
 		Select	Top(10000) 
 				Paid.[SalaryPaymentDate],
-				Paid.[SalaryOfMonth],
+				@rdtSalaryOfMonth SalaryOfMonth,
 				Emp.[PkEmployeeID] EmpID,
 				Emp.[EmployeeName],			
-				Sal.[TotalSalary] TotalSalary,
+				ISNULL(Sal.[TotalSalary], 0) TotalSalary,
 				ISNULL(Paid.[PaidSalaryAmount], 0) PaidSalary,
-				Paid.[TotalBalance] BalanceSalary
+				ISNULL(Paid.[TotalBalance], 0) BalanceSalary
 				
-		From	SalaryPayment Paid
-		Left Join #TotalSalary Sal On Sal.[EmpID] = Paid.[FkEmployeeID]
-		Inner Join Employee Emp On Emp.[PkEmployeeID] = Paid.[FkEmployeeID]
-		Where	YEAR(Paid.[SalaryOfMonth]) = YEAR(@rdtSalaryOfMonth)
-		And		MONTH(Paid.[SalaryOfMonth]) = MONTH(@rdtSalaryOfMonth)
+		From	Employee Emp
+		Left Join #TotalSalary Sal On Sal.[EmpID] = Emp.[PkEmployeeID]
+		Left Join 
+				(
+					Select	* From SalaryPayment
+					Where	YEAR([SalaryOfMonth]) = YEAR(@rdtSalaryOfMonth)
+					And		MONTH([SalaryOfMonth]) = MONTH(@rdtSalaryOfMonth)
+				)[Paid]
+				On	Paid.[FkEmployeeID] = Emp.[PkEmployeeID]
 		Order By Emp.EmployeeName, Paid.TotalBalance Desc
 	)
 

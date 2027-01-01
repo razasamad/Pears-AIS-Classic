@@ -9,7 +9,7 @@ Go
 Set QUOTED_IDENTIFIER On
 Go
 /***************************************************************
-Module      : usp_Get_Member
+Module      : vwOrderPrint
 Created By  : Raza us Samad (raza)
 Created On  : Dec 25, 2011
 Description : get Member info against LoginId

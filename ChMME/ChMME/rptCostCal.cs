@@ -30,7 +30,6 @@ namespace ChMME
 
         private void rptCostCal_Load(object sender, EventArgs e)
         {
-            vwCostCalculationPrintTableAdapter.Fill(dsCostCalculationReport.vwCostCalculationPrint);
             WindowState = FormWindowState.Maximized;
             dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
             dtpkrToDate.Text = DateTime.Now.ToString();

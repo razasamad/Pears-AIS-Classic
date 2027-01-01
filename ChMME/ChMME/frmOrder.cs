@@ -10,6 +10,14 @@ namespace ChMME
 {
     public partial class frmOrder : Form
     {
+        #region Variables
+        double cpr;
+        double cpy;
+        double totalCost;
+        int totalRounds;
+        int designCount;
+        #endregion
+
         public frmOrder()
         {
             InitializeComponent();
@@ -65,30 +73,9 @@ namespace ChMME
                 TrimAllTextboxes();
                 Order order = new Order();
 
-                // cost per yard
-                int qty = int.Parse(stitchQuantityTextBox.Text);
-                double rate = double.Parse(costPerMStitchesTextBox.Text);
-                double cpy = Convert.ToDouble((qty / 1000) * rate) * 2.77;
+                order.DesignDescription = HelperFunction.SetDesignDescription(out designCount, frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
 
-                // cost per round (1 round = 7.5 yards)                
-                double cpr = cpy * 7.5;
-
-                // total rounds (fabric length / 7.5 yards)
-                double fabLen = 0;
-                double.TryParse(fabricLengthTextBox.Text, out fabLen);
-                int totalRounds = Convert.ToInt32(fabLen / 7.5);
-
-                // total cost (per fabric length) (cpr * fabric length)
-                double totalCost = cpr * totalRounds;
-
-                cpr = HelperFunction.GetUpto2Decimals(cpr);
-                cpy = HelperFunction.GetUpto2Decimals(cpy);
-                totalCost = HelperFunction.GetUpto2Decimals(totalCost);
-
-                costPerRoundTextBox.Text = cpr.ToString();
-                costPerYardTextBox.Text = cpy.ToString();
-                orderCostTextBox.Text = totalCost.ToString();
-                totalRoundsTextBox.Text = totalRounds.ToString();
+                SetOrder();
 
                 // save value for DB
                 order.CostPerMStitches = HelperFunction.GetUpto2Decimals(Convert.ToDouble(costPerMStitchesTextBox.Text));
@@ -108,7 +95,6 @@ namespace ChMME
                 order.CostPerRound = cpr;
                 order.CostPerYard = cpy;
 
-                order.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
 
                 using (TransactionScope tran = new TransactionScope())
                 {
@@ -117,6 +103,11 @@ namespace ChMME
 
                     tran.Complete();
                 }
+
+                costPerRoundTextBox.Text = cpr.ToString();
+                costPerYardTextBox.Text = cpy.ToString();
+                orderCostTextBox.Text = totalCost.ToString();
+                totalRoundsTextBox.Text = totalRounds.ToString();
 
                 SetButtonsEnable(add: true, search: true);
             }
@@ -176,8 +167,8 @@ namespace ChMME
                 orderBindingSource.Position = grdSearch.SelectedRows[0].Index;
 
                 // set design description boxes
-                HelperFunction.GetDesignDescription((orderBindingSource.Current as DataRowView).Row["DesignDescription"].ToString(),
-                    frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+                //HelperFunction.GetDesignDescription((orderBindingSource.Current as DataRowView).Row["DesignDescription"].ToString(),
+                //    frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
 
                 SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
                 SetButtonsEnable(true, true, false, true);
@@ -186,6 +177,29 @@ namespace ChMME
         #endregion
 
         #region Method
+        private void SetOrder()
+        {
+            // cost per yard
+            int qty = int.Parse(stitchQuantityTextBox.Text);
+            double rate = double.Parse(costPerMStitchesTextBox.Text);
+            cpy = Convert.ToDouble((qty / 1000) * rate) * 2.77;
+
+            // cost per round (1 round = 7.5 yards)                
+            cpr = cpy * 7.5;
+
+            // total rounds (fabric length / 7.5 yards * fabric len * design count)
+            double fabLen = 0;
+            double.TryParse(fabricLengthTextBox.Text, out fabLen);
+            totalRounds = Convert.ToInt32(Math.Floor(fabLen / 7.5) * designCount);
+
+            // total cost (cpy * fabric length * design count)
+            totalCost = cpy * fabLen * designCount;
+
+            cpr = HelperFunction.GetUpto2Decimals(cpr);
+            cpy = HelperFunction.GetUpto2Decimals(cpy);
+            totalCost = HelperFunction.GetUpto2Decimals(totalCost);
+        }
+
         private void TrimAllTextboxes()
         {
             costPerMStitchesTextBox.Text = costPerMStitchesTextBox.Text.Trim();

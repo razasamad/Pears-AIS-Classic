@@ -88,6 +88,10 @@
           <DataField>TotalYardsPrint</DataField>
           <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
+        <Field Name="CompletedProductionCost">
+          <DataField>CompletedProductionCost</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
       </Fields>
       <Query>
         <DataSourceName>dsProductionReport</DataSourceName>
@@ -109,7 +113,7 @@
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
-              <Width>0.75in</Width>
+              <Width>0.62035in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.47917in</Width>
@@ -121,7 +125,7 @@
               <Width>0.47917in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.83333in</Width>
+              <Width>0.81953in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.63542in</Width>
@@ -136,34 +140,37 @@
               <Width>0.41667in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.42708in</Width>
+              <Width>0.36507in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.65625in</Width>
+              <Width>0.61065in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.6875in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.72917in</Width>
+              <Width>0.6409in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.61458in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.63542in</Width>
+              <Width>0.57768in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.61458in</Width>
+              <Width>0.55518in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.59375in</Width>
+              <Width>0.55924in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.38542in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.375in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>0.73814in</Width>
             </TablixColumn>
           </TablixColumns>
           <TablixRows>
@@ -521,7 +528,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>H-Off</Value>
+                              <Value>Off.</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
                                 <FontSize>9pt</FontSize>
@@ -878,6 +885,44 @@
                         </Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>Textbox37</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>#949ca4</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>#7c8692</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox8">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Earned</Value>
+                              <Style>
+                                <FontFamily>Segoe UI</FontFamily>
+                                <FontSize>9pt</FontSize>
+                                <FontWeight>Bold</FontWeight>
+                                <Color>White</Color>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox8</rd:DefaultName>
                       <Style>
                         <Border>
                           <Color>#949ca4</Color>
@@ -1543,6 +1588,40 @@
                     </Textbox>
                   </CellContents>
                 </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="CompletedProductionCost">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!CompletedProductionCost.Value</Value>
+                              <Style>
+                                <FontFamily>Segoe UI</FontFamily>
+                                <FontSize>8pt</FontSize>
+                                <Color>#4d4d4d</Color>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>CompletedProductionCost</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>#e5e5e5</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
               </TablixCells>
             </TablixRow>
             <TablixRow>
@@ -1560,7 +1639,7 @@
                               <Value>Grand Total :</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1594,17 +1673,17 @@
                 <TablixCell />
                 <TablixCell>
                   <CellContents>
-                    <Textbox Name="Textbox49">
+                    <Textbox Name="Textbox14">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
                       <Paragraphs>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Sum(Fields!HeadOff.Value)</Value>
+                              <Value />
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1613,7 +1692,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox49</rd:DefaultName>
+                      <rd:DefaultName>Textbox14</rd:DefaultName>
                       <Style>
                         <Border>
                           <Color>#e5e5e5</Color>
@@ -1639,7 +1718,7 @@
                               <Value />
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1676,7 +1755,7 @@
                               <Value>=Sum(Fields!DesignStitch.Value)</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1711,7 +1790,7 @@
                               <Value />
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1746,7 +1825,7 @@
                               <Value>=Sum(Fields!PreviousStitch.Value)</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1781,7 +1860,7 @@
                               <Value>=Sum(Fields!CurrentStitch.Value)</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1816,7 +1895,7 @@
                               <Value>=Sum(Fields!TotalStitch.Value)</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1851,7 +1930,7 @@
                               <Value>=Sum(Fields!CompletedNumberOfRounds.Value)</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1886,7 +1965,7 @@
                               <Value>=Sum(Fields!TotalYardsPrint.Value)</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                                 <Color>#4d4d4d</Color>
                               </Style>
@@ -1896,6 +1975,41 @@
                         </Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>Textbox58</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>#e5e5e5</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox12">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Sum(Fields!CompletedProductionCost.Value)</Value>
+                              <Style>
+                                <FontFamily>Segoe UI</FontFamily>
+                                <FontSize>8pt</FontSize>
+                                <FontWeight>Bold</FontWeight>
+                                <Color>#4d4d4d</Color>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox12</rd:DefaultName>
                       <Style>
                         <Border>
                           <Color>#e5e5e5</Color>
@@ -1934,6 +2048,7 @@
             <TablixMember />
             <TablixMember />
             <TablixMember />
+            <TablixMember />
           </TablixMembers>
         </TablixColumnHierarchy>
         <TablixRowHierarchy>
@@ -1951,9 +2066,9 @@
         </TablixRowHierarchy>
         <DataSetName>dsProductionReport</DataSetName>
         <Top>0.41319in</Top>
-        <Left>0.31896in</Left>
+        <Left>0.15124in</Left>
         <Height>0.75in</Height>
-        <Width>11.0521in</Width>
+        <Width>11.29925in</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -1967,7 +2082,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>Date</Value>
+                <Value>Date </Value>
                 <Style>
                   <FontStyle>Normal</FontStyle>
                   <FontSize>8pt</FontSize>
@@ -1977,7 +2092,7 @@
                 </Style>
               </TextRun>
               <TextRun>
-                <Value EvaluationMode="Constant"> = Production Date, </Value>
+                <Value EvaluationMode="Constant">= Production Date, </Value>
                 <Style>
                   <FontStyle>Normal</FontStyle>
                   <FontSize>8pt</FontSize>
@@ -2072,7 +2187,7 @@
                 </Style>
               </TextRun>
               <TextRun>
-                <Value>H-Off</Value>
+                <Value>Off.</Value>
                 <Style>
                   <FontSize>8pt</FontSize>
                   <FontWeight>Bold</FontWeight>
@@ -2114,6 +2229,13 @@
                   <Color>#000000</Color>
                 </Style>
               </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Left</TextAlign>
+            </Style>
+          </Paragraph>
+          <Paragraph>
+            <TextRuns>
               <TextRun>
                 <Value>D-Name</Value>
                 <Style>
@@ -2281,9 +2403,9 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox31</rd:DefaultName>
-        <Left>0.50646in</Left>
+        <Left>0.46568in</Left>
         <Height>0.34375in</Height>
-        <Width>10.67709in</Width>
+        <Width>10.75864in</Width>
         <ZIndex>1</ZIndex>
         <Style>
           <Border>

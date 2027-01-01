@@ -35,10 +35,9 @@
             this.btnFind = new System.Windows.Forms.Button();
             this.lblNoRecord = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
+            this.invoiceTextBox = new System.Windows.Forms.TextBox();
             this.tsStandardBar = new System.Windows.Forms.ToolStrip();
             this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
-            this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
-            this.invoiceTextBox = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.grdSearchResult)).BeginInit();
             this.panel1.SuspendLayout();
             this.tsStandardBar.SuspendLayout();
@@ -127,6 +126,16 @@
             this.label7.Text = "Invoice #";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // invoiceTextBox
+            // 
+            this.invoiceTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.invoiceTextBox.BackColor = System.Drawing.Color.Khaki;
+            this.invoiceTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.invoiceTextBox.Location = new System.Drawing.Point(173, 18);
+            this.invoiceTextBox.Name = "invoiceTextBox";
+            this.invoiceTextBox.Size = new System.Drawing.Size(107, 22);
+            this.invoiceTextBox.TabIndex = 11;
+            // 
             // tsStandardBar
             // 
             this.tsStandardBar.BackColor = System.Drawing.Color.Transparent;
@@ -134,8 +143,7 @@
             this.tsStandardBar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.tsStandardBar.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.tsStandardBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tslblFormName,
-            this.tsbtnClear});
+            this.tslblFormName});
             this.tsStandardBar.Location = new System.Drawing.Point(0, 0);
             this.tsStandardBar.Name = "tsStandardBar";
             this.tsStandardBar.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
@@ -152,25 +160,6 @@
             this.tslblFormName.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
             this.tslblFormName.Size = new System.Drawing.Size(352, 28);
             this.tslblFormName.Text = "Receiving Payment Balance Sheet";
-            // 
-            // tsbtnClear
-            // 
-            this.tsbtnClear.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.tsbtnClear.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.tsbtnClear.Name = "tsbtnClear";
-            this.tsbtnClear.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
-            this.tsbtnClear.Size = new System.Drawing.Size(24, 28);
-            this.tsbtnClear.Text = "&Clear";
-            // 
-            // invoiceTextBox
-            // 
-            this.invoiceTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.invoiceTextBox.BackColor = System.Drawing.Color.Khaki;
-            this.invoiceTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.invoiceTextBox.Location = new System.Drawing.Point(173, 18);
-            this.invoiceTextBox.Name = "invoiceTextBox";
-            this.invoiceTextBox.Size = new System.Drawing.Size(107, 22);
-            this.invoiceTextBox.TabIndex = 11;
             // 
             // frmReceivingBalanceSheet
             // 
@@ -203,7 +192,6 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.ToolStrip tsStandardBar;
         private System.Windows.Forms.ToolStripLabel tslblFormName;
-        private System.Windows.Forms.ToolStripButton tsbtnClear;
         private System.Windows.Forms.TextBox invoiceTextBox;
 
     }

@@ -29,58 +29,278 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.Label consumedSequenceQtyLabel;
+            System.Windows.Forms.Label consumedZariQtyLabel;
+            System.Windows.Forms.Label consumedThreadQtyLabel;
+            System.Windows.Forms.Label consumedSequenceCostLabel;
+            System.Windows.Forms.Label consumedThreadCostLabel;
+            System.Windows.Forms.Label consumedZariCostLabel;
+            System.Windows.Forms.Label sequencePurchasePriceLabel;
+            System.Windows.Forms.Label zariPurchasePriceLabel;
+            System.Windows.Forms.Label threadPurchasePriceLabel;
+            System.Windows.Forms.Label totalStitchLabel;
+            System.Windows.Forms.Label productionDateLabel;
+            System.Windows.Forms.Label zariQtyLabel;
+            System.Windows.Forms.Label designNameLabel;
+            System.Windows.Forms.Label sequenceQtyLabel;
+            System.Windows.Forms.Label stitchQuantityLabel;
+            System.Windows.Forms.Label designNumberLabel;
+            System.Windows.Forms.Label machineNumberLabel;
+            System.Windows.Forms.Label threadQtyLabel;
+            System.Windows.Forms.Label headOffLabel;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmCostCalculation));
             this.tsStandardBar = new System.Windows.Forms.ToolStrip();
             this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
-            this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.textBox8 = new System.Windows.Forms.TextBox();
-            this.vwCostCalculationBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.dsCostCalculationScreen = new ChMME.dsCostCalculationScreen();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.label13 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.consumedZariQtyTextBox = new System.Windows.Forms.TextBox();
+            this.costCalculationPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.consumedSequenceQtyTextBox = new System.Windows.Forms.TextBox();
+            this.consumedThreadQtyTextBox = new System.Windows.Forms.TextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.textBox12 = new System.Windows.Forms.TextBox();
-            this.textBox13 = new System.Windows.Forms.TextBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.textBox7 = new System.Windows.Forms.TextBox();
-            this.textBox11 = new System.Windows.Forms.TextBox();
+            this.consumedSequenceCostTextBox = new System.Windows.Forms.TextBox();
+            this.consumedZariCostTextBox = new System.Windows.Forms.TextBox();
+            this.consumedThreadCostTextBox = new System.Windows.Forms.TextBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.zariPurchasePriceTextBox = new System.Windows.Forms.TextBox();
+            this.threadPurchasePriceTextBox = new System.Windows.Forms.TextBox();
+            this.sequencePurchasePriceTextBox = new System.Windows.Forms.TextBox();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.totalStitchTextBox = new System.Windows.Forms.TextBox();
+            this.productionDateTextBox = new System.Windows.Forms.TextBox();
+            this.zariQtyTextBox = new System.Windows.Forms.TextBox();
+            this.designNameTextBox = new System.Windows.Forms.TextBox();
+            this.sequenceQtyTextBox = new System.Windows.Forms.TextBox();
+            this.machineNumberTextBox = new System.Windows.Forms.TextBox();
+            this.stitchQuantityTextBox = new System.Windows.Forms.TextBox();
+            this.designNumberTextBox = new System.Windows.Forms.TextBox();
+            this.threadQtyTextBox = new System.Windows.Forms.TextBox();
+            this.headOffTextBox = new System.Windows.Forms.TextBox();
             this.btnFind = new System.Windows.Forms.Button();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.textBox10 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.textBox14 = new System.Windows.Forms.TextBox();
-            this.textBox16 = new System.Windows.Forms.TextBox();
-            this.textBox9 = new System.Windows.Forms.TextBox();
-            this.label16 = new System.Windows.Forms.Label();
-            this.textBox15 = new System.Windows.Forms.TextBox();
-            this.label17 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             this.productionTextBox = new System.Windows.Forms.TextBox();
             this.lblNoRecord = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
+            consumedSequenceQtyLabel = new System.Windows.Forms.Label();
+            consumedZariQtyLabel = new System.Windows.Forms.Label();
+            consumedThreadQtyLabel = new System.Windows.Forms.Label();
+            consumedSequenceCostLabel = new System.Windows.Forms.Label();
+            consumedThreadCostLabel = new System.Windows.Forms.Label();
+            consumedZariCostLabel = new System.Windows.Forms.Label();
+            sequencePurchasePriceLabel = new System.Windows.Forms.Label();
+            zariPurchasePriceLabel = new System.Windows.Forms.Label();
+            threadPurchasePriceLabel = new System.Windows.Forms.Label();
+            totalStitchLabel = new System.Windows.Forms.Label();
+            productionDateLabel = new System.Windows.Forms.Label();
+            zariQtyLabel = new System.Windows.Forms.Label();
+            designNameLabel = new System.Windows.Forms.Label();
+            sequenceQtyLabel = new System.Windows.Forms.Label();
+            stitchQuantityLabel = new System.Windows.Forms.Label();
+            designNumberLabel = new System.Windows.Forms.Label();
+            machineNumberLabel = new System.Windows.Forms.Label();
+            threadQtyLabel = new System.Windows.Forms.Label();
+            headOffLabel = new System.Windows.Forms.Label();
             this.tsStandardBar.SuspendLayout();
             this.panel1.SuspendLayout();
-            this.groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.vwCostCalculationBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsCostCalculationScreen)).BeginInit();
+            this.groupBox4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.costCalculationPrintBindingSource)).BeginInit();
             this.groupBox1.SuspendLayout();
+            this.groupBox2.SuspendLayout();
+            this.groupBox3.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // consumedSequenceQtyLabel
+            // 
+            consumedSequenceQtyLabel.Location = new System.Drawing.Point(55, 25);
+            consumedSequenceQtyLabel.Name = "consumedSequenceQtyLabel";
+            consumedSequenceQtyLabel.Size = new System.Drawing.Size(96, 16);
+            consumedSequenceQtyLabel.TabIndex = 74;
+            consumedSequenceQtyLabel.Text = "Sequence Qty:";
+            consumedSequenceQtyLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // consumedZariQtyLabel
+            // 
+            consumedZariQtyLabel.Location = new System.Drawing.Point(94, 52);
+            consumedZariQtyLabel.Name = "consumedZariQtyLabel";
+            consumedZariQtyLabel.Size = new System.Drawing.Size(57, 16);
+            consumedZariQtyLabel.TabIndex = 82;
+            consumedZariQtyLabel.Text = "Zari Qty:";
+            consumedZariQtyLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // consumedThreadQtyLabel
+            // 
+            consumedThreadQtyLabel.Location = new System.Drawing.Point(454, 25);
+            consumedThreadQtyLabel.Name = "consumedThreadQtyLabel";
+            consumedThreadQtyLabel.Size = new System.Drawing.Size(78, 16);
+            consumedThreadQtyLabel.TabIndex = 78;
+            consumedThreadQtyLabel.Text = "Thread Qty:";
+            consumedThreadQtyLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // consumedSequenceCostLabel
+            // 
+            consumedSequenceCostLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            consumedSequenceCostLabel.Location = new System.Drawing.Point(48, 28);
+            consumedSequenceCostLabel.Name = "consumedSequenceCostLabel";
+            consumedSequenceCostLabel.Size = new System.Drawing.Size(103, 16);
+            consumedSequenceCostLabel.TabIndex = 72;
+            consumedSequenceCostLabel.Text = "Sequence Cost:";
+            consumedSequenceCostLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // consumedThreadCostLabel
+            // 
+            consumedThreadCostLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            consumedThreadCostLabel.Location = new System.Drawing.Point(447, 28);
+            consumedThreadCostLabel.Name = "consumedThreadCostLabel";
+            consumedThreadCostLabel.Size = new System.Drawing.Size(85, 16);
+            consumedThreadCostLabel.TabIndex = 76;
+            consumedThreadCostLabel.Text = "Thread Cost:";
+            consumedThreadCostLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // consumedZariCostLabel
+            // 
+            consumedZariCostLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            consumedZariCostLabel.Location = new System.Drawing.Point(87, 58);
+            consumedZariCostLabel.Name = "consumedZariCostLabel";
+            consumedZariCostLabel.Size = new System.Drawing.Size(64, 16);
+            consumedZariCostLabel.TabIndex = 80;
+            consumedZariCostLabel.Text = "Zari Cost:";
+            consumedZariCostLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // sequencePurchasePriceLabel
+            // 
+            sequencePurchasePriceLabel.Location = new System.Drawing.Point(44, 25);
+            sequencePurchasePriceLabel.Name = "sequencePurchasePriceLabel";
+            sequencePurchasePriceLabel.Size = new System.Drawing.Size(107, 16);
+            sequencePurchasePriceLabel.TabIndex = 96;
+            sequencePurchasePriceLabel.Text = "Sequence Price:";
+            sequencePurchasePriceLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // zariPurchasePriceLabel
+            // 
+            zariPurchasePriceLabel.Location = new System.Drawing.Point(83, 55);
+            zariPurchasePriceLabel.Name = "zariPurchasePriceLabel";
+            zariPurchasePriceLabel.Size = new System.Drawing.Size(68, 16);
+            zariPurchasePriceLabel.TabIndex = 108;
+            zariPurchasePriceLabel.Text = "Zari Price:";
+            zariPurchasePriceLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // threadPurchasePriceLabel
+            // 
+            threadPurchasePriceLabel.Location = new System.Drawing.Point(443, 25);
+            threadPurchasePriceLabel.Name = "threadPurchasePriceLabel";
+            threadPurchasePriceLabel.Size = new System.Drawing.Size(89, 16);
+            threadPurchasePriceLabel.TabIndex = 102;
+            threadPurchasePriceLabel.Text = "Thread Price:";
+            threadPurchasePriceLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // totalStitchLabel
+            // 
+            totalStitchLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            totalStitchLabel.BackColor = System.Drawing.Color.White;
+            totalStitchLabel.Location = new System.Drawing.Point(455, 31);
+            totalStitchLabel.Name = "totalStitchLabel";
+            totalStitchLabel.Size = new System.Drawing.Size(77, 16);
+            totalStitchLabel.TabIndex = 106;
+            totalStitchLabel.Text = "Total Stitch:";
+            totalStitchLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // productionDateLabel
+            // 
+            productionDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            productionDateLabel.BackColor = System.Drawing.Color.White;
+            productionDateLabel.Location = new System.Drawing.Point(44, 31);
+            productionDateLabel.Name = "productionDateLabel";
+            productionDateLabel.Size = new System.Drawing.Size(107, 16);
+            productionDateLabel.TabIndex = 92;
+            productionDateLabel.Text = "Production Date:";
+            productionDateLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // zariQtyLabel
+            // 
+            zariQtyLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            zariQtyLabel.BackColor = System.Drawing.Color.White;
+            zariQtyLabel.Location = new System.Drawing.Point(475, 144);
+            zariQtyLabel.Name = "zariQtyLabel";
+            zariQtyLabel.Size = new System.Drawing.Size(57, 16);
+            zariQtyLabel.TabIndex = 110;
+            zariQtyLabel.Text = "Zari Qty:";
+            zariQtyLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // designNameLabel
+            // 
+            designNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            designNameLabel.BackColor = System.Drawing.Color.White;
+            designNameLabel.Location = new System.Drawing.Point(57, 66);
+            designNameLabel.Name = "designNameLabel";
+            designNameLabel.Size = new System.Drawing.Size(94, 16);
+            designNameLabel.TabIndex = 84;
+            designNameLabel.Text = "Design Name:";
+            designNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // sequenceQtyLabel
+            // 
+            sequenceQtyLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            sequenceQtyLabel.BackColor = System.Drawing.Color.White;
+            sequenceQtyLabel.Location = new System.Drawing.Point(436, 118);
+            sequenceQtyLabel.Name = "sequenceQtyLabel";
+            sequenceQtyLabel.Size = new System.Drawing.Size(96, 16);
+            sequenceQtyLabel.TabIndex = 98;
+            sequenceQtyLabel.Text = "Sequence Qty:";
+            sequenceQtyLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // stitchQuantityLabel
+            // 
+            stitchQuantityLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            stitchQuantityLabel.BackColor = System.Drawing.Color.White;
+            stitchQuantityLabel.Location = new System.Drawing.Point(438, 66);
+            stitchQuantityLabel.Name = "stitchQuantityLabel";
+            stitchQuantityLabel.Size = new System.Drawing.Size(94, 16);
+            stitchQuantityLabel.TabIndex = 100;
+            stitchQuantityLabel.Text = "Stitch Quantity:";
+            stitchQuantityLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // designNumberLabel
+            // 
+            designNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            designNumberLabel.BackColor = System.Drawing.Color.White;
+            designNumberLabel.Location = new System.Drawing.Point(46, 92);
+            designNumberLabel.Name = "designNumberLabel";
+            designNumberLabel.Size = new System.Drawing.Size(105, 16);
+            designNumberLabel.TabIndex = 86;
+            designNumberLabel.Text = "Design Number:";
+            designNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // machineNumberLabel
+            // 
+            machineNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            machineNumberLabel.BackColor = System.Drawing.Color.White;
+            machineNumberLabel.Location = new System.Drawing.Point(38, 144);
+            machineNumberLabel.Name = "machineNumberLabel";
+            machineNumberLabel.Size = new System.Drawing.Size(113, 16);
+            machineNumberLabel.TabIndex = 90;
+            machineNumberLabel.Text = "Machine Number:";
+            machineNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // threadQtyLabel
+            // 
+            threadQtyLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            threadQtyLabel.BackColor = System.Drawing.Color.White;
+            threadQtyLabel.Location = new System.Drawing.Point(454, 92);
+            threadQtyLabel.Name = "threadQtyLabel";
+            threadQtyLabel.Size = new System.Drawing.Size(78, 16);
+            threadQtyLabel.TabIndex = 104;
+            threadQtyLabel.Text = "Thread Qty:";
+            threadQtyLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // headOffLabel
+            // 
+            headOffLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            headOffLabel.BackColor = System.Drawing.Color.White;
+            headOffLabel.Location = new System.Drawing.Point(87, 118);
+            headOffLabel.Name = "headOffLabel";
+            headOffLabel.Size = new System.Drawing.Size(64, 16);
+            headOffLabel.TabIndex = 88;
+            headOffLabel.Text = "Head Off:";
+            headOffLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // tsStandardBar
             // 
@@ -89,8 +309,7 @@
             this.tsStandardBar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.tsStandardBar.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.tsStandardBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tslblFormName,
-            this.tsbtnClear});
+            this.tslblFormName});
             this.tsStandardBar.Location = new System.Drawing.Point(0, 0);
             this.tsStandardBar.Name = "tsStandardBar";
             this.tsStandardBar.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
@@ -108,251 +327,335 @@
             this.tslblFormName.Size = new System.Drawing.Size(183, 28);
             this.tslblFormName.Text = "Production Cost";
             // 
-            // tsbtnClear
-            // 
-            this.tsbtnClear.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.tsbtnClear.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.tsbtnClear.Name = "tsbtnClear";
-            this.tsbtnClear.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
-            this.tsbtnClear.Size = new System.Drawing.Size(24, 28);
-            this.tsbtnClear.Text = "&Clear";
-            // 
             // panel1
             // 
             this.panel1.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.panel1.Controls.Add(this.groupBox2);
+            this.panel1.Controls.Add(this.groupBox4);
             this.panel1.Controls.Add(this.groupBox1);
+            this.panel1.Controls.Add(this.groupBox2);
+            this.panel1.Controls.Add(this.groupBox3);
             this.panel1.Controls.Add(this.btnFind);
-            this.panel1.Controls.Add(this.textBox6);
-            this.panel1.Controls.Add(this.label6);
-            this.panel1.Controls.Add(this.textBox5);
-            this.panel1.Controls.Add(this.label5);
-            this.panel1.Controls.Add(this.textBox10);
-            this.panel1.Controls.Add(this.textBox4);
-            this.panel1.Controls.Add(this.label10);
-            this.panel1.Controls.Add(this.label4);
-            this.panel1.Controls.Add(this.textBox14);
-            this.panel1.Controls.Add(this.textBox16);
-            this.panel1.Controls.Add(this.textBox9);
-            this.panel1.Controls.Add(this.label16);
-            this.panel1.Controls.Add(this.textBox15);
-            this.panel1.Controls.Add(this.label17);
-            this.panel1.Controls.Add(this.textBox3);
-            this.panel1.Controls.Add(this.label9);
-            this.panel1.Controls.Add(this.label3);
             this.panel1.Controls.Add(this.productionTextBox);
             this.panel1.Controls.Add(this.lblNoRecord);
             this.panel1.Controls.Add(this.label7);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(92, 43);
+            this.panel1.Location = new System.Drawing.Point(92, 39);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(825, 481);
-            this.panel1.TabIndex = 49;
+            this.panel1.TabIndex = 0;
             // 
-            // groupBox2
+            // groupBox4
             // 
-            this.groupBox2.Controls.Add(this.textBox8);
-            this.groupBox2.Controls.Add(this.label2);
-            this.groupBox2.Controls.Add(this.label8);
-            this.groupBox2.Controls.Add(this.textBox2);
-            this.groupBox2.Controls.Add(this.label13);
-            this.groupBox2.Controls.Add(this.textBox1);
-            this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(65, 246);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(10);
-            this.groupBox2.Size = new System.Drawing.Size(706, 102);
-            this.groupBox2.TabIndex = 61;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Purchase Rate";
+            this.groupBox4.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.groupBox4.Controls.Add(consumedSequenceQtyLabel);
+            this.groupBox4.Controls.Add(this.consumedZariQtyTextBox);
+            this.groupBox4.Controls.Add(consumedZariQtyLabel);
+            this.groupBox4.Controls.Add(this.consumedSequenceQtyTextBox);
+            this.groupBox4.Controls.Add(this.consumedThreadQtyTextBox);
+            this.groupBox4.Controls.Add(consumedThreadQtyLabel);
+            this.groupBox4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox4.Location = new System.Drawing.Point(59, 209);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Padding = new System.Windows.Forms.Padding(10);
+            this.groupBox4.Size = new System.Drawing.Size(706, 81);
+            this.groupBox4.TabIndex = 75;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "Consumed Quantity";
             // 
-            // textBox8
+            // consumedZariQtyTextBox
             // 
-            this.textBox8.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox8.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "ConePurchasePrice", true));
-            this.textBox8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox8.Location = new System.Drawing.Point(169, 28);
-            this.textBox8.Name = "textBox8";
-            this.textBox8.ReadOnly = true;
-            this.textBox8.Size = new System.Drawing.Size(167, 22);
-            this.textBox8.TabIndex = 4;
+            this.consumedZariQtyTextBox.BackColor = System.Drawing.Color.White;
+            this.consumedZariQtyTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.consumedZariQtyTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ConsumedZariQty", true));
+            this.consumedZariQtyTextBox.Location = new System.Drawing.Point(167, 53);
+            this.consumedZariQtyTextBox.Name = "consumedZariQtyTextBox";
+            this.consumedZariQtyTextBox.ReadOnly = true;
+            this.consumedZariQtyTextBox.Size = new System.Drawing.Size(100, 15);
+            this.consumedZariQtyTextBox.TabIndex = 83;
             // 
-            // vwCostCalculationBindingSource
+            // costCalculationPrintBindingSource
             // 
-            this.vwCostCalculationBindingSource.DataMember = "vwCostCalculation";
-            this.vwCostCalculationBindingSource.DataSource = this.dsCostCalculationScreen;
+            this.costCalculationPrintBindingSource.DataSource = typeof(ChMME.BO.CostCalculationPrint);
             // 
-            // dsCostCalculationScreen
+            // consumedSequenceQtyTextBox
             // 
-            this.dsCostCalculationScreen.DataSetName = "dsCostCalculationScreen";
-            this.dsCostCalculationScreen.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            this.consumedSequenceQtyTextBox.BackColor = System.Drawing.Color.White;
+            this.consumedSequenceQtyTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.consumedSequenceQtyTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ConsumedSequenceQty", true));
+            this.consumedSequenceQtyTextBox.Location = new System.Drawing.Point(167, 26);
+            this.consumedSequenceQtyTextBox.Name = "consumedSequenceQtyTextBox";
+            this.consumedSequenceQtyTextBox.ReadOnly = true;
+            this.consumedSequenceQtyTextBox.Size = new System.Drawing.Size(100, 15);
+            this.consumedSequenceQtyTextBox.TabIndex = 75;
             // 
-            // label2
+            // consumedThreadQtyTextBox
             // 
-            this.label2.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(364, 28);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(101, 16);
-            this.label2.TabIndex = 54;
-            this.label2.Text = "Zari Disc Price";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // label8
-            // 
-            this.label8.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(65, 28);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(94, 16);
-            this.label8.TabIndex = 56;
-            this.label8.Text = "Cone Price";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // textBox2
-            // 
-            this.textBox2.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox2.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "ZariPurchasePrice", true));
-            this.textBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox2.Location = new System.Drawing.Point(473, 28);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.ReadOnly = true;
-            this.textBox2.Size = new System.Drawing.Size(167, 22);
-            this.textBox2.TabIndex = 3;
-            // 
-            // label13
-            // 
-            this.label13.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(8, 66);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(153, 16);
-            this.label13.TabIndex = 56;
-            this.label13.Text = "Sequence Price";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // textBox1
-            // 
-            this.textBox1.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox1.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "SequncePurchasePrice", true));
-            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox1.Location = new System.Drawing.Point(169, 66);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.ReadOnly = true;
-            this.textBox1.Size = new System.Drawing.Size(167, 22);
-            this.textBox1.TabIndex = 4;
+            this.consumedThreadQtyTextBox.BackColor = System.Drawing.Color.White;
+            this.consumedThreadQtyTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.consumedThreadQtyTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ConsumedThreadQty", true));
+            this.consumedThreadQtyTextBox.Location = new System.Drawing.Point(548, 26);
+            this.consumedThreadQtyTextBox.Name = "consumedThreadQtyTextBox";
+            this.consumedThreadQtyTextBox.ReadOnly = true;
+            this.consumedThreadQtyTextBox.Size = new System.Drawing.Size(100, 15);
+            this.consumedThreadQtyTextBox.TabIndex = 79;
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.label15);
-            this.groupBox1.Controls.Add(this.label14);
-            this.groupBox1.Controls.Add(this.label11);
-            this.groupBox1.Controls.Add(this.textBox12);
-            this.groupBox1.Controls.Add(this.textBox13);
-            this.groupBox1.Controls.Add(this.label12);
-            this.groupBox1.Controls.Add(this.textBox7);
-            this.groupBox1.Controls.Add(this.textBox11);
-            this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(65, 357);
+            this.groupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.groupBox1.Controls.Add(consumedSequenceCostLabel);
+            this.groupBox1.Controls.Add(this.consumedSequenceCostTextBox);
+            this.groupBox1.Controls.Add(this.consumedZariCostTextBox);
+            this.groupBox1.Controls.Add(consumedThreadCostLabel);
+            this.groupBox1.Controls.Add(consumedZariCostLabel);
+            this.groupBox1.Controls.Add(this.consumedThreadCostTextBox);
+            this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.Location = new System.Drawing.Point(59, 388);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(10);
-            this.groupBox1.Size = new System.Drawing.Size(706, 112);
-            this.groupBox1.TabIndex = 61;
+            this.groupBox1.Size = new System.Drawing.Size(706, 89);
+            this.groupBox1.TabIndex = 74;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Cost Calculation";
+            this.groupBox1.Text = "Consumption Cost";
             // 
-            // label15
+            // consumedSequenceCostTextBox
             // 
-            this.label15.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(25, 72);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(136, 16);
-            this.label15.TabIndex = 57;
-            this.label15.Text = "Sequence Cost";
-            this.label15.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.consumedSequenceCostTextBox.BackColor = System.Drawing.Color.White;
+            this.consumedSequenceCostTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.consumedSequenceCostTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ConsumedSequenceCost", true));
+            this.consumedSequenceCostTextBox.Location = new System.Drawing.Point(167, 29);
+            this.consumedSequenceCostTextBox.Name = "consumedSequenceCostTextBox";
+            this.consumedSequenceCostTextBox.ReadOnly = true;
+            this.consumedSequenceCostTextBox.Size = new System.Drawing.Size(100, 15);
+            this.consumedSequenceCostTextBox.TabIndex = 73;
             // 
-            // label14
+            // consumedZariCostTextBox
             // 
-            this.label14.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(378, 72);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(79, 16);
-            this.label14.TabIndex = 57;
-            this.label14.Text = "Zari Cost";
-            this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.consumedZariCostTextBox.BackColor = System.Drawing.Color.White;
+            this.consumedZariCostTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.consumedZariCostTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ConsumedZariCost", true));
+            this.consumedZariCostTextBox.Location = new System.Drawing.Point(167, 59);
+            this.consumedZariCostTextBox.Name = "consumedZariCostTextBox";
+            this.consumedZariCostTextBox.ReadOnly = true;
+            this.consumedZariCostTextBox.Size = new System.Drawing.Size(100, 15);
+            this.consumedZariCostTextBox.TabIndex = 81;
             // 
-            // label11
+            // consumedThreadCostTextBox
             // 
-            this.label11.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(378, 34);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(79, 16);
-            this.label11.TabIndex = 57;
-            this.label11.Text = "Cone Cost";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.consumedThreadCostTextBox.BackColor = System.Drawing.Color.White;
+            this.consumedThreadCostTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.consumedThreadCostTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ConsumedThreadCost", true));
+            this.consumedThreadCostTextBox.Location = new System.Drawing.Point(548, 29);
+            this.consumedThreadCostTextBox.Name = "consumedThreadCostTextBox";
+            this.consumedThreadCostTextBox.ReadOnly = true;
+            this.consumedThreadCostTextBox.Size = new System.Drawing.Size(100, 15);
+            this.consumedThreadCostTextBox.TabIndex = 77;
             // 
-            // textBox12
+            // groupBox2
             // 
-            this.textBox12.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox12.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "TotalConsumedCone", true));
-            this.textBox12.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox12.Location = new System.Drawing.Point(169, 34);
-            this.textBox12.Name = "textBox12";
-            this.textBox12.ReadOnly = true;
-            this.textBox12.Size = new System.Drawing.Size(167, 22);
-            this.textBox12.TabIndex = 12;
+            this.groupBox2.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.groupBox2.Controls.Add(sequencePurchasePriceLabel);
+            this.groupBox2.Controls.Add(this.zariPurchasePriceTextBox);
+            this.groupBox2.Controls.Add(zariPurchasePriceLabel);
+            this.groupBox2.Controls.Add(this.threadPurchasePriceTextBox);
+            this.groupBox2.Controls.Add(threadPurchasePriceLabel);
+            this.groupBox2.Controls.Add(this.sequencePurchasePriceTextBox);
+            this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox2.Location = new System.Drawing.Point(59, 296);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(10);
+            this.groupBox2.Size = new System.Drawing.Size(706, 86);
+            this.groupBox2.TabIndex = 73;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Purchase Rate";
             // 
-            // textBox13
+            // zariPurchasePriceTextBox
             // 
-            this.textBox13.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox13.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "SequenceConsumptionCost", true));
-            this.textBox13.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox13.Location = new System.Drawing.Point(169, 72);
-            this.textBox13.Name = "textBox13";
-            this.textBox13.ReadOnly = true;
-            this.textBox13.Size = new System.Drawing.Size(167, 22);
-            this.textBox13.TabIndex = 10;
+            this.zariPurchasePriceTextBox.BackColor = System.Drawing.Color.White;
+            this.zariPurchasePriceTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.zariPurchasePriceTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ZariPurchasePrice", true));
+            this.zariPurchasePriceTextBox.Location = new System.Drawing.Point(167, 56);
+            this.zariPurchasePriceTextBox.Name = "zariPurchasePriceTextBox";
+            this.zariPurchasePriceTextBox.ReadOnly = true;
+            this.zariPurchasePriceTextBox.Size = new System.Drawing.Size(100, 15);
+            this.zariPurchasePriceTextBox.TabIndex = 109;
             // 
-            // label12
+            // threadPurchasePriceTextBox
             // 
-            this.label12.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(5, 34);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(156, 16);
-            this.label12.TabIndex = 60;
-            this.label12.Text = "Total Consumed Cones";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.threadPurchasePriceTextBox.BackColor = System.Drawing.Color.White;
+            this.threadPurchasePriceTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.threadPurchasePriceTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ThreadPurchasePrice", true));
+            this.threadPurchasePriceTextBox.Location = new System.Drawing.Point(548, 26);
+            this.threadPurchasePriceTextBox.Name = "threadPurchasePriceTextBox";
+            this.threadPurchasePriceTextBox.ReadOnly = true;
+            this.threadPurchasePriceTextBox.Size = new System.Drawing.Size(100, 15);
+            this.threadPurchasePriceTextBox.TabIndex = 103;
             // 
-            // textBox7
+            // sequencePurchasePriceTextBox
             // 
-            this.textBox7.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox7.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "ZariConsumptionCost", true));
-            this.textBox7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox7.Location = new System.Drawing.Point(473, 72);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.ReadOnly = true;
-            this.textBox7.Size = new System.Drawing.Size(167, 22);
-            this.textBox7.TabIndex = 10;
+            this.sequencePurchasePriceTextBox.BackColor = System.Drawing.Color.White;
+            this.sequencePurchasePriceTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.sequencePurchasePriceTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "SequencePurchasePrice", true));
+            this.sequencePurchasePriceTextBox.Location = new System.Drawing.Point(167, 26);
+            this.sequencePurchasePriceTextBox.Name = "sequencePurchasePriceTextBox";
+            this.sequencePurchasePriceTextBox.ReadOnly = true;
+            this.sequencePurchasePriceTextBox.Size = new System.Drawing.Size(100, 15);
+            this.sequencePurchasePriceTextBox.TabIndex = 97;
             // 
-            // textBox11
+            // groupBox3
             // 
-            this.textBox11.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox11.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "ConeConsumptionCost", true));
-            this.textBox11.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox11.Location = new System.Drawing.Point(473, 34);
-            this.textBox11.Name = "textBox11";
-            this.textBox11.ReadOnly = true;
-            this.textBox11.Size = new System.Drawing.Size(167, 22);
-            this.textBox11.TabIndex = 10;
+            this.groupBox3.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.groupBox3.Controls.Add(totalStitchLabel);
+            this.groupBox3.Controls.Add(productionDateLabel);
+            this.groupBox3.Controls.Add(this.totalStitchTextBox);
+            this.groupBox3.Controls.Add(zariQtyLabel);
+            this.groupBox3.Controls.Add(this.productionDateTextBox);
+            this.groupBox3.Controls.Add(this.zariQtyTextBox);
+            this.groupBox3.Controls.Add(designNameLabel);
+            this.groupBox3.Controls.Add(sequenceQtyLabel);
+            this.groupBox3.Controls.Add(this.designNameTextBox);
+            this.groupBox3.Controls.Add(this.sequenceQtyTextBox);
+            this.groupBox3.Controls.Add(this.machineNumberTextBox);
+            this.groupBox3.Controls.Add(stitchQuantityLabel);
+            this.groupBox3.Controls.Add(designNumberLabel);
+            this.groupBox3.Controls.Add(this.stitchQuantityTextBox);
+            this.groupBox3.Controls.Add(machineNumberLabel);
+            this.groupBox3.Controls.Add(threadQtyLabel);
+            this.groupBox3.Controls.Add(this.designNumberTextBox);
+            this.groupBox3.Controls.Add(this.threadQtyTextBox);
+            this.groupBox3.Controls.Add(this.headOffTextBox);
+            this.groupBox3.Controls.Add(headOffLabel);
+            this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox3.Location = new System.Drawing.Point(59, 28);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(10);
+            this.groupBox3.Size = new System.Drawing.Size(706, 175);
+            this.groupBox3.TabIndex = 72;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "Production Detail";
+            // 
+            // totalStitchTextBox
+            // 
+            this.totalStitchTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.totalStitchTextBox.BackColor = System.Drawing.Color.White;
+            this.totalStitchTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.totalStitchTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "TotalStitch", true));
+            this.totalStitchTextBox.Location = new System.Drawing.Point(548, 32);
+            this.totalStitchTextBox.Name = "totalStitchTextBox";
+            this.totalStitchTextBox.ReadOnly = true;
+            this.totalStitchTextBox.Size = new System.Drawing.Size(100, 15);
+            this.totalStitchTextBox.TabIndex = 107;
+            // 
+            // productionDateTextBox
+            // 
+            this.productionDateTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.productionDateTextBox.BackColor = System.Drawing.Color.White;
+            this.productionDateTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.productionDateTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ProductionDate", true));
+            this.productionDateTextBox.Location = new System.Drawing.Point(167, 32);
+            this.productionDateTextBox.Name = "productionDateTextBox";
+            this.productionDateTextBox.ReadOnly = true;
+            this.productionDateTextBox.Size = new System.Drawing.Size(100, 15);
+            this.productionDateTextBox.TabIndex = 93;
+            // 
+            // zariQtyTextBox
+            // 
+            this.zariQtyTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.zariQtyTextBox.BackColor = System.Drawing.Color.White;
+            this.zariQtyTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.zariQtyTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ZariQty", true));
+            this.zariQtyTextBox.Location = new System.Drawing.Point(548, 145);
+            this.zariQtyTextBox.Name = "zariQtyTextBox";
+            this.zariQtyTextBox.ReadOnly = true;
+            this.zariQtyTextBox.Size = new System.Drawing.Size(100, 15);
+            this.zariQtyTextBox.TabIndex = 111;
+            // 
+            // designNameTextBox
+            // 
+            this.designNameTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.designNameTextBox.BackColor = System.Drawing.Color.White;
+            this.designNameTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.designNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "DesignName", true));
+            this.designNameTextBox.Location = new System.Drawing.Point(167, 66);
+            this.designNameTextBox.Name = "designNameTextBox";
+            this.designNameTextBox.ReadOnly = true;
+            this.designNameTextBox.Size = new System.Drawing.Size(100, 15);
+            this.designNameTextBox.TabIndex = 85;
+            // 
+            // sequenceQtyTextBox
+            // 
+            this.sequenceQtyTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.sequenceQtyTextBox.BackColor = System.Drawing.Color.White;
+            this.sequenceQtyTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.sequenceQtyTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "SequenceQty", true));
+            this.sequenceQtyTextBox.Location = new System.Drawing.Point(548, 119);
+            this.sequenceQtyTextBox.Name = "sequenceQtyTextBox";
+            this.sequenceQtyTextBox.ReadOnly = true;
+            this.sequenceQtyTextBox.Size = new System.Drawing.Size(100, 15);
+            this.sequenceQtyTextBox.TabIndex = 99;
+            // 
+            // machineNumberTextBox
+            // 
+            this.machineNumberTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.machineNumberTextBox.BackColor = System.Drawing.Color.White;
+            this.machineNumberTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.machineNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "MachineNumber", true));
+            this.machineNumberTextBox.Location = new System.Drawing.Point(167, 145);
+            this.machineNumberTextBox.Name = "machineNumberTextBox";
+            this.machineNumberTextBox.ReadOnly = true;
+            this.machineNumberTextBox.Size = new System.Drawing.Size(100, 15);
+            this.machineNumberTextBox.TabIndex = 91;
+            // 
+            // stitchQuantityTextBox
+            // 
+            this.stitchQuantityTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.stitchQuantityTextBox.BackColor = System.Drawing.Color.White;
+            this.stitchQuantityTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.stitchQuantityTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "StitchQuantity", true));
+            this.stitchQuantityTextBox.Location = new System.Drawing.Point(548, 66);
+            this.stitchQuantityTextBox.Name = "stitchQuantityTextBox";
+            this.stitchQuantityTextBox.ReadOnly = true;
+            this.stitchQuantityTextBox.Size = new System.Drawing.Size(100, 15);
+            this.stitchQuantityTextBox.TabIndex = 101;
+            // 
+            // designNumberTextBox
+            // 
+            this.designNumberTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.designNumberTextBox.BackColor = System.Drawing.Color.White;
+            this.designNumberTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.designNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "DesignNumber", true));
+            this.designNumberTextBox.Location = new System.Drawing.Point(167, 93);
+            this.designNumberTextBox.Name = "designNumberTextBox";
+            this.designNumberTextBox.ReadOnly = true;
+            this.designNumberTextBox.Size = new System.Drawing.Size(100, 15);
+            this.designNumberTextBox.TabIndex = 87;
+            // 
+            // threadQtyTextBox
+            // 
+            this.threadQtyTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.threadQtyTextBox.BackColor = System.Drawing.Color.White;
+            this.threadQtyTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.threadQtyTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "ThreadQty", true));
+            this.threadQtyTextBox.Location = new System.Drawing.Point(548, 93);
+            this.threadQtyTextBox.Name = "threadQtyTextBox";
+            this.threadQtyTextBox.ReadOnly = true;
+            this.threadQtyTextBox.Size = new System.Drawing.Size(100, 15);
+            this.threadQtyTextBox.TabIndex = 105;
+            // 
+            // headOffTextBox
+            // 
+            this.headOffTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.headOffTextBox.BackColor = System.Drawing.Color.White;
+            this.headOffTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.headOffTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationPrintBindingSource, "HeadOff", true));
+            this.headOffTextBox.Location = new System.Drawing.Point(167, 119);
+            this.headOffTextBox.Name = "headOffTextBox";
+            this.headOffTextBox.ReadOnly = true;
+            this.headOffTextBox.Size = new System.Drawing.Size(100, 15);
+            this.headOffTextBox.TabIndex = 89;
             // 
             // btnFind
             // 
             this.btnFind.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.btnFind.Location = new System.Drawing.Point(288, 17);
+            this.btnFind.Location = new System.Drawing.Point(296, 4);
             this.btnFind.Name = "btnFind";
             this.btnFind.Size = new System.Drawing.Size(50, 22);
             this.btnFind.TabIndex = 1;
@@ -360,199 +663,12 @@
             this.btnFind.UseVisualStyleBackColor = true;
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             // 
-            // textBox6
-            // 
-            this.textBox6.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox6.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "TotalStitch", true));
-            this.textBox6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox6.Location = new System.Drawing.Point(173, 210);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.ReadOnly = true;
-            this.textBox6.Size = new System.Drawing.Size(167, 22);
-            this.textBox6.TabIndex = 11;
-            // 
-            // label6
-            // 
-            this.label6.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(68, 210);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(89, 16);
-            this.label6.TabIndex = 58;
-            this.label6.Text = "Total Stitch";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // textBox5
-            // 
-            this.textBox5.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox5.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "StitchQuantity", true));
-            this.textBox5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox5.Location = new System.Drawing.Point(173, 172);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.ReadOnly = true;
-            this.textBox5.Size = new System.Drawing.Size(167, 22);
-            this.textBox5.TabIndex = 9;
-            // 
-            // label5
-            // 
-            this.label5.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(71, 172);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(86, 16);
-            this.label5.TabIndex = 51;
-            this.label5.Text = "Design Stitch";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // textBox10
-            // 
-            this.textBox10.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox10.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "MachineNumber", true));
-            this.textBox10.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox10.Location = new System.Drawing.Point(604, 58);
-            this.textBox10.Name = "textBox10";
-            this.textBox10.ReadOnly = true;
-            this.textBox10.Size = new System.Drawing.Size(167, 22);
-            this.textBox10.TabIndex = 8;
-            // 
-            // textBox4
-            // 
-            this.textBox4.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox4.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "DesignNumber", true));
-            this.textBox4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox4.Location = new System.Drawing.Point(173, 96);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.ReadOnly = true;
-            this.textBox4.Size = new System.Drawing.Size(167, 22);
-            this.textBox4.TabIndex = 7;
-            // 
-            // label10
-            // 
-            this.label10.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(519, 58);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(69, 16);
-            this.label10.TabIndex = 59;
-            this.label10.Text = "Machine #";
-            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // label4
-            // 
-            this.label4.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(92, 96);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(61, 16);
-            this.label4.TabIndex = 49;
-            this.label4.Text = "Design #";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // textBox14
-            // 
-            this.textBox14.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox14.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "SequenceQty", true));
-            this.textBox14.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox14.Location = new System.Drawing.Point(604, 175);
-            this.textBox14.Name = "textBox14";
-            this.textBox14.ReadOnly = true;
-            this.textBox14.Size = new System.Drawing.Size(167, 22);
-            this.textBox14.TabIndex = 6;
-            // 
-            // textBox16
-            // 
-            this.textBox16.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox16.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "ThreadQty", true));
-            this.textBox16.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox16.Location = new System.Drawing.Point(604, 99);
-            this.textBox16.Name = "textBox16";
-            this.textBox16.ReadOnly = true;
-            this.textBox16.Size = new System.Drawing.Size(167, 22);
-            this.textBox16.TabIndex = 6;
-            // 
-            // textBox9
-            // 
-            this.textBox9.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox9.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "ZariQty", true));
-            this.textBox9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox9.Location = new System.Drawing.Point(604, 137);
-            this.textBox9.Name = "textBox9";
-            this.textBox9.ReadOnly = true;
-            this.textBox9.Size = new System.Drawing.Size(167, 22);
-            this.textBox9.TabIndex = 6;
-            // 
-            // label16
-            // 
-            this.label16.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(432, 175);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(156, 16);
-            this.label16.TabIndex = 50;
-            this.label16.Text = "Sequence Quantity";
-            this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // textBox15
-            // 
-            this.textBox15.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox15.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "ProductionDate", true));
-            this.textBox15.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox15.Location = new System.Drawing.Point(173, 58);
-            this.textBox15.Name = "textBox15";
-            this.textBox15.ReadOnly = true;
-            this.textBox15.Size = new System.Drawing.Size(167, 22);
-            this.textBox15.TabIndex = 5;
-            // 
-            // label17
-            // 
-            this.label17.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(432, 99);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(156, 16);
-            this.label17.TabIndex = 50;
-            this.label17.Text = "Thread %";
-            this.label17.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // textBox3
-            // 
-            this.textBox3.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.textBox3.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.vwCostCalculationBindingSource, "DesignName", true));
-            this.textBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox3.Location = new System.Drawing.Point(173, 134);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.ReadOnly = true;
-            this.textBox3.Size = new System.Drawing.Size(167, 22);
-            this.textBox3.TabIndex = 5;
-            // 
-            // label9
-            // 
-            this.label9.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(432, 137);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(156, 16);
-            this.label9.TabIndex = 50;
-            this.label9.Text = "Zari %";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // label3
-            // 
-            this.label3.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(62, 134);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(91, 16);
-            this.label3.TabIndex = 55;
-            this.label3.Text = "Design Name";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
             // productionTextBox
             // 
             this.productionTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.productionTextBox.BackColor = System.Drawing.Color.Khaki;
             this.productionTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.productionTextBox.Location = new System.Drawing.Point(173, 17);
+            this.productionTextBox.Location = new System.Drawing.Point(173, 4);
             this.productionTextBox.Name = "productionTextBox";
             this.productionTextBox.Size = new System.Drawing.Size(107, 22);
             this.productionTextBox.TabIndex = 0;
@@ -563,37 +679,28 @@
             this.lblNoRecord.BackColor = System.Drawing.Color.White;
             this.lblNoRecord.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNoRecord.ForeColor = System.Drawing.Color.Maroon;
-            this.lblNoRecord.Location = new System.Drawing.Point(622, 20);
+            this.lblNoRecord.Location = new System.Drawing.Point(622, 4);
             this.lblNoRecord.Name = "lblNoRecord";
             this.lblNoRecord.Size = new System.Drawing.Size(140, 16);
             this.lblNoRecord.TabIndex = 0;
             this.lblNoRecord.Text = "No Record Found!";
+            this.lblNoRecord.TextAlign = System.Drawing.ContentAlignment.TopRight;
             this.lblNoRecord.Visible = false;
             // 
             // label7
             // 
             this.label7.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(56, 20);
+            this.label7.Location = new System.Drawing.Point(56, 4);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(101, 16);
             this.label7.TabIndex = 9;
             this.label7.Text = "Production #";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label1
-            // 
-            this.label1.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(53, 58);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(104, 16);
-            this.label1.TabIndex = 52;
-            this.label1.Text = "Production Date";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
             // frmCostCalculation
             // 
+            this.AcceptButton = this.btnFind;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
@@ -610,12 +717,15 @@
             this.tsStandardBar.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.vwCostCalculationBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsCostCalculationScreen)).EndInit();
+            this.groupBox4.ResumeLayout(false);
+            this.groupBox4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.costCalculationPrintBindingSource)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
+            this.groupBox3.ResumeLayout(false);
+            this.groupBox3.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -625,47 +735,34 @@
 
         private System.Windows.Forms.ToolStrip tsStandardBar;
         private System.Windows.Forms.ToolStripLabel tslblFormName;
-        private System.Windows.Forms.ToolStripButton tsbtnClear;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btnFind;
-        private System.Windows.Forms.TextBox textBox12;
-        private System.Windows.Forms.TextBox textBox6;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.TextBox textBox11;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox10;
-        private System.Windows.Forms.TextBox textBox4;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox textBox9;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox textBox8;
         private System.Windows.Forms.TextBox productionTextBox;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lblNoRecord;
+        private System.Windows.Forms.GroupBox groupBox4;
+        private System.Windows.Forms.TextBox consumedZariQtyTextBox;
+        private System.Windows.Forms.BindingSource costCalculationPrintBindingSource;
+        private System.Windows.Forms.TextBox consumedSequenceQtyTextBox;
+        private System.Windows.Forms.TextBox consumedThreadQtyTextBox;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.TextBox textBox13;
-        private System.Windows.Forms.TextBox textBox7;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.TextBox textBox14;
-        private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.TextBox textBox16;
-        private System.Windows.Forms.TextBox textBox15;
-        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.TextBox consumedSequenceCostTextBox;
+        private System.Windows.Forms.TextBox consumedZariCostTextBox;
+        private System.Windows.Forms.TextBox consumedThreadCostTextBox;
         private System.Windows.Forms.GroupBox groupBox2;
-        private dsCostCalculationScreen dsCostCalculationScreen;
-        private System.Windows.Forms.BindingSource vwCostCalculationBindingSource;
+        private System.Windows.Forms.TextBox zariPurchasePriceTextBox;
+        private System.Windows.Forms.TextBox threadPurchasePriceTextBox;
+        private System.Windows.Forms.TextBox sequencePurchasePriceTextBox;
+        private System.Windows.Forms.GroupBox groupBox3;
+        private System.Windows.Forms.TextBox totalStitchTextBox;
+        private System.Windows.Forms.TextBox productionDateTextBox;
+        private System.Windows.Forms.TextBox zariQtyTextBox;
+        private System.Windows.Forms.TextBox designNameTextBox;
+        private System.Windows.Forms.TextBox sequenceQtyTextBox;
+        private System.Windows.Forms.TextBox machineNumberTextBox;
+        private System.Windows.Forms.TextBox stitchQuantityTextBox;
+        private System.Windows.Forms.TextBox designNumberTextBox;
+        private System.Windows.Forms.TextBox threadQtyTextBox;
+        private System.Windows.Forms.TextBox headOffTextBox;
     }
 }

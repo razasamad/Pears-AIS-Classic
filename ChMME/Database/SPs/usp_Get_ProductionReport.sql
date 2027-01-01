@@ -11,7 +11,7 @@ Go
 Set QUOTED_IDENTIFIER On
 Go
 /***************************************************************
-Module      : usp_Get_Production
+Module      : usp_Get_ProductionReport
 Created By  : Raza us Samad (raza)
 Created On  : Dec 31, 2011
 Description : get Member info against LoginId

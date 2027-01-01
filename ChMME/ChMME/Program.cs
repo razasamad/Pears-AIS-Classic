@@ -2,12 +2,14 @@
 using System.Data;
 using System.Windows.Forms;
 using ChMME.BLL;
+using MachineValidation;
 
 namespace ChMME
 {
     static class Program
     {
         private static bool isOrigionalCopy = false;
+        private static int sysInstallationID = 0;
 
         /// <summary>
         /// The main entry point for the application.
@@ -17,7 +19,7 @@ namespace ChMME
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            /*
+
             // this is a pirated copy
             if (!isOrigionalCopy)
             {
@@ -30,6 +32,7 @@ namespace ChMME
                         // until findout the credential in the list of copyrighted records
                         while (!isOrigionalCopy && reader.Read())
                         {
+                            sysInstallationID = Convert.ToInt32(reader["PkSystemInstallationID"].ToString());
                             mac.SetInstalledConstraint(reader["ProcessorId"].ToString(), reader["SerialNumber"].ToString(), reader["Version"].ToString(), reader["SMBIOSBIOSVersion"].ToString());
                             isOrigionalCopy = mac.Validate();
                         }
@@ -50,38 +53,35 @@ namespace ChMME
                 Application.Exit();
                 return;
             }
-            */
-            /*
-            object reader = BaseBusiness.ChocosDb.ExecuteScalar(SPsName.Is_TrailExpired, DateTime.Now);
 
-            // if 10days passed
-            if ((bool)reader)
-            {
-                MessageBox.Show(HelperFunction.GetMessageById(192));
-                Application.Exit();
-                return;
-            }
-
-            else
-            {
-                frmLogin login = new frmLogin();
-
-                while (!MdiInformer.IsLogin && login.DialogResult != DialogResult.Cancel)
-                {
-                    login.ShowDialog();
-                }
-             
-                if (MdiInformer.IsLogin)
-                {*/
             try
             {
-                Application.Run(new mdiMain());
+                object reader = BaseBusiness.ChocosDb.ExecuteScalar(SPsName.Is_TrailExpired, DateTime.Now, sysInstallationID);
+
+                // is trail period expired?
+                // 5 days trail
+                if ((bool)reader)
+                {
+                    MessageBox.Show(HelperFunction.GetMessageById(192));
+                    Application.Exit();
+                    return;
+                }
+
+                else
+                {
+                    frmLogin login = new frmLogin();
+
+                    while (!MdiInformer.IsLogin && login.DialogResult != DialogResult.Cancel)
+                    {
+                        login.ShowDialog();
+                    }
+
+                    if (MdiInformer.IsLogin)
+                        Application.Run(new mdiMain());
+                }
             }
             catch (Exception exp)
             { MessageBox.Show(exp.Message); }
-            /*
-                }
-            }*/
         }
     }
 }

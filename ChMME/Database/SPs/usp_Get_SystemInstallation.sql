@@ -4,7 +4,7 @@ If Exists (Select *
            Where  SPECIFIC_SCHEMA = 'dbo'
            And	  SPECIFIC_NAME = 'usp_Get_SystemInstallation')
 	
-	Drop Procedure dbo.usp_Get_SystemInstallation
+	Drop Procedure usp_Get_SystemInstallation
 Go
 Set ANSI_NULLS On
 Go
@@ -21,10 +21,10 @@ Who            Date           Description
 
 ***************************************************************/ 
 -- Procedure Block
-CREATE PROCEDURE [dbo].[usp_Get_SystemInstallation]
+CREATE PROCEDURE usp_Get_SystemInstallation
 AS
 BEGIN
 	Select	*
-	From	[SystemInstallation] s
-	Order By s.[InstallationDate] Desc
+	From	[SystemInstallation] SI
+	Order By SI.[InstallationDate] Desc
 END

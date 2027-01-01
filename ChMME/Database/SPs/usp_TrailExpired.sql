@@ -4,7 +4,7 @@ If Exists (Select *
            Where  SPECIFIC_SCHEMA = 'dbo'
            And	  SPECIFIC_NAME = 'usp_TrailExpired')
 	
-	Drop Procedure dbo.usp_TrailExpired
+	Drop Procedure usp_TrailExpired
 Go
 Set ANSI_NULLS On
 Go
@@ -21,21 +21,32 @@ Who            Date           Description
 
 ***************************************************************/ 
 -- Procedure Block
-CREATE PROCEDURE [dbo].[usp_TrailExpired]
-	@rdtCurrentDate	datetime
+CREATE PROCEDURE usp_TrailExpired
+	@rdtCurrentDate		datetime,
+	@rInstallationID	int
 AS
 BEGIN
 
 	Declare @dtTrailExpirayDate datetime,
 			@bIsExpired bit
 
-	Select	@dtTrailExpirayDate = s.[TrailPeriodDate]
-	From	[SystemInstallation] s
+	Select	@dtTrailExpirayDate = SI.[TrailPeriodDate]
+	From	[SystemInstallation] SI
+	Where	[PkSystemInstallationID] = @rInstallationID
 	
-	If(Convert(datetime, cast(@rdtCurrentDate as char(11))) > Convert(datetime, cast(@dtTrailExpirayDate as char(11))))
-		Set @bIsExpired = 1
-	Else
+	-- is full version?
+	If(@rInstallationID is Not Null And @dtTrailExpirayDate is Null)
 		Set @bIsExpired = 0
+	
+	-- otherwise trail version
+	Else
+	Begin
+		If(Convert(datetime, cast(@rdtCurrentDate as char(11))) > Convert(datetime, cast(@dtTrailExpirayDate as char(11))))
+			Set @bIsExpired = 1
+		Else
+			Set @bIsExpired = 0
+	End
+	
 		
 	Select @bIsExpired
 	

@@ -25,10 +25,7 @@ CREATE PROCEDURE usp_Get_PolicyUsageBySalaryMonth
       @rdtPaymentMonth		datetime
 AS
 BEGIN
-
-	Select	PU.[FkPolicyID]
-	From	PolicyUsage PU
-	Where	MONTH(PU.[SalaryMonth]) = MONTH(@rdtPaymentMonth)
-	And		Year(PU.[SalaryMonth]) = Year(@rdtPaymentMonth)
+	
+	Select dbo.udf_Get_PolicyUsage(@rdtPaymentMonth)
 	
 END

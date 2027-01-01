@@ -1,12 +1,12 @@
-﻿using System.Data;
-using System;
-using BO = ChMME.BO;
+﻿using System;
+using System.Data;
+using ChMME.BO;
 
 namespace ChMME.BLL
 {
     abstract class ProductionBusiness : BaseBusiness
     {
-        public static int SaveProduction(BO.Production p)
+        public static int SaveProduction(Production p)
         {
             object productionId = ChocosDb.ExecuteScalar(SPsName.Save_Production,
                 p.PkProductionID,
@@ -60,17 +60,19 @@ namespace ChMME.BLL
             return ChocosDb.ExecuteDataSet(SPsName.Get_ProductionReport, machineNum, designNum, shift, fromDate, toDate).Tables[0];
         }
 
-        public static bool SaveCostCalculation(BO.CostCalculation cc)
+        public static bool SaveCostCalculation(CostCalculation cc)
         {
             int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_CostCalculation,
                 cc.PkProductionID,
-                cc.ConeConsumptionCost,
-                cc.ZariConsumptionCost,
-                cc.SequenceConsumptionCost,
-                cc.ConePurchasePrice,
+                cc.ThreadPurchasePrice,
                 cc.ZariPurchasePrice,
-                cc.SequncePurchasePrice,
-                cc.TotalConsumedCone);
+                cc.SequencePurchasePrice,
+                cc.ConsumedThreadCost,
+                cc.ConsumedZariCost,
+                cc.ConsumedSequenceCost,
+                cc.ConsumedThreadCones,
+                cc.ConsumedZariCones,
+                cc.ConsumedSequenceDiscs);
 
             return affectedRows > 0;
         }

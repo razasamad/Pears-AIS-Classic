@@ -11,7 +11,7 @@ Go
 Set QUOTED_IDENTIFIER On
 Go
 /***************************************************************
-Module      : usp_Get_Member
+Module      : usp_Get_CostCalculation
 Created By  : Raza us Samad (raza)
 Created On  : Dec 25, 2011
 Description : get Member info against LoginId
@@ -25,16 +25,33 @@ CREATE PROCEDURE usp_Get_CostCalculation
 		@rvcProductionNumber varchar(50)
 AS
 BEGIN
-	Select	Cast(P.[ConeConsumptionCost] as decimal(12,2)) as ConeConsumptionCost,
-			Cast(P.[ZariConsumptionCost] as decimal(12,2)) as ZariConsumptionCost,
-			Cast(P.[SequenceConsumptionCost] as decimal(12,2)) as SequenceConsumptionCost,
-			Cast(P.[ConePurchasePrice] as decimal(12,2)) as ConePurchasePrice,
-			Cast(P.[ZariPurchasePrice] as decimal(12,2)) as ZariPurchasePrice,
-			Cast(P.[SequncePurchasePrice] as decimal(12,2)) as SequncePurchasePrice,
-			P.[TotalConsumedCone],
-			P.[ProductionDate],P.[TotalStitch],P.[MachineNumber],P.[ZariQty],P.[SequenceQty],
-			P.ThreadQty,P.[DesignName],P.[DesignNumber],P.[StitchQuantity]
+
+	Select	Cast(P.[ConsumedThreadCost] as decimal(12,2)) as [ConsumedThreadCost],
+			Cast(P.[ConsumedZariCost] as decimal(12,2)) as [ConsumedZariCost],
+			Cast(P.[ConsumedSequenceCost] as decimal(12,2)) as [ConsumedSequenceCost],
 			
-	From	vwCostCalculation P
+			Cast(P.[ThreadPurchasePrice] as decimal(12,2)) as [ThreadPurchasePrice],
+			Cast(P.[ZariPurchasePrice] as decimal(12,2)) as [ZariPurchasePrice],
+			Cast(P.[SequencePurchasePrice] as decimal(12,2)) as [SequencePurchasePrice],
+			
+			Cast(P.[ConsumedZariQty] as decimal(12,2)) as [ConsumedZariQty],
+			Cast(P.[ConsumedSequenceQty] as decimal(12,2)) as [ConsumedSequenceQty],
+			Cast(P.[ConsumedThreadQty] as decimal(12,2)) as [ConsumedThreadQty],			
+			
+			P.[ProductionDate],
+			P.[TotalStitch],
+			P.[MachineNumber],
+					
+			P.[HeadOff],
+			
+			P.[ZariQty],
+			P.[SequenceQty],
+			(100 - P.[ZariQty]) as 'ThreadQty',
+			D.[DesignName], D.[DesignNumber],O.[StitchQuantity],P.[ProductionNumber]
+			
+	From	Production P
+	Inner Join [Order]  O On O.PkOrderID = P.FkOrderID
+	Inner Join [Design] D On D.[PkDesignID] = O.[FkDesignID]
 	Where	P.[ProductionNumber] = @rvcProductionNumber
+	
 END

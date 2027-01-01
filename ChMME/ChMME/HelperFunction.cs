@@ -52,18 +52,41 @@ namespace ChMME
             }
         }
 
-        public static string SetDesignDescription(params CheckBox[] designDescList)
+        public static string SetDesignDescription(out int designCount, params RadioButton[] designDescList)
         {
             StringBuilder strb = new StringBuilder();
+            designCount = 0;
+
+            foreach (RadioButton item in designDescList)
+            {
+                if (item.Checked)
+                {
+                    strb.Append(item.Text);
+                    strb.Append("|");
+                    designCount++;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(strb.ToString()))
+            {
+                strb = strb.Remove(strb.Length - 1, 1);
+            }
+
+            return strb.ToString();
+        }
+
+        public static string SetDesignDescription(out int designCount, params CheckBox[] designDescList)
+        {
+            StringBuilder strb = new StringBuilder();
+            designCount = 0;
 
             foreach (CheckBox item in designDescList)
             {
                 if (item.Checked)
                 {
                     strb.Append(item.Text);
-
-                    //if (count != designDescList.Length)
                     strb.Append("|");
+                    designCount++;
                 }
             }
 
@@ -81,6 +104,26 @@ namespace ChMME
             string[] checkList = fromDB_DescList.Split('|');
 
             foreach (CheckBox checkBx in designDescList)
+            {
+                checkBx.Checked = false;
+
+                foreach (string mark in checkList)
+                {
+                    if (checkBx.Text == mark)
+                    {
+                        checkBx.Checked = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        public static void GetDesignDescription(string fromDB_DescList, params RadioButton[] designDescList)
+        {
+            //int index = 0;
+            string[] checkList = fromDB_DescList.Split('|');
+
+            foreach (RadioButton checkBx in designDescList)
             {
                 checkBx.Checked = false;
 

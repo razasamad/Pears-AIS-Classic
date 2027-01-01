@@ -171,7 +171,7 @@
             this.panel1.Location = new System.Drawing.Point(0, 44);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1008, 161);
-            this.panel1.TabIndex = 45;
+            this.panel1.TabIndex = 0;
             // 
             // designationComboBox
             // 
@@ -187,7 +187,7 @@
             this.designationComboBox.Location = new System.Drawing.Point(623, 51);
             this.designationComboBox.Name = "designationComboBox";
             this.designationComboBox.Size = new System.Drawing.Size(200, 24);
-            this.designationComboBox.TabIndex = 29;
+            this.designationComboBox.TabIndex = 2;
             // 
             // employeeBindingSource
             // 
@@ -201,7 +201,7 @@
             this.addressTextBox.Location = new System.Drawing.Point(623, 128);
             this.addressTextBox.Name = "addressTextBox";
             this.addressTextBox.Size = new System.Drawing.Size(200, 22);
-            this.addressTextBox.TabIndex = 15;
+            this.addressTextBox.TabIndex = 6;
             // 
             // contactTextBox
             // 
@@ -211,7 +211,7 @@
             this.contactTextBox.Location = new System.Drawing.Point(279, 128);
             this.contactTextBox.Name = "contactTextBox";
             this.contactTextBox.Size = new System.Drawing.Size(200, 22);
-            this.contactTextBox.TabIndex = 16;
+            this.contactTextBox.TabIndex = 5;
             // 
             // employeeCodeTextBox
             // 
@@ -222,7 +222,7 @@
             this.employeeCodeTextBox.Location = new System.Drawing.Point(279, 14);
             this.employeeCodeTextBox.Name = "employeeCodeTextBox";
             this.employeeCodeTextBox.Size = new System.Drawing.Size(200, 22);
-            this.employeeCodeTextBox.TabIndex = 18;
+            this.employeeCodeTextBox.TabIndex = 0;
             // 
             // employeeNameTextBox
             // 
@@ -233,7 +233,7 @@
             this.employeeNameTextBox.Location = new System.Drawing.Point(279, 52);
             this.employeeNameTextBox.Name = "employeeNameTextBox";
             this.employeeNameTextBox.Size = new System.Drawing.Size(200, 22);
-            this.employeeNameTextBox.TabIndex = 19;
+            this.employeeNameTextBox.TabIndex = 1;
             // 
             // joiningDateDateTimePicker
             // 
@@ -244,7 +244,7 @@
             this.joiningDateDateTimePicker.Location = new System.Drawing.Point(279, 90);
             this.joiningDateDateTimePicker.Name = "joiningDateDateTimePicker";
             this.joiningDateDateTimePicker.Size = new System.Drawing.Size(200, 22);
-            this.joiningDateDateTimePicker.TabIndex = 20;
+            this.joiningDateDateTimePicker.TabIndex = 3;
             // 
             // nICTextBox
             // 
@@ -254,7 +254,7 @@
             this.nICTextBox.Location = new System.Drawing.Point(623, 90);
             this.nICTextBox.Name = "nICTextBox";
             this.nICTextBox.Size = new System.Drawing.Size(200, 22);
-            this.nICTextBox.TabIndex = 21;
+            this.nICTextBox.TabIndex = 4;
             // 
             // gbSearchResult
             // 

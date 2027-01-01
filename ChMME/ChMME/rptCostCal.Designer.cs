@@ -31,8 +31,7 @@
             this.components = new System.ComponentModel.Container();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptCostCal));
-            this.vwCostCalculationPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.dsCostCalculationReport = new ChMME.dsCostCalculationReport();
+            this.CostCalculationPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.rptvProduction = new Microsoft.Reporting.WinForms.ReportViewer();
             this.tslblBar2 = new System.Windows.Forms.ToolStrip();
             this.toolStripLabel7 = new System.Windows.Forms.ToolStripLabel();
@@ -49,30 +48,22 @@
             this.tstxtDesignNum = new System.Windows.Forms.ToolStripTextBox();
             this.dtpkrFromDate = new System.Windows.Forms.DateTimePicker();
             this.dtpkrToDate = new System.Windows.Forms.DateTimePicker();
-            this.vwCostCalculationPrintTableAdapter = new ChMME.dsCostCalculationReportTableAdapters.vwCostCalculationPrintTableAdapter();
-            ((System.ComponentModel.ISupportInitialize)(this.vwCostCalculationPrintBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsCostCalculationReport)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CostCalculationPrintBindingSource)).BeginInit();
             this.tslblBar2.SuspendLayout();
             this.tslblBar1.SuspendLayout();
             this.SuspendLayout();
             // 
-            // vwCostCalculationPrintBindingSource
+            // CostCalculationPrintBindingSource
             // 
-            this.vwCostCalculationPrintBindingSource.DataMember = "vwCostCalculationPrint";
-            this.vwCostCalculationPrintBindingSource.DataSource = this.dsCostCalculationReport;
-            // 
-            // dsCostCalculationReport
-            // 
-            this.dsCostCalculationReport.DataSetName = "dsCostCalculationReport";
-            this.dsCostCalculationReport.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            this.CostCalculationPrintBindingSource.DataSource = typeof(ChMME.BO.CostCalculationPrint);
             // 
             // rptvProduction
             // 
             this.rptvProduction.Dock = System.Windows.Forms.DockStyle.Fill;
             reportDataSource1.Name = "dsCostCalculationReport";
-            reportDataSource1.Value = this.vwCostCalculationPrintBindingSource;
+            reportDataSource1.Value = this.CostCalculationPrintBindingSource;
             this.rptvProduction.LocalReport.DataSources.Add(reportDataSource1);
-            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.rptCostCalcution.rdlc";
+            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.rptCostCalculation.rdlc";
             this.rptvProduction.Location = new System.Drawing.Point(0, 80);
             this.rptvProduction.Name = "rptvProduction";
             this.rptvProduction.ShowBackButton = false;
@@ -229,10 +220,6 @@
             this.dtpkrToDate.Size = new System.Drawing.Size(105, 20);
             this.dtpkrToDate.TabIndex = 48;
             // 
-            // vwCostCalculationPrintTableAdapter
-            // 
-            this.vwCostCalculationPrintTableAdapter.ClearBeforeFill = true;
-            // 
             // rptCostCal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -248,8 +235,7 @@
             this.Name = "rptCostCal";
             this.Text = "Cost Calculation";
             this.Load += new System.EventHandler(this.rptCostCal_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.vwCostCalculationPrintBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsCostCalculationReport)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CostCalculationPrintBindingSource)).EndInit();
             this.tslblBar2.ResumeLayout(false);
             this.tslblBar2.PerformLayout();
             this.tslblBar1.ResumeLayout(false);
@@ -277,8 +263,6 @@
         private System.Windows.Forms.ToolStripTextBox tstxtDesignNum;
         private System.Windows.Forms.DateTimePicker dtpkrFromDate;
         private System.Windows.Forms.DateTimePicker dtpkrToDate;
-        private System.Windows.Forms.BindingSource vwCostCalculationPrintBindingSource;
-        private dsCostCalculationReport dsCostCalculationReport;
-        private dsCostCalculationReportTableAdapters.vwCostCalculationPrintTableAdapter vwCostCalculationPrintTableAdapter;
+        private System.Windows.Forms.BindingSource CostCalculationPrintBindingSource;
     }
 }

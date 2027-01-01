@@ -1,10 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 using ChMME.BLL;
 
@@ -19,8 +14,6 @@ namespace ChMME
 
         private void frmCostCalculation_Load(object sender, EventArgs e)
         {
-            // TODO: This line of code loads data into the 'dsCostCalculationScreen.vwCostCalculation' table. You can move, or remove it, as needed.
-            //this.vwCostCalculationTableAdapter.Fill(this.dsCostCalculationScreen.vwCostCalculation);
             WindowState = FormWindowState.Maximized;
         }
 
@@ -32,17 +25,17 @@ namespace ChMME
         private void btnFind_Click(object sender, EventArgs e)
         {
             DataTable table = ProductionBusiness.GetCostCalculation(productionTextBox.Text);
-            vwCostCalculationBindingSource.DataSource = table;
+            costCalculationPrintBindingSource.DataSource = table;
 
             if (table.Rows.Count > 0)
             {
                 lblNoRecord.Visible = false;
+                productionDateTextBox.DataBindings[0].FormatString = "dd MMM, yyyy";
             }
             else
             {
                 lblNoRecord.Visible = true;
             }
         }
-
     }
 }

@@ -59,10 +59,10 @@ namespace ChMME
 
         private void tsbtnAdd_Click(object sender, EventArgs e)
         {
-            int? policyId = SalaryPaymentPolicyBusiness.GetPolicyUsageBySalaryMonth(DateTime.Now);
+            bool isPolicyUsing = SalaryPaymentPolicyBusiness.GetPolicyUsageBySalaryMonth(DateTime.Now);
 
             // if some policy already in use
-            if (policyId.HasValue)
+            if (isPolicyUsing)
             {
                 MessageBox.Show(HelperFunction.GetMessageById(504));
             }

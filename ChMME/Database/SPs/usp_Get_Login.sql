@@ -4,7 +4,7 @@ If Exists (Select *
            Where  SPECIFIC_SCHEMA = 'dbo'
            And	  SPECIFIC_NAME = 'usp_Get_Login')
 	
-	Drop Procedure dbo.usp_Get_Login
+	Drop Procedure usp_Get_Login
 Go
 Set ANSI_NULLS On
 Go
@@ -21,21 +21,21 @@ Who            Date           Description
 
 ***************************************************************/ 
 -- Procedure Block
-CREATE PROCEDURE [dbo].[usp_Get_Login]
-	@rvcLoginName	varchar(50),
+CREATE PROCEDURE usp_Get_Login
+	@rvcLoginID	varchar(50),
 	@rvcPassword	varchar(50)	
 AS
 BEGIN
-	Declare	@date datetime
+	Declare	@dtLastLoginDate datetime
 	
 	If Exists (	Select	1
 				From	[Login]
-				Where	[LoginName] = @rvcLoginName
+				Where	[LoginID] = @rvcLoginID
 				And		[Password] = @rvcPassword )
 	Begin
 		Update	[Login]
-		Set		@date = [LastLoginDate] = GETDATE()
+		Set		@dtLastLoginDate = [LastLoginDate] = GETDATE()
 		
-		Select	@date
+		Select	@dtLastLoginDate
 	End
 END

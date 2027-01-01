@@ -4,7 +4,7 @@ If Exists (Select *
            Where  SPECIFIC_SCHEMA = 'dbo'
            And	  SPECIFIC_NAME = 'usp_Del_Production')
 	
-	Drop Procedure dbo.usp_Del_Production
+	Drop Procedure usp_Del_Production
 Go
 Set ANSI_NULLS On
 Go
@@ -21,10 +21,51 @@ Who            Date           Description
 
 ***************************************************************/ 
 -- Procedure Block
-CREATE PROCEDURE [dbo].[usp_Del_Production]
+CREATE PROCEDURE usp_Del_Production
 		@riProductionID		int
 AS
 BEGIN
+
+	Declare @dtSalaryMonth datetime,
+			@iDelOrderID int,
+			@iDelOperatorID int,
+			@iReseed int
+	
+	-- get delete production key values
+	Select	@iDelOrderID = P.[FkOrderID],
+			@dtSalaryMonth = P.[ProductionDate],
+			@iDelOperatorID = P.[FkOperatorID]
+	From	[Production] P
+	Where	P.[PkProductionID] = @riProductionID
+	
+
+	
+	/* begin HAS INVOICE FOR THIS ORDER (PRODUCTION) */
+	-- if, this order has invoice
+	If Exists (	Select	1	From	Invoice Inv
+				Where	Inv.FkOrderID = @iDelOrderID )
+	Begin
+			-- if, this production is done before invoice generation
+			-- then it means this Production has been invoiced
+			If Exists (	Select	1
+						From	Production Prd
+						Inner Join Invoice Inv On Inv.FkOrderID = Prd.FkOrderID
+						Where	Prd.ProductionDate <= Inv.InvoiceDate
+						And		Prd.PkProductionID = @riProductionID )
+			Begin
+				RaisError('This Production cannot be deleted. Because it is being Invoiced.',16,1)				
+				Return
+			End
+	End
+	/* end HAS INVOICE FOR THIS ORDER (PRODUCTION) */
+	
+	----------------------------------------------------------------------------------
+	
+
 	Delete	From [Production]
 	Where	[PkProductionID] = @riProductionID
+	
+	Set @iReseed = @riProductionID - 1	
+	DBCC CHECKIDENT([SalaryPayment], RESEED, @iReseed);
+	
 END

@@ -318,7 +318,10 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=FormatDateTime(Fields!SalaryPaymentDate.Value, DateFormat.ShortDate)</Value>
+                              <Value>=
+IIF(IsDate(Fields!SalaryPaymentDate.Value),
+FormatDateTime(Fields!SalaryPaymentDate.Value, DateFormat.ShortDate),
+"")</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
                                 <FontSize>8pt</FontSize>
@@ -341,6 +344,7 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
+                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>

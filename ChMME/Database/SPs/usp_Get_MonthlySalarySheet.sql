@@ -38,8 +38,7 @@ BEGIN
 	Insert Into #MonthlySalaryPaymentSheet
 	exec usp_Get_PaidSalaryBalanceSheet @rdtForMonth
 
-	Select	Max(SalaryPaymentDate) SalaryPaymentDate,
-			Max(SalaryOfMonth) SalaryOfMonth,
+	Select	Max(SalaryOfMonth) SalaryOfMonth,
 			EmployeeName,
 			Cast(Max(TotalSalary) as decimal(10,2)) TotalSalary,
 			Cast(Sum(PaidSalary) as decimal(10,2)) PaidSalary,

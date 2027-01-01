@@ -4,14 +4,14 @@ If Exists (Select *
            Where  SPECIFIC_SCHEMA = 'dbo'
            And	  SPECIFIC_NAME = 'usp_Del_Invoice')
 	
-	Drop Procedure dbo.usp_Del_Invoice
+	Drop Procedure usp_Del_Invoice
 Go
 Set ANSI_NULLS On
 Go
 Set QUOTED_IDENTIFIER On
 Go
 /***************************************************************
-Module      : usp_Get_Member
+Module      : usp_Del_Invoice
 Created By  : Raza us Samad (raza)
 Created On  : Dec 25, 2011
 Description : get Member info against LoginId
@@ -21,10 +21,17 @@ Who            Date           Description
 
 ***************************************************************/ 
 -- Procedure Block
-CREATE PROCEDURE [dbo].[usp_Del_Invoice]
+CREATE PROCEDURE usp_Del_Invoice
 		@riPkInvoiceID	int
 AS
 BEGIN
+	
+	Declare @iReseed int
+	
 	Delete	From [Invoice]
 	Where	[PkInvoiceID] = @riPkInvoiceID
+	
+	Set @iReseed = @riPkInvoiceID - 1	
+	DBCC CHECKIDENT([SalaryPayment], RESEED, @iReseed)
+	
 END

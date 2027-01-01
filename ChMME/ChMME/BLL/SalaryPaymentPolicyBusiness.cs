@@ -13,12 +13,11 @@ namespace ChMME.BLL
             return ChocosDb.ExecuteDataSet(SPsName.Get_SalaryPolicy, policyNumber, onlyActive).Tables[0];
         }
 
-        public static int? GetPolicyUsageBySalaryMonth(DateTime paymentMonth)
+        public static bool GetPolicyUsageBySalaryMonth(DateTime paymentMonth)
         {
-            int? value = null;
-            object PolicyID = ChocosDb.ExecuteScalar(SPsName.Get_PolicyUsageBySalaryMonth, paymentMonth);
+            object isPolicyUsing = ChocosDb.ExecuteScalar(SPsName.Get_PolicyUsageBySalaryMonth, paymentMonth);
 
-            return (PolicyID == null) ? value : Convert.ToInt32(PolicyID.ToString());
+            return (isPolicyUsing == "0") ? false : true;
         }
 
         public static List<SalaryPolicyLine> GetSalaryPaymentPolicyLine(int salaryPolicyId)

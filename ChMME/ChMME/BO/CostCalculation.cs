@@ -14,32 +14,32 @@ namespace ChMME.BO
             set { _PkProductionID = value; }
         }
 
-        double _ConeConsumptionCost;
-        public double ConeConsumptionCost
+        double _ConsumedThreadCost;
+        public double ConsumedThreadCost
         {
-            get { return _ConeConsumptionCost; }
-            set { _ConeConsumptionCost = value; }
+            get { return _ConsumedThreadCost; }
+            set { _ConsumedThreadCost = value; }
         }
 
-        double _ZariConsumptionCost;
-        public double ZariConsumptionCost
+        double _ConsumedZariCost;
+        public double ConsumedZariCost
         {
-            get { return _ZariConsumptionCost; }
-            set { _ZariConsumptionCost = value; }
+            get { return _ConsumedZariCost; }
+            set { _ConsumedZariCost = value; }
         }
 
-        double _SequenceConsumptionCost;
-        public double SequenceConsumptionCost
+        double _ConsumedSequenceCost;
+        public double ConsumedSequenceCost
         {
-            get { return _SequenceConsumptionCost; }
-            set { _SequenceConsumptionCost = value; }
+            get { return _ConsumedSequenceCost; }
+            set { _ConsumedSequenceCost = value; }
         }
 
-        double _ConePurchasePrice;
-        public double ConePurchasePrice
+        double _ThreadPurchasePrice;
+        public double ThreadPurchasePrice
         {
-            get { return _ConePurchasePrice; }
-            set { _ConePurchasePrice = value; }
+            get { return _ThreadPurchasePrice; }
+            set { _ThreadPurchasePrice = value; }
         }
 
         double _ZariPurchasePrice;
@@ -49,18 +49,32 @@ namespace ChMME.BO
             set { _ZariPurchasePrice = value; }
         }
 
-        double _SequncePurchasePrice;
-        public double SequncePurchasePrice
+        double _SequencePurchasePrice;
+        public double SequencePurchasePrice
         {
-            get { return _SequncePurchasePrice; }
-            set { _SequncePurchasePrice = value; }
+            get { return _SequencePurchasePrice; }
+            set { _SequencePurchasePrice = value; }
         }
 
-        int _TotalConsumedCone;
-        public int TotalConsumedCone
+        int _ConsumedThreadCones;
+        public int ConsumedThreadCones
         {
-            get { return _TotalConsumedCone; }
-            set { _TotalConsumedCone = value; }
+            get { return _ConsumedThreadCones; }
+            set { _ConsumedThreadCones = value; }
+        }
+
+        int _ConsumedZariCones;
+        public int ConsumedZariCones
+        {
+            get { return _ConsumedZariCones; }
+            set { _ConsumedZariCones = value; }
+        }
+
+        int _ConsumedSequenceDiscs;
+        public int ConsumedSequenceDiscs
+        {
+            get { return _ConsumedSequenceDiscs; }
+            set { _ConsumedSequenceDiscs = value; }
         }
     }
 }

@@ -32,7 +32,6 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tsStandardBar = new System.Windows.Forms.ToolStrip();
             this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
-            this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
             this.grdSearchResult = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnFind = new System.Windows.Forms.Button();
@@ -51,8 +50,7 @@
             this.tsStandardBar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.tsStandardBar.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.tsStandardBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tslblFormName,
-            this.tsbtnClear});
+            this.tslblFormName});
             this.tsStandardBar.Location = new System.Drawing.Point(0, 0);
             this.tsStandardBar.Name = "tsStandardBar";
             this.tsStandardBar.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
@@ -69,15 +67,6 @@
             this.tslblFormName.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
             this.tslblFormName.Size = new System.Drawing.Size(241, 28);
             this.tslblFormName.Text = "Invoice Balance Sheet";
-            // 
-            // tsbtnClear
-            // 
-            this.tsbtnClear.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.tsbtnClear.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.tsbtnClear.Name = "tsbtnClear";
-            this.tsbtnClear.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
-            this.tsbtnClear.Size = new System.Drawing.Size(24, 28);
-            this.tsbtnClear.Text = "&Clear";
             // 
             // grdSearchResult
             // 
@@ -198,7 +187,6 @@
 
         private System.Windows.Forms.ToolStrip tsStandardBar;
         private System.Windows.Forms.ToolStripLabel tslblFormName;
-        private System.Windows.Forms.ToolStripButton tsbtnClear;
         private System.Windows.Forms.DataGridView grdSearchResult;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btnFind;
