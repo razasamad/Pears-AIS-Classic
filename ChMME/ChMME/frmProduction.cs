@@ -2,8 +2,8 @@
 using System.Data;
 using System.Text;
 using System.Windows.Forms;
+using System.Data.SqlClient;
 using ChMME.BLL;
-using BO = ChMME.BO;
 
 namespace ChMME
 {
@@ -122,6 +122,7 @@ namespace ChMME
                     production.MachineNumber = machineNumberComboBox.SelectedItem.ToString();
 
                     production.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+
 
                     if (SaveCostCalculation(ProductionBusiness.SaveProduction(production)))
                         MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
@@ -273,10 +274,10 @@ namespace ChMME
                 if (isConcatenate == true) filter.Append("AND ");
                 filter.Append(string.Format("fkHelperId = '{0}'", helperComboBox.SelectedValue.ToString()));
             }
-            if (helperComboBox.SelectedIndex > 0)
+            if (billNumberComboBox.SelectedIndex > 0)
             {
                 if (isConcatenate == true) filter.Append("AND ");
-                filter.Append(string.Format("PkBillingId = '{0}'", billNumberComboBox.Text.Trim()));
+                filter.Append(string.Format("FkBillingId = '{0}'", billNumberComboBox.SelectedValue.ToString()));
             }
 
             return (filter.ToString() != string.Empty) ? filter.ToString() : null;
@@ -338,11 +339,6 @@ namespace ChMME
             numberOfSuitsTextBox.Text =
             totalYardTextBox.Text =
             currentStitchTextBox.Text = string.Empty;
-
-            if (operatorComboBox.Items.Count > 0)
-                operatorComboBox.SelectedIndex = 0;
-            if (helperComboBox.Items.Count > 0)
-                helperComboBox.SelectedIndex = 0;
         }
         #endregion
 
@@ -407,28 +403,6 @@ namespace ChMME
                 nightRadioButton.Checked = true;
             else
                 dayRadioButton.Checked = true;
-
-            /*
-            // Get Operator
-            operatorComboBox.SelectedIndex =
-                    operatorComboBox.Items.IndexOf(((DataRowView)productionBindingSource.Current)["FkOperatorId"]);
-
-            // Get Billing
-            billNumberComboBox.SelectedIndex =
-                    billNumberComboBox.Items.IndexOf(((DataRowView)productionBindingSource.Current)["FkBillingId"]);
-
-
-            // Get Helper
-            if (productionBindingSource.Position >= 0 &&
-                (
-                    (productionBindingSource.Current as DataRowView).Row["FkHelperId"] != null &&
-                    Convert.ToInt32((productionBindingSource.Current as DataRowView).Row["FkHelperId"]) > 0
-                ))
-            {
-                helperComboBox.SelectedIndex =
-                    helperComboBox.Items.IndexOf(((DataRowView)productionBindingSource.Current)["FkHelperId"]);
-            }
-            */
         }
 
         private void stitchQuantityTextBox_TextChanged(object sender, EventArgs e)
@@ -460,8 +434,8 @@ namespace ChMME
             decimal cpd = Math.Round(Convert.ToDecimal(ms) / Convert.ToDecimal(spc), 2);
 
             // (stitches per head)
-            //int sph = Convert.ToInt32(cs / heads);
-            int sph = Convert.ToInt32(ms / heads);
+            int sph = Convert.ToInt32(cs / heads);
+            //int sph = Convert.ToInt32(ms / heads);
 
             // (consumption per cone = stitch per head / stitch per cone)
             decimal cpc = Math.Round(Convert.ToDecimal(sph) / Convert.ToDecimal(spc), 2);

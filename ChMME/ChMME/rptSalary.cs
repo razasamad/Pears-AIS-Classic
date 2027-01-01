@@ -46,10 +46,14 @@ namespace ChMME
         {
             List<Expense> list = null;
 
-            DateTime baseDate = dtpkrFromDate.Value;
+            DateTime fromDate = dtpkrFromDate.Value;
+            DateTime toDate = dtpkrToDate.Value;
 
-            DateTime fromDate = baseDate.AddDays(-baseDate.Day + 1);
-            DateTime toDate = baseDate.AddMonths(1).AddDays(-baseDate.Day);
+            // from day of From-Month
+            fromDate = fromDate.AddDays(-fromDate.Day + 1);
+
+            // to last day of To-Month
+            toDate = toDate.AddMonths(1).AddDays(-toDate.Day);
 
             // get selected employee salary record
             list = ExpenseBusiness.GetEmployeeSalaryPrint(fromDate, toDate);

@@ -2,6 +2,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
+using System.Data;
 using ChMME.BLL;
 
 namespace ChMME
@@ -20,7 +21,7 @@ namespace ChMME
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (IsValid())
+            if (IsValid() && ConfirmOldPassword())
             {
                 if (BaseBusiness.ChocosDb.ExecuteNonQuery(SPsName.Set_Login, HelperFunction.GetSHA1(txtNewPwd.Text)) > 0)
                     MessageBox.Show(HelperFunction.GetMessageById(995), HelperFunction.GetMessageById(994));
@@ -28,7 +29,6 @@ namespace ChMME
             }
             else
             {
-                MessageBox.Show(HelperFunction.GetMessageById(500), HelperFunction.GetMessageById(501));
                 return;
             }
         }
@@ -38,9 +38,35 @@ namespace ChMME
             txtOldPwd.Focus();
         }
 
+        private bool ConfirmOldPassword()
+        {
+            bool ret;
+            object password = BaseBusiness.ChocosDb.ExecuteScalar(CommandType.Text, "Select Password From Login");
+
+            if (password.ToString() == HelperFunction.GetSHA1(txtOldPwd.Text))
+                ret = true;
+            else
+            {
+                ret = false;
+                MessageBox.Show(HelperFunction.GetMessageById(550));
+            }
+
+            return ret;
+        }
+
         private bool IsValid()
         {
-            return txtNewPwd.Text == txtConfirmPwd.Text;
+            bool ret;
+
+            if (txtNewPwd.Text == txtConfirmPwd.Text)
+                ret = true;
+            else
+            {
+                ret = false;
+                MessageBox.Show(HelperFunction.GetMessageById(500), HelperFunction.GetMessageById(501));
+            }
+
+            return ret;
         }
     }
 }

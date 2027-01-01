@@ -55,7 +55,7 @@ namespace ChMME
             object reader = BaseBusiness.ChocosDb.ExecuteScalar(SPsName.Is_TrailExpired, DateTime.Now);
 
             // if 10days passed
-            if (reader.ToString() == "1")
+            if ((bool)reader)
             {
                 MessageBox.Show(HelperFunction.GetMessageById(192));
                 Application.Exit();
@@ -64,22 +64,22 @@ namespace ChMME
 
             else
             {
-                //frmLogin login = new frmLogin();
+                frmLogin login = new frmLogin();
 
-                //while (!MdiInformer.IsLogin && login.DialogResult != DialogResult.Cancel)
-                //{
-                //    login.ShowDialog();
-                //}
+                while (!MdiInformer.IsLogin && login.DialogResult != DialogResult.Cancel)
+                {
+                    login.ShowDialog();
+                }
 
-                //if (MdiInformer.IsLogin)
-                //{
+                if (MdiInformer.IsLogin)
+                {
                     try
                     {
                         Application.Run(new mdiMain());
                     }
                     catch (Exception exp)
                     { MessageBox.Show(exp.Message); }
-                //}
+                }
             }
         }
     }

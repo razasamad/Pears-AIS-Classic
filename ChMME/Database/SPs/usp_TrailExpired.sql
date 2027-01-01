@@ -22,19 +22,21 @@ Who            Date           Description
 ***************************************************************/ 
 -- Procedure Block
 CREATE PROCEDURE [dbo].[usp_TrailExpired]
-	@currentDate	datetime
+	@rdtCurrentDate	datetime
 AS
 BEGIN
-	Declare @startDate datetime,
-			@endDate datetime
 
-	Select	@endDate = s.[TrailPeriodDate]
+	Declare @dtTrailExpirayDate datetime,
+			@bIsExpired bit
+
+	Select	@dtTrailExpirayDate = s.[TrailPeriodDate]
 	From	[SystemInstallation] s
 	
-	If(@currentDate > @endDate)
-		Select 1
+	If(Convert(datetime, cast(@rdtCurrentDate as char(11))) > Convert(datetime, cast(@dtTrailExpirayDate as char(11))))
+		Set @bIsExpired = 1
 	Else
-		Select 0
+		Set @bIsExpired = 0
+		
+	Select @bIsExpired
 	
-	return
 END

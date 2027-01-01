@@ -115,6 +115,15 @@ namespace ChMME {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Your old password does not match. Please enter correct password..
+        /// </summary>
+        public static string _550 {
+            get {
+                return ResourceManager.GetString("550", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Database not found.
         /// </summary>
         public static string _930 {

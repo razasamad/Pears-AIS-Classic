@@ -27,23 +27,32 @@ CREATE PROCEDURE [dbo].[usp_Get_EmployeeSalary]
       @rdtToDate		datetime
 AS
 BEGIN
+	-- get only date part from DateTime
+	-- Convert(datetime, cast(@rdtToDate as char(11)))
+
 	-- get all employee expense
 	If @riEmployeeId = -1
 	Begin
-		Select	s.PkSalaryId, [SalaryMonth], [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
-		From	[Employee] e
-		Inner Join [OperatorSalary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
-		Where	(s.[SalaryMonth] >= @rdtFromDate)
-		And		(s.[SalaryMonth] <= @rdtToDate)
+		Select	Sal.PkSalaryId, Sal.[SalaryMonth],
+				Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ') -' +
+					Case	When Sal.IsHeadCount42 = 1 Then ' 42 Heads'
+							Else ' 21 Heads'
+					End  as 'EmployeeName', Sal.[SalaryAmount]
+		From	[Employee] Emp
+		Inner Join [OperatorSalary] Sal	On Sal.[fkEmployeeId] = Emp.[PkEmployeeId]
+		Where	(Convert(datetime, cast(Sal.[SalaryMonth] as CHAR(11))) >= Convert(datetime, cast(@rdtFromDate as char(11))))
+		And		(Convert(datetime, cast(Sal.[SalaryMonth] as CHAR(11))) <= Convert(datetime, cast(@rdtToDate as char(11))))
 		
 		Union All
 		
-		Select	s.PkSalaryId, [SalaryDate] as 'SalaryMonth', [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
-		From	[Employee] e
-		Inner Join [Salary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
-		Where	e.[PkEmployeeId] = s.[FkEmployeeId]		
-		And		(s.[SalaryDate] >= @rdtFromDate)
-		And		(s.[SalaryDate] <= @rdtToDate)
+		Select	Sal.PkSalaryId, Sal.[SalaryDate] as 'SalaryMonth',
+				Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ')' as 'EmployeeName',
+				Sal.[SalaryAmount]
+		From	[Employee] Emp
+		Inner Join [Salary] Sal	On Sal.[fkEmployeeId] = Emp.[PkEmployeeId]
+		Where	Emp.[PkEmployeeId] = Sal.[FkEmployeeId]		
+		And		(Convert(datetime, cast(Sal.[SalaryDate] as CHAR(11))) >= Convert(datetime, cast(@rdtFromDate as char(11))))
+		And		(Convert(datetime, cast(Sal.[SalaryDate] as CHAR(11))) <= Convert(datetime, cast(@rdtToDate as char(11))))
 		
 		Order By [EmployeeName]
 	End
@@ -57,23 +66,29 @@ BEGIN
 	
 		If(@empType = 'operator')
 		Begin
-			Select	s.PkSalaryId, [SalaryMonth], [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
-			From	[Employee] e
-			Inner Join [OperatorSalary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
-			Where	e.[PkEmployeeId] = s.[FkEmployeeId]		
-			And		(s.[SalaryMonth] >= @rdtFromDate)
-			And		(s.[SalaryMonth] <= @rdtToDate)
-			Order By [EmployeeName]
+			Select	Sal.PkSalaryId, Sal.[SalaryMonth],
+					Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ') -' +
+						Case	When Sal.IsHeadCount42 = 1 Then ' 42 Heads'
+								Else ' 21 Heads'
+						End  as 'EmployeeName', Sal.[SalaryAmount]
+			From	[Employee] Emp
+			Inner Join [OperatorSalary] Sal	On Sal.[fkEmployeeId] = Emp.[PkEmployeeId]
+			Where	Emp.[PkEmployeeId] = Sal.[FkEmployeeId]		
+			And		(Convert(datetime, cast(Sal.[SalaryMonth] as CHAR(11))) >= Convert(datetime, cast(@rdtFromDate as char(11))))
+			And		(Convert(datetime, cast(Sal.[SalaryMonth] as CHAR(11))) <= Convert(datetime, cast(@rdtToDate as char(11))))
+			Order By Emp.[EmployeeName]
 		End
 		Else
 		Begin
-			Select	s.PkSalaryId, [SalaryDate] as 'SalaryMonth', [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
-			From	[Employee] e
-			Inner Join [Salary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
-			Where	e.[PkEmployeeId] = s.[FkEmployeeId]		
-			And		(s.[SalaryDate] >= @rdtFromDate)
-			And		(s.[SalaryDate] <= @rdtToDate)
-			Order By [EmployeeName]
+			Select	Sal.PkSalaryId, Sal.[SalaryDate] as 'SalaryMonth',
+					Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ')' as 'EmployeeName',
+					Sal.[SalaryAmount]
+			From	[Employee] Emp
+			Inner Join [Salary] Sal	On Sal.[fkEmployeeId] = Emp.[PkEmployeeId]
+			Where	Emp.[PkEmployeeId] = Sal.[FkEmployeeId]		
+			And		(Convert(datetime, cast(Sal.[SalaryDate] as CHAR(11))) >= Convert(datetime, cast(@rdtFromDate as char(11))))
+			And		(Convert(datetime, cast(Sal.[SalaryDate] as CHAR(11))) <= Convert(datetime, cast(@rdtToDate as char(11))))
+			Order By Emp.[EmployeeName]
 		End
 	End
 END

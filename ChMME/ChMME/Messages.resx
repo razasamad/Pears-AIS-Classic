@@ -135,6 +135,9 @@
   <data name="501" xml:space="preserve">
     <value>Confirm Password</value>
   </data>
+  <data name="550" xml:space="preserve">
+    <value />
+  </data>
   <data name="930" xml:space="preserve">
     <value>Database not found</value>
   </data>
@@ -164,5 +167,8 @@
   </data>
   <data name="999" xml:space="preserve">
     <value>You are a victim of Piracy. Buy origional copy to use this Product.</value>
+  </data>
+  <data name="550" xml:space="preserve">
+    <value>Your old password does not match. Please enter correct password.</value>
   </data>
 </root>
