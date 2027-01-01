@@ -42,17 +42,7 @@ namespace ChMME
 
         private void tsbtnSearch_Click(object sender, EventArgs e)
         {
-            //reset the report viewer
-            rptvExpense.Reset();
-
-            //set processing to local mode
-            rptvExpense.ProcessingMode = ProcessingMode.Local;
-            rptvExpense.LocalReport.DataSources.Clear();
-            rptvExpense.LocalReport.ReportPath = null;
-            rptvExpense.LocalReport.ReportEmbeddedResource = "ChMME.rptExpense.rdlc";
-
-            rptvExpense.LocalReport.DataSources.Add(ReportSource());
-            rptvExpense.RefreshReport();
+            HelperFunction.SetReportPrint(rptvExpense, ReportSource(), "rptExpense");
         }
 
         private ReportDataSource ReportSource()

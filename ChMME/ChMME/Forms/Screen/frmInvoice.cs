@@ -224,12 +224,13 @@ namespace ChMME
 
         private void frmInvoice_FormClosing(object sender, FormClosingEventArgs e)
         {
-            MdiInformer.CloseWindow(MdiInformer.Windows.Invoice);
+            MdiInformer.CloseWindow(MdiInformer.Windows.InvoiceBill);
         }
 
         private void frmInvoice_Load(object sender, EventArgs e)
         {
             helpHandler.ClearControls();
+            HelperFunction.SetSearchControlColor(invoiceNumberTextBox);
 
             btnPick.Enabled = false;
             pnlOrderStitch.Visible = false;

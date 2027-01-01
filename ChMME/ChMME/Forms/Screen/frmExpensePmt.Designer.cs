@@ -101,8 +101,9 @@
             // 
             // expensePaymentDateDateTimePicker
             // 
+            this.expensePaymentDateDateTimePicker.CustomFormat = "MMM dd, yyyy";
             this.expensePaymentDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.expensePaymentDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.expensePaymentDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.expensePaymentDateDateTimePicker.Location = new System.Drawing.Point(495, 16);
             this.expensePaymentDateDateTimePicker.Name = "expensePaymentDateDateTimePicker";
             this.expensePaymentDateDateTimePicker.Size = new System.Drawing.Size(200, 22);

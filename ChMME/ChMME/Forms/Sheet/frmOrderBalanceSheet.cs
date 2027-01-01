@@ -40,7 +40,7 @@ namespace ChMME
                 return;
             }
 
-            grdSearchResult.DataSource = OrderBusiness.GetOrderSheet(_ucPartyDesigns.SelectedKeyID);
+            grdSearchResult.DataSource = OrderBusiness.GetOrderBalanceSheet(_ucPartyDesigns.SelectedKeyID);
             grdSearchResult.AutoResizeColumns();
 
             if (grdSearchResult.Rows.Count > 0)

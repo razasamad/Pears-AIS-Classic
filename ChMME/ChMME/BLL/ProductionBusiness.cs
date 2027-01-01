@@ -42,6 +42,11 @@ namespace ChMME.BLL
             return ChocosDb.ExecuteDataSet(SPsName.Get_ProductionReport, machineNum, designNum, shift, fromDate, toDate).Tables[0];
         }
 
+        public static DataTable GetProductionEarningPrint(DateTime fromDate, DateTime toDate, string machineNum = "", string designNum = "", string shift = "")
+        {
+            return ChocosDb.ExecuteDataSet(SPsName.Get_EarnedProductionReport, machineNum, designNum, shift, fromDate, toDate).Tables[0];
+        }
+
         public static int SaveCostCalculation(CostCalculation cc)
         {
             object productionID =

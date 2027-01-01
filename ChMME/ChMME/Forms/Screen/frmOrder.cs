@@ -119,6 +119,7 @@ namespace ChMME
 
         private void frmOrder_Load(object sender, EventArgs e)
         {
+            HelperFunction.SetSearchControlColor(orderNumberTextBox, partyNameTextBox);
             helpHandler.ClearControls();
             AutoCompleteBindings();
 

@@ -71,7 +71,7 @@ namespace ChMME
         private void frmExpense_Load(object sender, EventArgs e)
         {
             WindowState = FormWindowState.Maximized;
-
+            HelperFunction.SetSearchControlColor(expensePaymentDateDateTimePicker);
             helpHandler.ClearControls();
             expensePaymentDateDateTimePicker.Focus();
         }

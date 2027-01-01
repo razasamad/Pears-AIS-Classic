@@ -19,6 +19,13 @@ namespace ChMME.UserControls
             set { _SelectedKeyID = value; }
         }
 
+        private bool _AllowToDelete;
+        public bool AllowToDelete
+        {
+            get { return _AllowToDelete; }
+            set { _AllowToDelete = value; }
+        }
+
         private string _TitleHeading;
         private string _DeleteFromTable = string.Empty;
 
@@ -53,6 +60,9 @@ namespace ChMME.UserControls
         {
             _DataSource = dataSource;
             _TitleHeading = titleHeading;
+
+            _AllowToDelete = false;
+            tsbtnDelete.Enabled = false;
         }
 
         /// <summary>
@@ -65,26 +75,31 @@ namespace ChMME.UserControls
             : this(titleHeading, dataSource)
         {
             _DeleteFromTable = BusinessGenerics.DBTables[tableName];
+
+            _AllowToDelete = true;
+            tsbtnDelete.Enabled = true;
         }
 
+        /// <summary>
+        /// Use to Delete a record, using Business Specific class for that Module
+        /// </summary>
+        /// <param name="titleHeading"></param>
+        /// <param name="dataSource"></param>
+        /// <param name="methodUseToDelete">A method of Business Class use to Delete records</param>
         public frmSearch(string titleHeading, DataTable dataSource, DeleteRecord methodUseToDelete)
             : this(titleHeading, dataSource)
         {
             _DeleteThisRecord += methodUseToDelete;
+
+            _AllowToDelete = true;
+            tsbtnDelete.Enabled = true;
         }
 
         private void frmSearch_Load(object sender, EventArgs e)
         {
             _ucSearchGrid = new ucSelectionGrid(_TitleHeading);
-            _ucSearchGrid.Grid.RowsDefaultCellStyle.ForeColor = Color.Black;
             _ucSearchGrid.DataSource = _DataSource;
-            pnlSearch.Controls.Clear();
-            pnlSearch.Controls.Add(_ucSearchGrid);
-            _ucSearchGrid.Grid.ClearSelection();
-            _ucSearchGrid.Size = new Size(pnlSearch.Size.Width, pnlSearch.Size.Height);
-            _ucSearchGrid.Show();
-
-            //_ucSearchGrid.ParentMethodCall += new CallBackEvent(SelectedID);
+            _ucSearchGrid.LoadIntoParent(pnlSearch);            
         }
 
         private void tsbtnReturn_Click(object sender, EventArgs e)

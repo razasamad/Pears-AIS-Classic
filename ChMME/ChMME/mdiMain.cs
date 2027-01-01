@@ -11,6 +11,7 @@
 using System;
 using ChMME.Forms.Screen;
 using System.Windows.Forms;
+using ChMME.Forms.Report;
 
 namespace ChMME
 {
@@ -52,7 +53,7 @@ namespace ChMME
 
         private void miInvoice_Click(object sender, EventArgs e)
         {
-            MdiInformer.OpenForm(new frmInvoice(), MdiInformer.Windows.Invoice, this);
+            MdiInformer.OpenForm(new frmInvoice(), MdiInformer.Windows.InvoiceBill, this);
         }
 
         private void miPolicy_Click(object sender, EventArgs e)
@@ -141,12 +142,12 @@ namespace ChMME
 
         private void miInvoiceRpt_Click(object sender, EventArgs e)
         {
-            MdiInformer.OpenForm(new rptInvoice(), MdiInformer.Windows.InvoiceReport, this);
+            MdiInformer.OpenForm(new rptInvoiceBill(), MdiInformer.Windows.InvoiceReport, this);
         }
 
-        private void miReceiveRpt_Click(object sender, EventArgs e)
+        private void miEarnedProBalRpt_Click(object sender, EventArgs e)
         {
-            //MdiInformer.OpenForm(new rptReceivingBalance(), MdiInformer.Windows.ReceivingBalanceReport, this);
+            MdiInformer.OpenForm(new rptProductionEarn(), MdiInformer.Windows.ReceivingBalanceReport, this);
         }
 
         private void miPaidSalBalRpt_Click(object sender, EventArgs e)
@@ -161,7 +162,7 @@ namespace ChMME
 
         private void miInvoiceBalRpt_Click(object sender, EventArgs e)
         {
-            MdiInformer.OpenForm(new rptInvoiceBalance(), MdiInformer.Windows.InvoiceBalanceReport, this);
+            MdiInformer.OpenForm(new rptOrderBalance(), MdiInformer.Windows.InvoiceBalanceReport, this);
         }
         #endregion
         #endregion

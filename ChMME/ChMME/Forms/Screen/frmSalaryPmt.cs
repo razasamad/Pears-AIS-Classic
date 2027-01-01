@@ -83,6 +83,7 @@ namespace ChMME
 
         private void frmSalary_Load(object sender, EventArgs e)
         {
+            HelperFunction.SetSearchControlColor(employeeNameComboBox, salaryOfMonthDateTimePicker);
             helpHandler.ClearControls();
 
             try

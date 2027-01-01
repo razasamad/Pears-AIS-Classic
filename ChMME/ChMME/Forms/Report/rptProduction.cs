@@ -44,17 +44,7 @@ namespace ChMME
 
         private void tsbtnSearch_Click(object sender, EventArgs e)
         {
-            //reset the report viewer
-            rptvProduction.Reset();
-
-            //set processing to local mode
-            rptvProduction.ProcessingMode = ProcessingMode.Local;
-            rptvProduction.LocalReport.DataSources.Clear();
-            rptvProduction.LocalReport.ReportPath = null;
-            rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.rptProduction.rdlc";
-
-            rptvProduction.LocalReport.DataSources.Add(ReportSource());
-            rptvProduction.RefreshReport();
+            HelperFunction.SetReportPrint(rptvProduction, ReportSource(), "rptProduction");
         }
 
         private ReportDataSource ReportSource()

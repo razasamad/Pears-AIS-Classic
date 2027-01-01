@@ -23,6 +23,7 @@ namespace ChMME
 
         private void frmEmployee_Load(object sender, EventArgs e)
         {
+            HelperFunction.SetSearchControlColor(employeeCodeTextBox, employeeNameTextBox);
             helpHandler.ClearControls();
             WindowState = FormWindowState.Maximized;
 

@@ -10,100 +10,99 @@ namespace ChMME.BO
 {
     class OrderBalanceSheetPrint
     {
-        private string _ProcessDate;
-
-        public string ProcessDate
+        private DateTime _ProcessDate;
+        public DateTime ProcessDate
         {
             get { return _ProcessDate; }
             set { _ProcessDate = value; }
         }
-        private string _OrderNumber;
 
+        private string _OrderNumber;
         public string OrderNumber
         {
             get { return _OrderNumber; }
             set { _OrderNumber = value; }
         }
-        private string _OrderCost;
 
-        public string OrderCost
+        private Double _OrderCost;
+        public Double OrderCost
         {
             get { return _OrderCost; }
             set { _OrderCost = value; }
         }
-        private string _RemOrder;
 
-        public string RemOrder
+        private Double _RemOrder;
+        public Double RemOrder
         {
             get { return _RemOrder; }
             set { _RemOrder = value; }
         }
-        private string _NetOrderCost;
 
-        public string NetOrderCost
+        private Double _NetOrderCost;
+        public Double NetOrderCost
         {
             get { return _NetOrderCost; }
             set { _NetOrderCost = value; }
         }
-        private string _AccOrderCost;
 
-        public string AccOrderCost
+        private Double _AccOrderCost;
+        public Double AccOrderCost
         {
             get { return _AccOrderCost; }
             set { _AccOrderCost = value; }
         }
-        private string _InvoiceNumber;
 
+        private string _InvoiceNumber;
         public string InvoiceNumber
         {
             get { return _InvoiceNumber; }
             set { _InvoiceNumber = value; }
         }
-        private string _InvoiceAmount;
 
-        public string InvoiceAmount
+        private Double _InvoiceAmount;
+        public Double InvoiceAmount
         {
             get { return _InvoiceAmount; }
             set { _InvoiceAmount = value; }
         }
-        private string _AccInvoiceAmt;
 
-        public string AccInvoiceAmt
+        private Double _AccInvoiceAmt;
+        public Double AccInvoiceAmt
         {
             get { return _AccInvoiceAmt; }
             set { _AccInvoiceAmt = value; }
         }
-        private string _OrderBalance;
 
-        public string OrderBalance
+        private Double _OrderBalance;
+        public Double OrderBalance
         {
             get { return _OrderBalance; }
             set { _OrderBalance = value; }
         }
-        private string _ReceivingNumber;
 
+        private string _ReceivingNumber;
         public string ReceivingNumber
         {
             get { return _ReceivingNumber; }
             set { _ReceivingNumber = value; }
         }
-        private string _ReceivedAmount;
 
-        public string ReceivedAmount
+        private Double _ReceivedAmount;
+        public Double ReceivedAmount
         {
             get { return _ReceivedAmount; }
             set { _ReceivedAmount = value; }
         }
-        private string _Balance;
 
-        public string Balance
+        private Double _Balance;
+        public Double Balance
         {
             get { return _Balance; }
             set { _Balance = value; }
         }
-        private string _AccRcvAmt;
 
-        public string AccRcvAmt
+        private Double _AccRcvAmt;
+        public Double AccRcvAmt
         {
             get { return _AccRcvAmt; }
             set { _AccRcvAmt = value; }

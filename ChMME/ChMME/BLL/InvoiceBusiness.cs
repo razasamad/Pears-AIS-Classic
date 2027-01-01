@@ -23,9 +23,9 @@ namespace ChMME.BLL
             return ChocosDb.ExecuteDataSet(SPsName.Get_InvoiceBalanceSheet, orderNumber.Trim()).Tables[0];
         }
 
-        public static DataTable GetInvoicePrint(Nullable<DateTime> fromDate, Nullable<DateTime> toDate, string orderNum = "", string partyName = "", string invoiceNumber = "")
+        public static DataTable GetInvoicePrint(string invoiceNumber)
         {
-            return ChocosDb.ExecuteDataSet(SPsName.Get_InvoicePrint, orderNum, partyName, invoiceNumber, fromDate, toDate).Tables[0];
+            return ChocosDb.ExecuteDataSet(SPsName.Get_InvoiceBillPrint, invoiceNumber).Tables[0];
         }
     }
 }

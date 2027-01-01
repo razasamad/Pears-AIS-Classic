@@ -289,7 +289,7 @@
             // receivingNumberTextBox
             // 
             this.receivingNumberTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.receivingNumberTextBox.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.receivingNumberTextBox.BackColor = System.Drawing.Color.White;
             this.receivingNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.receivePaymentBindingSource, "ReceivingNumber", true));
             this.receivingNumberTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.receivingNumberTextBox.ForeColor = System.Drawing.Color.White;

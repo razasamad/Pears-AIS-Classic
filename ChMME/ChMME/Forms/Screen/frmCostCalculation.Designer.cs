@@ -52,7 +52,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmCostCalculation));
             this.tsStandardBar = new System.Windows.Forms.ToolStrip();
             this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.pnlBody = new System.Windows.Forms.Panel();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.consumedZariQtyTextBox = new System.Windows.Forms.TextBox();
             this.costCalculationPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -61,6 +61,7 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.consumedSequenceCostTextBox = new System.Windows.Forms.TextBox();
             this.consumedZariCostTextBox = new System.Windows.Forms.TextBox();
+            this.totalCostTextBox = new System.Windows.Forms.TextBox();
             this.consumedThreadCostTextBox = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.zariPurchasePriceTextBox = new System.Windows.Forms.TextBox();
@@ -81,7 +82,6 @@
             this.productionTextBox = new System.Windows.Forms.TextBox();
             this.lblNoRecord = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.totalCostTextBox = new System.Windows.Forms.TextBox();
             consumedSequenceQtyLabel = new System.Windows.Forms.Label();
             consumedZariQtyLabel = new System.Windows.Forms.Label();
             consumedThreadQtyLabel = new System.Windows.Forms.Label();
@@ -103,7 +103,7 @@
             headOffLabel = new System.Windows.Forms.Label();
             totalCostLabel = new System.Windows.Forms.Label();
             this.tsStandardBar.SuspendLayout();
-            this.panel1.SuspendLayout();
+            this.pnlBody.SuspendLayout();
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.costCalculationPrintBindingSource)).BeginInit();
             this.groupBox1.SuspendLayout();
@@ -305,6 +305,16 @@
             headOffLabel.Text = "Head Off:";
             headOffLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
+            // totalCostLabel
+            // 
+            totalCostLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            totalCostLabel.Location = new System.Drawing.Point(447, 58);
+            totalCostLabel.Name = "totalCostLabel";
+            totalCostLabel.Size = new System.Drawing.Size(85, 16);
+            totalCostLabel.TabIndex = 76;
+            totalCostLabel.Text = "Total Cost:";
+            totalCostLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
             // tsStandardBar
             // 
             this.tsStandardBar.BackColor = System.Drawing.Color.Transparent;
@@ -330,21 +340,21 @@
             this.tslblFormName.Size = new System.Drawing.Size(183, 28);
             this.tslblFormName.Text = "Production Cost";
             // 
-            // panel1
+            // pnlBody
             // 
-            this.panel1.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.panel1.Controls.Add(this.groupBox4);
-            this.panel1.Controls.Add(this.groupBox1);
-            this.panel1.Controls.Add(this.groupBox2);
-            this.panel1.Controls.Add(this.groupBox3);
-            this.panel1.Controls.Add(this.btnFind);
-            this.panel1.Controls.Add(this.productionTextBox);
-            this.panel1.Controls.Add(this.lblNoRecord);
-            this.panel1.Controls.Add(this.label7);
-            this.panel1.Location = new System.Drawing.Point(92, 39);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(825, 481);
-            this.panel1.TabIndex = 0;
+            this.pnlBody.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.pnlBody.Controls.Add(this.groupBox4);
+            this.pnlBody.Controls.Add(this.groupBox1);
+            this.pnlBody.Controls.Add(this.groupBox2);
+            this.pnlBody.Controls.Add(this.groupBox3);
+            this.pnlBody.Controls.Add(this.btnFind);
+            this.pnlBody.Controls.Add(this.productionTextBox);
+            this.pnlBody.Controls.Add(this.lblNoRecord);
+            this.pnlBody.Controls.Add(this.label7);
+            this.pnlBody.Location = new System.Drawing.Point(92, 39);
+            this.pnlBody.Name = "pnlBody";
+            this.pnlBody.Size = new System.Drawing.Size(825, 481);
+            this.pnlBody.TabIndex = 0;
             // 
             // groupBox4
             // 
@@ -442,6 +452,16 @@
             this.consumedZariCostTextBox.ReadOnly = true;
             this.consumedZariCostTextBox.Size = new System.Drawing.Size(100, 15);
             this.consumedZariCostTextBox.TabIndex = 81;
+            // 
+            // totalCostTextBox
+            // 
+            this.totalCostTextBox.BackColor = System.Drawing.Color.White;
+            this.totalCostTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.totalCostTextBox.Location = new System.Drawing.Point(548, 59);
+            this.totalCostTextBox.Name = "totalCostTextBox";
+            this.totalCostTextBox.ReadOnly = true;
+            this.totalCostTextBox.Size = new System.Drawing.Size(100, 15);
+            this.totalCostTextBox.TabIndex = 77;
             // 
             // consumedThreadCostTextBox
             // 
@@ -671,7 +691,7 @@
             // productionTextBox
             // 
             this.productionTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.productionTextBox.BackColor = System.Drawing.Color.Khaki;
+            this.productionTextBox.BackColor = System.Drawing.Color.White;
             this.productionTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.productionTextBox.Location = new System.Drawing.Point(173, 4);
             this.productionTextBox.Name = "productionTextBox";
@@ -696,32 +716,13 @@
             // 
             this.label7.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.Color.DimGray;
             this.label7.Location = new System.Drawing.Point(56, 4);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(101, 16);
             this.label7.TabIndex = 9;
             this.label7.Text = "Production #";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // totalCostTextBox
-            // 
-            this.totalCostTextBox.BackColor = System.Drawing.Color.White;
-            this.totalCostTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.totalCostTextBox.Location = new System.Drawing.Point(548, 59);
-            this.totalCostTextBox.Name = "totalCostTextBox";
-            this.totalCostTextBox.ReadOnly = true;
-            this.totalCostTextBox.Size = new System.Drawing.Size(100, 15);
-            this.totalCostTextBox.TabIndex = 77;
-            // 
-            // totalCostLabel
-            // 
-            totalCostLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            totalCostLabel.Location = new System.Drawing.Point(447, 58);
-            totalCostLabel.Name = "totalCostLabel";
-            totalCostLabel.Size = new System.Drawing.Size(85, 16);
-            totalCostLabel.TabIndex = 76;
-            totalCostLabel.Text = "Total Cost:";
-            totalCostLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // frmCostCalculation
             // 
@@ -730,7 +731,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1008, 602);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.pnlBody);
             this.Controls.Add(this.tsStandardBar);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmCostCalculation";
@@ -740,8 +741,8 @@
             this.Load += new System.EventHandler(this.frmCostCalculation_Load);
             this.tsStandardBar.ResumeLayout(false);
             this.tsStandardBar.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.pnlBody.ResumeLayout(false);
+            this.pnlBody.PerformLayout();
             this.groupBox4.ResumeLayout(false);
             this.groupBox4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.costCalculationPrintBindingSource)).EndInit();
@@ -760,7 +761,7 @@
 
         private System.Windows.Forms.ToolStrip tsStandardBar;
         private System.Windows.Forms.ToolStripLabel tslblFormName;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel pnlBody;
         private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.TextBox productionTextBox;
         private System.Windows.Forms.Label label7;

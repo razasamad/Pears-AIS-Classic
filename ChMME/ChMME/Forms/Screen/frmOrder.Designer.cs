@@ -313,7 +313,7 @@
             // orderNumberTextBox
             // 
             this.orderNumberTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.orderNumberTextBox.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.orderNumberTextBox.BackColor = System.Drawing.Color.White;
             this.orderNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.orderBindingSource, "OrderNumber", true));
             this.orderNumberTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.orderNumberTextBox.Location = new System.Drawing.Point(293, 14);
@@ -328,7 +328,7 @@
             // partyNameTextBox
             // 
             this.partyNameTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.partyNameTextBox.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.partyNameTextBox.BackColor = System.Drawing.Color.White;
             this.partyNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.orderBindingSource, "PartyName", true));
             this.partyNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.partyNameTextBox.Location = new System.Drawing.Point(293, 90);

@@ -64,8 +64,6 @@
             this.grdColorShades = new System.Windows.Forms.DataGridView();
             this.ShadeNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ShadeQtyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.shadeNameColumnDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.shadeNameQtyColumnDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colorShadeBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.pnlPurchaseCost = new System.Windows.Forms.Panel();
             this.pnlOrderStitch = new System.Windows.Forms.Panel();
@@ -82,6 +80,8 @@
             this.costCalculationBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.orderBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.pnlTopControls = new System.Windows.Forms.Panel();
+            this.shadeNameColumnDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.shadeNameQtyColumnDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             helperNameLabel = new System.Windows.Forms.Label();
             operatorNameLabel = new System.Windows.Forms.Label();
             currentStitchLabel = new System.Windows.Forms.Label();
@@ -505,18 +505,6 @@
             this.ShadeQtyColumn.HeaderText = "Qty (%)";
             this.ShadeQtyColumn.Name = "ShadeQtyColumn";
             // 
-            // shadeNameColumnDataGridViewTextBoxColumn
-            // 
-            this.shadeNameColumnDataGridViewTextBoxColumn.DataPropertyName = "ShadeNameColumn";
-            this.shadeNameColumnDataGridViewTextBoxColumn.HeaderText = "ShadeNameColumn";
-            this.shadeNameColumnDataGridViewTextBoxColumn.Name = "shadeNameColumnDataGridViewTextBoxColumn";
-            // 
-            // shadeNameQtyColumnDataGridViewTextBoxColumn
-            // 
-            this.shadeNameQtyColumnDataGridViewTextBoxColumn.DataPropertyName = "ShadeNameQtyColumn";
-            this.shadeNameQtyColumnDataGridViewTextBoxColumn.HeaderText = "ShadeNameQtyColumn";
-            this.shadeNameQtyColumnDataGridViewTextBoxColumn.Name = "shadeNameQtyColumnDataGridViewTextBoxColumn";
-            // 
             // colorShadeBindingSource
             // 
             this.colorShadeBindingSource.DataSource = typeof(ChMME.BO.ColorShade);
@@ -635,7 +623,7 @@
             // helperComboBox
             // 
             this.helperComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.helperComboBox.BackColor = System.Drawing.Color.DarkSeaGreen;
+            this.helperComboBox.BackColor = System.Drawing.Color.White;
             this.helperComboBox.DataSource = this.helperBindingSource;
             this.helperComboBox.DisplayMember = "EmployeeName";
             this.helperComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -650,7 +638,7 @@
             // operatorComboBox
             // 
             this.operatorComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.operatorComboBox.BackColor = System.Drawing.Color.DarkSeaGreen;
+            this.operatorComboBox.BackColor = System.Drawing.Color.White;
             this.operatorComboBox.DataSource = this.operatorBindingSource;
             this.operatorComboBox.DisplayMember = "EmployeeName";
             this.operatorComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -677,6 +665,18 @@
             this.pnlTopControls.Name = "pnlTopControls";
             this.pnlTopControls.Size = new System.Drawing.Size(1008, 44);
             this.pnlTopControls.TabIndex = 49;
+            // 
+            // shadeNameColumnDataGridViewTextBoxColumn
+            // 
+            this.shadeNameColumnDataGridViewTextBoxColumn.DataPropertyName = "ShadeNameColumn";
+            this.shadeNameColumnDataGridViewTextBoxColumn.HeaderText = "ShadeNameColumn";
+            this.shadeNameColumnDataGridViewTextBoxColumn.Name = "shadeNameColumnDataGridViewTextBoxColumn";
+            // 
+            // shadeNameQtyColumnDataGridViewTextBoxColumn
+            // 
+            this.shadeNameQtyColumnDataGridViewTextBoxColumn.DataPropertyName = "ShadeNameQtyColumn";
+            this.shadeNameQtyColumnDataGridViewTextBoxColumn.HeaderText = "ShadeNameQtyColumn";
+            this.shadeNameQtyColumnDataGridViewTextBoxColumn.Name = "shadeNameQtyColumnDataGridViewTextBoxColumn";
             // 
             // frmProduction
             // 
@@ -741,10 +741,10 @@
         private System.Windows.Forms.Panel pnlCalculatedValues;
         private System.Windows.Forms.Panel pnlPurchaseCost;
         private System.Windows.Forms.Panel pnlPartyNames;
+        private System.Windows.Forms.Panel pnlTopControls;
         private System.Windows.Forms.DataGridViewTextBoxColumn ShadeNameColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn ShadeQtyColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn shadeNameColumnDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn shadeNameQtyColumnDataGridViewTextBoxColumn;
-        private System.Windows.Forms.Panel pnlTopControls;
     }
 }

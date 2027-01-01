@@ -10,7 +10,9 @@ namespace ChMME.BLL
     {
         public static DataTable GetPartyDesign(string partyName, int partyDesignID = 0, int partyID = 0)
         {
-            return ChocosDb.ExecuteDataSet(SPsName.Get_PartyDesign, partyName, partyDesignID, partyID).Tables[0];
+            DataTable table = ChocosDb.ExecuteDataSet(SPsName.Get_PartyDesign, partyName, partyDesignID, partyID).Tables[0];
+
+            return table;
         }
     }
 }

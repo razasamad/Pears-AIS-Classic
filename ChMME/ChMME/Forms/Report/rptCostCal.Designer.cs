@@ -63,7 +63,7 @@
             reportDataSource1.Name = "dsCostCalculationReport";
             reportDataSource1.Value = this.CostCalculationPrintBindingSource;
             this.rptvProduction.LocalReport.DataSources.Add(reportDataSource1);
-            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.rptCostCalculation.rdlc";
+            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.Reports.rptCostCalculation.rdlc";
             this.rptvProduction.Location = new System.Drawing.Point(0, 80);
             this.rptvProduction.Name = "rptvProduction";
             this.rptvProduction.ShowBackButton = false;

@@ -11,9 +11,9 @@ namespace ChMME
         public enum Windows
         {
             None = -1,
-            Employee = 0, PurchasePrice, Production, Order, CostCalculation, Policy, Invoice,
+            Employee = 0, PurchasePrice, Production, Order, CostCalculation, Policy, InvoiceBill,
             SalaryPayment, ExpensePayment, ReceivePayment,
-            MonthlySalarySheet, PaidSalaryBalanceSheet, InvoiceBalanceSheet, ReceivePaymentBalanceSheet,
+            MonthlySalarySheet, PaidSalaryBalanceSheet, InvoiceBalanceSheet,
             OrderReport, ProductionReport, CostCalculationReport, InvoiceReport, ExpenseReport,
             PaidSalaryBalanceReport, MonthlySalaryReport, ReceivingBalanceReport, InvoiceBalanceReport
         };

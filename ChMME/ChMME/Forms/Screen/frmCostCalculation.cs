@@ -14,6 +14,9 @@ namespace ChMME
 
         private void frmCostCalculation_Load(object sender, EventArgs e)
         {
+            HelperFunction.SetSearchControlColor(productionTextBox);
+            helpHandler.RegisterControls(this);
+            helpHandler.ClearControls();
             WindowState = FormWindowState.Maximized;
         }
 

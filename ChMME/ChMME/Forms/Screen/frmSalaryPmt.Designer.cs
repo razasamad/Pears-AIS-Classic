@@ -173,7 +173,7 @@
             // employeeNameComboBox
             // 
             this.employeeNameComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.employeeNameComboBox.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.employeeNameComboBox.BackColor = System.Drawing.Color.White;
             this.employeeNameComboBox.DataSource = this.employeeBindingSource;
             this.employeeNameComboBox.DisplayMember = "EmployeeName";
             this.employeeNameComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -201,12 +201,14 @@
             // employeeDesignationTextBox
             // 
             this.employeeDesignationTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.employeeDesignationTextBox.BackColor = System.Drawing.Color.White;
+            this.employeeDesignationTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.employeeDesignationTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "Designation", true));
+            this.employeeDesignationTextBox.Enabled = false;
             this.employeeDesignationTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.employeeDesignationTextBox.Location = new System.Drawing.Point(490, 131);
             this.employeeDesignationTextBox.Name = "employeeDesignationTextBox";
-            this.employeeDesignationTextBox.ReadOnly = true;
-            this.employeeDesignationTextBox.Size = new System.Drawing.Size(200, 22);
+            this.employeeDesignationTextBox.Size = new System.Drawing.Size(200, 15);
             this.employeeDesignationTextBox.TabIndex = 3;
             // 
             // salaryOfMonthDateTimePicker

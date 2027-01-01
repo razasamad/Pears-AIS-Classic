@@ -110,6 +110,7 @@ namespace ChMME
         #region Events
         private void frmReceivePmt_Load(object sender, EventArgs e)
         {
+            HelperFunction.SetSearchControlColor(receivingNumberTextBox);
             helpHandler.ClearControls();
             WindowState = FormWindowState.Maximized;
             btnGetInvoice.Enabled = false;

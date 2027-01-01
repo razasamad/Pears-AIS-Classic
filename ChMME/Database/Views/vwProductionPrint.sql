@@ -22,17 +22,30 @@ Who            Date           Description
 Create View vwProductionPrint
 As
 (
-	SELECT	Pro.ProductionDate, Pro.ProductionNumber, O.OrderNumber, ExtPro.ProductionNumber AS JointProduction, P.PartyName, Pro.MachineNumber, 
-			E1.EmployeeName AS Operator, E2.EmployeeName AS Helper, Case When Pro.Shift = 0 Then 'Day' Else 'Night' End as Shift, Pro.HeadOff,
-			D.DesignNumber,D.DesignName,O.StitchQuantity as DesignStitch,Pro.DesignDescription, Pro.PreviousStitch, Pro.CurrentStitch,
+	SELECT	Pro.ProductionDate, Pro.ProductionNumber, Odr.OrderNumber, ExtPro.ProductionNumber AS JointProduction, Pty.PartyName, Pro.MachineNumber, 
+			Emp1.EmployeeName AS Operator, Emp2.EmployeeName AS Helper, Case When Pro.Shift = 0 Then 'Day' Else 'Night' End as Shift, Pro.HeadOff,
+			Dgn.DesignNumber,Dgn.DesignName,Odr.StitchQuantity as DesignStitch,
+			
+			(
+				Select	'Fr: ' + Cast([FrontStitch] as varchar)
+					  + 'Bk: ' + Cast([BackStitch] as varchar)
+					  + 'Dm: ' + Cast([DamanStitch] as varchar)
+					  + 'Ga: ' + Cast([GalaStitch] as varchar)
+					  + 'Dp: ' + Cast([DopattaStitch] as varchar)
+				From	[Order]
+			) as 'DesignDescription',
+			
+			Pro.PreviousStitch, Pro.CurrentStitch,
 			Pro.TotalStitch, Pro.CompletedNumberOfRounds, Pro.TotalYardsPrint,
-			Cast(O.[CostPerYard] * Pro.[TotalYardsPrint] as decimal(12,2)) CompletedProductionCost
-					
-	From	Production AS Pro INNER JOIN
-			Employee AS E1 ON E1.PkEmployeeID = Pro.FkOperatorID INNER JOIN
-			[Order] AS O ON O.PkOrderID = Pro.FkOrderID INNER JOIN
-			[Design] AS D ON D.[PkDesignID] = O.[FkDesignID] INNER Join
-			Party AS P ON P.PkPartyID = O.FkPartyID Left Join
-			Production ExtPro On ExtPro.[PkProductionID] = Pro.FkExtensionOfProductionID Left Join
-			Employee AS E2 ON E2.PkEmployeeID = Pro.FkHelperID
+			Cast(Odr.[CostPerYard] * Pro.[TotalYardsPrint] as decimal(12,2)) CompletedProductionCost
+			
+	From	[Production] Pro
+	
+	Inner Join	[Order] Odr On Odr.[PkOrderID] = Pro.[FkOrderID]	
+	Inner Join	[PartyDesign] PDgn On PDgn.[PkPartyDesignID] = Odr.[FkPartyDesignID]
+	Inner Join	[Party] Pty On Pty.[PkPartyID] = PDgn.[FkPartyID]
+	Inner Join	[Design] Dgn On Dgn.[PkDesignID] = PDgn.[FkDesignID]
+	Inner Join	[Employee] Emp1 On Emp1.[PkEmployeeID] = Pro.[FkOperatorID]
+	Left Join	[Employee] Emp2 On Emp2.[PkEmployeeID] = Pro.[FkHelperID]
+	Left Join	[Production] ExtPro On ExtPro.[PkProductionID] = Pro.[FkMergedProductionID]
 )

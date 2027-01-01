@@ -28,8 +28,10 @@ CREATE PROCEDURE usp_Get_OrderReport
 		@rdtToDate		datetime
 AS
 BEGIN
-	Select	Report.*
-	From	vwOrderPrint Report
+	
+	Select	*
+	From	vwOrderPrint
+	
 	Where	(@rvcOrderNumber = '' Or [OrderNumber] like '%' + @rvcOrderNumber)
 	And		(@rvcPartyName = '' Or [PartyName] like '%' + @rvcPartyName + '%')
 	And		Convert(datetime, cast([OrderDate] as char(11))) >= Convert(datetime, cast(@rdtFromDate as char(11)))

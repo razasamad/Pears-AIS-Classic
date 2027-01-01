@@ -36,13 +36,6 @@ namespace ChMME.BO
             get { return _InvoiceNumber; }
             set { _InvoiceNumber = value; }
         }
-        private string _InvoiceAmount;
-
-        public string InvoiceAmount
-        {
-            get { return _InvoiceAmount; }
-            set { _InvoiceAmount = value; }
-        }
 
         private string _DesignName;
 

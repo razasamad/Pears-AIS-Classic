@@ -31,7 +31,7 @@ namespace ChMME.BLL
         }
 
 
-        public static DataTable GetOrderSheet(int partyDesignID)
+        public static DataTable GetOrderBalanceSheet(int partyDesignID)
         {
             DataTable table =
                 ChocosDb.ExecuteDataSet(SPsName.Get_PartyBalanceSheet, partyDesignID).Tables[0];

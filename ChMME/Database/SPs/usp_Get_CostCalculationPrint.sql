@@ -34,44 +34,39 @@ BEGIN
 
 	Set @bShift = Case When @rvcShift = 'Day' Then 0 Else 1 End
 
-	--Select	Report.*
-	--From	vwCostCalculationPrint Report
-	--Where	(@rvcMachineNum = '' Or Report.[MachineNumber] like '%' + @rvcMachineNum + '%')
-	--And		(@rvcDesignNum = '' Or Report.[DesignNumber] like '%' + @rvcDesignNum + '%')
-	--And		(@rvcShift = '' Or Report.[Shift] like '%' + @rvcShift + '%')
-	--And		Convert(datetime, cast(Report.[ProductionDate] as char(11))) >= Convert(datetime, cast(@rdtFromDate as char(11)))
-	--And		Convert(datetime, cast(Report.[ProductionDate] as char(11))) <= Convert(datetime, cast(@rdtToDate as char(11)))
-	
-	Select	Cast(P.[ConsumedThreadCost] as decimal(12,2)) as [ConsumedThreadCost],
-			Cast(P.[ConsumedZariCost] as decimal(12,2)) as [ConsumedZariCost],
-			Cast(P.[ConsumedSequenceCost] as decimal(12,2)) as [ConsumedSequenceCost],
+	Select	Cast(Prd.[ConsumedThreadCost] as decimal(12,2)) as [ConsumedThreadCost],
+			Cast(Prd.[ConsumedZariCost] as decimal(12,2)) as [ConsumedZariCost],
+			Cast(Prd.[ConsumedSequenceCost] as decimal(12,2)) as [ConsumedSequenceCost],
 			
-			Cast(P.[ThreadPurchasePrice] as decimal(12,2)) as [ThreadPurchasePrice],
-			Cast(P.[ZariPurchasePrice] as decimal(12,2)) as [ZariPurchasePrice],
-			Cast(P.[SequencePurchasePrice] as decimal(12,2)) as [SequencePurchasePrice],
+			Cast(Price.[ThreadPrice] as decimal(12,2)) as [ThreadPurchasePrice],
+			Cast(Price.[ZariPrice] as decimal(12,2)) as [ZariPurchasePrice],
+			Cast(Price.[SequencePrice] as decimal(12,2)) as [SequencePurchasePrice],
 			
-			Cast(P.[ConsumedZariQty] as decimal(12,2)) as [ConsumedZariQty],
-			Cast(P.[ConsumedSequenceQty] as decimal(12,2)) as [ConsumedSequenceQty],
-			Cast(P.[ConsumedThreadQty] as decimal(12,2)) as [ConsumedThreadQty],			
+			Cast(Prd.[ConsumedZariQty] as decimal(12,2)) as [ConsumedZariQty],
+			Cast(Prd.[ConsumedSequenceQty] as decimal(12,2)) as [ConsumedSequenceQty],
+			Cast(Prd.[ConsumedThreadQty] as decimal(12,2)) as [ConsumedThreadQty],			
 			
-			P.[ProductionDate],
-			P.[TotalStitch],
-			P.[MachineNumber],
+			Prd.[ProductionDate],
+			Prd.[TotalStitch],
+			Prd.[MachineNumber],
 					
-			P.[HeadOff],
+			Prd.[HeadOff],
 			
-			P.[ZariQty],
-			P.[SequenceQty],
-			(100 - P.[ZariQty]) as 'ThreadQty',
-			D.[DesignName], D.[DesignNumber],O.[StitchQuantity],P.[ProductionNumber]
+			Prd.[ZariQty],
+			Prd.[SequenceQty],
+			(100 - Prd.[ZariQty]) as 'ThreadQty',
+			Dgn.[DesignName], Dgn.[DesignNumber], Odr.[StitchQuantity], Prd.[ProductionNumber]
 			
-	From	Production P
-	Inner Join [Order]  O On O.PkOrderID = P.FkOrderID
-	Inner Join [Design] D On D.[PkDesignID] = O.[FkDesignID]
-	Where	(@rvcMachineNum = '' Or P.[MachineNumber] like '%' + @rvcMachineNum + '%')
-	And		(@rvcDesignNum = '' Or D.[DesignNumber] like '%' + @rvcDesignNum + '%')
-	And		(@rvcShift = '' Or P.[Shift] = @bShift)
-	And		Convert(datetime, cast(P.[ProductionDate] as char(11))) >= Convert(datetime, cast(@rdtFromDate as char(11)))
-	And		Convert(datetime, cast(P.[ProductionDate] as char(11))) <= Convert(datetime, cast(@rdtToDate as char(11)))
+	From	[Production] Prd
+	Inner Join [PurchasePrice] Price On Price.[PkPurchasePriceID] = Prd.[FkPurchasePriceID]
+	Inner Join [Order]  Odr On Odr.PkOrderID = Prd.FkOrderID
+	Inner Join [PartyDesign] PDgn On PDgn.[PkPartyDesignID] = Prd.[FkPartyDesignID]
+	Inner Join [Design] Dgn On Dgn.[PkDesignID] = PDgn.[FkDesignID]
+	
+	Where	(@rvcMachineNum = '' Or Prd.[MachineNumber] like '%' + @rvcMachineNum + '%')
+	And		(@rvcDesignNum = '' Or Dgn.[DesignNumber] like '%' + @rvcDesignNum + '%')
+	And		(@rvcShift = '' Or Prd.[Shift] = @bShift)
+	And		Convert(datetime, cast(Prd.[ProductionDate] as char(11))) >= Convert(datetime, cast(@rdtFromDate as char(11)))
+	And		Convert(datetime, cast(Prd.[ProductionDate] as char(11))) <= Convert(datetime, cast(@rdtToDate as char(11)))
 	
 END

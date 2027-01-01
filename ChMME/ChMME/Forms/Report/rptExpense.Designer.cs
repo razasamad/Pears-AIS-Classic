@@ -30,10 +30,8 @@
         {
             this.components = new System.ComponentModel.Container();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
-            Microsoft.Reporting.WinForms.ReportDataSource reportDataSource2 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptExpense));
             this.ExpensePaymentBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.rptvBilling = new Microsoft.Reporting.WinForms.ReportViewer();
             this.dtpkrFromDate = new System.Windows.Forms.DateTimePicker();
             this.dtpkrToDate = new System.Windows.Forms.DateTimePicker();
             this.tslblBar = new System.Windows.Forms.ToolStrip();
@@ -52,24 +50,6 @@
             // ExpensePaymentBindingSource
             // 
             this.ExpensePaymentBindingSource.DataSource = typeof(ChMME.BO.ExpensePayment);
-            // 
-            // rptvBilling
-            // 
-            this.rptvBilling.Dock = System.Windows.Forms.DockStyle.Fill;
-            reportDataSource1.Name = "dsBilling";
-            reportDataSource1.Value = null;
-            this.rptvBilling.LocalReport.DataSources.Add(reportDataSource1);
-            this.rptvBilling.LocalReport.ReportEmbeddedResource = "ChMME.rptBilling.rdlc";
-            this.rptvBilling.Location = new System.Drawing.Point(0, 0);
-            this.rptvBilling.Name = "rptvBilling";
-            this.rptvBilling.ShowBackButton = false;
-            this.rptvBilling.ShowExportButton = false;
-            this.rptvBilling.ShowFindControls = false;
-            this.rptvBilling.ShowPrintButton = false;
-            this.rptvBilling.ShowRefreshButton = false;
-            this.rptvBilling.ShowStopButton = false;
-            this.rptvBilling.Size = new System.Drawing.Size(1008, 562);
-            this.rptvBilling.TabIndex = 47;
             // 
             // dtpkrFromDate
             // 
@@ -168,10 +148,10 @@
             // rptvExpense
             // 
             this.rptvExpense.Dock = System.Windows.Forms.DockStyle.Fill;
-            reportDataSource2.Name = "objExpensePayment";
-            reportDataSource2.Value = this.ExpensePaymentBindingSource;
-            this.rptvExpense.LocalReport.DataSources.Add(reportDataSource2);
-            this.rptvExpense.LocalReport.ReportEmbeddedResource = "ChMME.rptExpense.rdlc";
+            reportDataSource1.Name = "objExpensePayment";
+            reportDataSource1.Value = this.ExpensePaymentBindingSource;
+            this.rptvExpense.LocalReport.DataSources.Add(reportDataSource1);
+            this.rptvExpense.LocalReport.ReportEmbeddedResource = "ChMME.Reports.rptExpense.rdlc";
             this.rptvExpense.Location = new System.Drawing.Point(0, 44);
             this.rptvExpense.Name = "rptvExpense";
             this.rptvExpense.ShowBackButton = false;
@@ -193,7 +173,6 @@
             this.Controls.Add(this.dtpkrFromDate);
             this.Controls.Add(this.rptvExpense);
             this.Controls.Add(this.tslblBar);
-            this.Controls.Add(this.rptvBilling);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "rptExpense";
             this.Text = "Expense Sheet";
@@ -209,7 +188,6 @@
 
         #endregion
 
-        private Microsoft.Reporting.WinForms.ReportViewer rptvBilling;
         private System.Windows.Forms.DateTimePicker dtpkrFromDate;
         private System.Windows.Forms.DateTimePicker dtpkrToDate;
         private System.Windows.Forms.ToolStrip tslblBar;

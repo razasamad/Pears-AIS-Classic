@@ -1,8 +1,6 @@
-﻿using System.Configuration;
-using System.Data.SqlClient;
-using System;
-using ChMME;
-
+﻿using System;
+using System.Configuration;
+using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 
 namespace ChMME.BLL
@@ -24,19 +22,27 @@ namespace ChMME.BLL
             return deleteCount > 0;
         }
 
-        public static string GetLastID(string tableName)
+        public static string GetLastKeyID(string tableName)
         {
             return ChocosDb.ExecuteScalar(SPsName.Get_LastID, tableName).ToString();
         }
 
+        public static int GetLastRowNumber(string tableName)
+        {
+            object rowNumber = ChocosDb.ExecuteScalar(CommandType.Text, String.Format(SQLQuries.Get_LastRowNumber, tableName));
+
+            if (rowNumber == null)
+            {
+                rowNumber = "0";
+            }
+
+            return Convert.ToInt32(rowNumber);
+        }
+
         public static string GenerateCode(string codePrefix, string tableName)
         {
-            string lastID = BaseBusiness.GetLastID(tableName);
-
             // this will be new ID
-            lastID = String.Format("{0}{1}", codePrefix, Convert.ToInt32(lastID) + 1);
-
-            return lastID.ToString();
+            return String.Format("{0}{1}", codePrefix, BaseBusiness.GetLastRowNumber(tableName) + 1);
         }
     }
 }

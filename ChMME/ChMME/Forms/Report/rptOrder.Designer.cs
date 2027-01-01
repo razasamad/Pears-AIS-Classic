@@ -31,7 +31,6 @@
             this.components = new System.ComponentModel.Container();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptOrder));
-            this.vwOrderPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.dsOrderReport = new ChMME.dsOrderReport();
             this.tsbtnPrint = new System.Windows.Forms.ToolStripButton();
             this.tslblReport = new System.Windows.Forms.ToolStripLabel();
@@ -48,16 +47,12 @@
             this.tsspacer1 = new System.Windows.Forms.ToolStripLabel();
             this.tsspacer2 = new System.Windows.Forms.ToolStripLabel();
             this.rptvOrder = new Microsoft.Reporting.WinForms.ReportViewer();
+            this.vwOrderPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.vwOrderPrintTableAdapter = new ChMME.dsOrderReportTableAdapters.vwOrderPrintTableAdapter();
-            ((System.ComponentModel.ISupportInitialize)(this.vwOrderPrintBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dsOrderReport)).BeginInit();
             this.tslblBar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.vwOrderPrintBindingSource)).BeginInit();
             this.SuspendLayout();
-            // 
-            // vwOrderPrintBindingSource
-            // 
-            this.vwOrderPrintBindingSource.DataMember = "vwOrderPrint";
-            this.vwOrderPrintBindingSource.DataSource = this.dsOrderReport;
             // 
             // dsOrderReport
             // 
@@ -192,7 +187,7 @@
             reportDataSource1.Name = "dsOrderReport";
             reportDataSource1.Value = this.vwOrderPrintBindingSource;
             this.rptvOrder.LocalReport.DataSources.Add(reportDataSource1);
-            this.rptvOrder.LocalReport.ReportEmbeddedResource = "ChMME.rptOrder.rdlc";
+            this.rptvOrder.LocalReport.ReportEmbeddedResource = "ChMME.Reports.rptOrder.rdlc";
             this.rptvOrder.Location = new System.Drawing.Point(0, 44);
             this.rptvOrder.Name = "rptvOrder";
             this.rptvOrder.ShowBackButton = false;
@@ -203,6 +198,11 @@
             this.rptvOrder.ShowStopButton = false;
             this.rptvOrder.Size = new System.Drawing.Size(1008, 518);
             this.rptvOrder.TabIndex = 46;
+            // 
+            // vwOrderPrintBindingSource
+            // 
+            this.vwOrderPrintBindingSource.DataMember = "vwOrderPrint";
+            this.vwOrderPrintBindingSource.DataSource = this.dsOrderReport;
             // 
             // vwOrderPrintTableAdapter
             // 
@@ -224,10 +224,10 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.rptOrder_FormClosing);
             this.Load += new System.EventHandler(this.rptOrder_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.vwOrderPrintBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dsOrderReport)).EndInit();
             this.tslblBar.ResumeLayout(false);
             this.tslblBar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.vwOrderPrintBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -250,8 +250,8 @@
         private System.Windows.Forms.ToolStripLabel tsbtnBillCode;
         private System.Windows.Forms.ToolStripTextBox tstxtBillCode;
         private Microsoft.Reporting.WinForms.ReportViewer rptvOrder;
-        private System.Windows.Forms.BindingSource vwOrderPrintBindingSource;
         private dsOrderReport dsOrderReport;
+        private System.Windows.Forms.BindingSource vwOrderPrintBindingSource;
         private dsOrderReportTableAdapters.vwOrderPrintTableAdapter vwOrderPrintTableAdapter;/*
         private dsBilling dsBilling;
         private dsBillingTableAdapters.vwBillingTableAdapter vwBillingTableAdapter;

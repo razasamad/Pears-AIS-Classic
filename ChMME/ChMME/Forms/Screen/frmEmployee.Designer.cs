@@ -95,6 +95,7 @@
             // 
             employeeCodeLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             employeeCodeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            employeeCodeLabel.ForeColor = System.Drawing.Color.DimGray;
             employeeCodeLabel.Location = new System.Drawing.Point(134, 14);
             employeeCodeLabel.Name = "employeeCodeLabel";
             employeeCodeLabel.Size = new System.Drawing.Size(137, 22);
@@ -106,6 +107,7 @@
             // 
             employeeNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             employeeNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            employeeNameLabel.ForeColor = System.Drawing.Color.DimGray;
             employeeNameLabel.Location = new System.Drawing.Point(130, 52);
             employeeNameLabel.Name = "employeeNameLabel";
             employeeNameLabel.Size = new System.Drawing.Size(141, 22);
@@ -201,7 +203,7 @@
             // employeeCodeTextBox
             // 
             this.employeeCodeTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.employeeCodeTextBox.BackColor = System.Drawing.Color.DarkSeaGreen;
+            this.employeeCodeTextBox.BackColor = System.Drawing.Color.White;
             this.employeeCodeTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "EmployeeCode", true));
             this.employeeCodeTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.employeeCodeTextBox.ForeColor = System.Drawing.Color.White;
@@ -213,7 +215,7 @@
             // employeeNameTextBox
             // 
             this.employeeNameTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.employeeNameTextBox.BackColor = System.Drawing.Color.DarkSeaGreen;
+            this.employeeNameTextBox.BackColor = System.Drawing.Color.White;
             this.employeeNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "EmployeeName", true));
             this.employeeNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.employeeNameTextBox.ForeColor = System.Drawing.Color.White;

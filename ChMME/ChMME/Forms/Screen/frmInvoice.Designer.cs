@@ -100,6 +100,7 @@
             // 
             invoiceNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             invoiceNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            invoiceNumberLabel.ForeColor = System.Drawing.Color.DimGray;
             invoiceNumberLabel.Location = new System.Drawing.Point(92, 17);
             invoiceNumberLabel.Name = "invoiceNumberLabel";
             invoiceNumberLabel.Size = new System.Drawing.Size(130, 22);
@@ -294,7 +295,7 @@
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(742, 183);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(121, 16);
+            this.label1.Size = new System.Drawing.Size(124, 16);
             this.label1.TabIndex = 163;
             this.label1.Text = "Delivery Amount";
             // 
@@ -305,7 +306,7 @@
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(588, 183);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(104, 16);
+            this.label3.Size = new System.Drawing.Size(110, 16);
             this.label3.TabIndex = 163;
             this.label3.Text = "Cost Per Yard";
             // 
@@ -316,7 +317,7 @@
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(253, 183);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(63, 16);
+            this.label2.Size = new System.Drawing.Size(64, 16);
             this.label2.TabIndex = 163;
             this.label2.Text = "Stitches";
             // 
@@ -341,7 +342,7 @@
             this.lblDeliveryHeading.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDeliveryHeading.Location = new System.Drawing.Point(420, 183);
             this.lblDeliveryHeading.Name = "lblDeliveryHeading";
-            this.lblDeliveryHeading.Size = new System.Drawing.Size(121, 16);
+            this.lblDeliveryHeading.Size = new System.Drawing.Size(124, 16);
             this.lblDeliveryHeading.TabIndex = 163;
             this.lblDeliveryHeading.Text = "Delivered Yards";
             // 
@@ -702,7 +703,7 @@
             // invoiceNumberTextBox
             // 
             this.invoiceNumberTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.invoiceNumberTextBox.BackColor = System.Drawing.Color.Khaki;
+            this.invoiceNumberTextBox.BackColor = System.Drawing.Color.White;
             this.invoiceNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.invoiceBindingSource, "InvoiceNumber", true));
             this.invoiceNumberTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.invoiceNumberTextBox.Location = new System.Drawing.Point(230, 17);

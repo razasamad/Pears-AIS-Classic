@@ -30,9 +30,11 @@ BEGIN
 
 	Select	PD.[PkPartyDesignID],PD.[FkPartyID],Pty.[PartyName] 'Party',Dgn.[DesignName] 'D-Name',Dgn.[DesignNumber] 'Design #',
 			cast(PD.[CostPerMStitches] as decimal(6,2)) 'Rate'
-	From	[PartyDesign] PD
+	
+	From	[PartyDesign] PD	
 	Inner Join Party Pty On Pty.PkPartyID = PD.FkPartyID
 	Inner Join Design Dgn On Dgn.PkDesignID = PD.FkDesignID
+	
 	Where	(@riPartyDesignID = 0 Or PD.[PkPartyDesignID] = @riPartyDesignID)
 	And		(@riPartyID = 0 Or PD.[FkPartyID] = @riPartyID)
 	And		(@rvcPartyName = '' Or Pty.PartyName like '%' + @rvcPartyName + '%')

@@ -30,8 +30,9 @@ CREATE PROCEDURE usp_Get_ProductionReport
 AS
 BEGIN
 
-	Select	Report.*
+	Select	Report.*	
 	From	vwProductionPrint Report
+	
 	Where	(@rvcMachineNum = '' Or Report.[MachineNumber] like '%' + @rvcMachineNum + '%')
 	And		(@rvcDesignNum = '' Or Report.[DesignNumber] like '%' + @rvcDesignNum + '%')
 	And		(@rvcShift = '' Or Report.[Shift] like '%' + @rvcShift + '%')

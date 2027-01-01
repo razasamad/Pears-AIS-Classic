@@ -66,12 +66,26 @@ namespace ChMME.UserControls
         }
 
         public void LoadIntoParent(WinFrm.Control parentControl)
-        {
+        {            
+            Grid.RowsDefaultCellStyle.ForeColor = Color.Black;
+            Dock = WinFrm.DockStyle.Fill;
+
+            if (Grid.Size.Width < parentControl.Size.Width)
+            {
+                Grid.AutoSizeColumnsMode = WinFrm.DataGridViewAutoSizeColumnsMode.Fill;
+            }
+            else
+            {
+                //Size = new Size(parentControl.Size.Width, parentControl.Size.Height);
+                Grid.AutoSizeColumnsMode = WinFrm.DataGridViewAutoSizeColumnsMode.None;
+                Grid.AutoResizeColumns();
+            }
+
             parentControl.Controls.Clear();
             parentControl.Controls.Add(this);
+
             Grid.ClearSelection();
-            Size = new Size(parentControl.Size.Width, parentControl.Size.Height);
-            //Dock = WinFrm.DockStyle.Fill;
+
             Show();
         }
 

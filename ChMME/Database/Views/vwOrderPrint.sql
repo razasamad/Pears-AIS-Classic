@@ -22,15 +22,26 @@ Who            Date           Description
 Create View vwOrderPrint
 As
 (
-	SELECT	O.[OrderDate], O.[OrderNumber], P.[PartyName], F.[FabricName], O.[FabricLength], D.[DesignNumber], D.[DesignName], O.[FabricColorQty],
-			O.[DesignDescription], O.[StitchQuantity], 
-			Cast(O.[CostPerMStitches] as decimal(12,2)) as CostPer1KStitch,
-			Cast(O.[CostPerYard] as decimal(12,2)) as CostPerYard,
-			Cast(O.[CostPerRound] as decimal(12,2)) as CostPerRound,
-			O.[TotalRounds], 
-			Cast(O.[OrderCost] as decimal(12,2)) as OrderCost
-	FROM	[Order] O
-	Inner Join	[Party] P	On	P.[PkPartyID] = O.[FkPartyID]
-	Inner Join	[Fabric] F	On	F.[PkFabricID] = O.[FkFabricID]
-	Inner Join	[Design] D	On	D.[PkDesignID] = O.[FkDesignID]
+	SELECT	Odr.[OrderDate], Odr.[OrderNumber], Pty.[PartyName], Fab.[FabricName]
+		  , Odr.[FabricLength], Dgn.[DesignNumber], Dgn.[DesignName], Odr.[FabricColorQty],
+			(
+				Select	'Fr: ' + Cast([FrontStitch] as varchar)
+					  + 'Bk: ' + Cast([BackStitch] as varchar)
+					  + 'Dm: ' + Cast([DamanStitch] as varchar)
+					  + 'Ga: ' + Cast([GalaStitch] as varchar)
+					  + 'Dp: ' + Cast([DopattaStitch] as varchar)
+				From	[Order]
+			) as 'DesignDescription'
+		  , Odr.[StitchQuantity]
+		  , Cast(PDgn.[CostPerMStitches] as decimal(12,2)) as CostPer1KStitch
+		  , Cast(Odr.[CostPerYard] as decimal(12,2)) as CostPerYard
+		  , Cast(Odr.[CostPerRound] as decimal(12,2)) as CostPerRound
+		  , Odr.[TotalRounds]
+		  , Cast(Odr.[OrderCost] as decimal(12,2)) as OrderCost
+			
+	FROM	[Order] Odr
+	Inner Join	[PartyDesign] PDgn On PDgn.[PkPartyDesignID] = Odr.[FkPartyDesignID]
+	Inner Join	[Party] Pty	On	Pty.[PkPartyID] = PDgn.[FkPartyID]
+	Inner Join	[Fabric] Fab	On	Fab.[PkFabricID] = Odr.[FkFabricID]
+	Inner Join	[Design] Dgn	On	Dgn.[PkDesignID] = PDgn.[FkDesignID]
 )

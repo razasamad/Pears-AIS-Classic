@@ -14,5 +14,6 @@ namespace ChMME
                                         "Left Join Invoice Inv On Inv.FkOrderID = Odr.PkOrderID " +
                                         "Where Odr.PkOrderID = {0} Group By Odr.PkOrderID, Odr.OrderCost";
 
+        public const string Get_LastRowNumber = "Select Top(1) ROW_NUMBER() Over(Order By [Pk{0}ID]) Number From [{0}] Order By Number Desc";
     }
 }

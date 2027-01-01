@@ -29,7 +29,8 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            Microsoft.Reporting.WinForms.ReportDataSource reportDataSource3 = new Microsoft.Reporting.WinForms.ReportDataSource();
+            Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
+            this.PaidSalarySheetPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.dtpkrFromDate = new System.Windows.Forms.DateTimePicker();
             this.rptvProduction = new Microsoft.Reporting.WinForms.ReportViewer();
             this.tslblBar2 = new System.Windows.Forms.ToolStrip();
@@ -37,10 +38,13 @@
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
             this.tsbtnPrint = new System.Windows.Forms.ToolStripButton();
             this.tslblReport = new System.Windows.Forms.ToolStripLabel();
-            this.PaidSalarySheetPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.tslblBar2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PaidSalarySheetPrintBindingSource)).BeginInit();
+            this.tslblBar2.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // PaidSalarySheetPrintBindingSource
+            // 
+            this.PaidSalarySheetPrintBindingSource.DataSource = typeof(ChMME.BO.PaidSalarySheetPrint);
             // 
             // dtpkrFromDate
             // 
@@ -55,10 +59,10 @@
             // rptvProduction
             // 
             this.rptvProduction.Dock = System.Windows.Forms.DockStyle.Fill;
-            reportDataSource3.Name = "objPaidSalaryBalanceSheet";
-            reportDataSource3.Value = this.PaidSalarySheetPrintBindingSource;
-            this.rptvProduction.LocalReport.DataSources.Add(reportDataSource3);
-            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.rptPaidSalaryBalanceSheet.rdlc";
+            reportDataSource1.Name = "objPaidSalaryBalanceSheet";
+            reportDataSource1.Value = this.PaidSalarySheetPrintBindingSource;
+            this.rptvProduction.LocalReport.DataSources.Add(reportDataSource1);
+            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.Reports.rptPaidSalaryBalanceSheet.rdlc";
             this.rptvProduction.Location = new System.Drawing.Point(0, 44);
             this.rptvProduction.Name = "rptvProduction";
             this.rptvProduction.ShowBackButton = false;
@@ -125,10 +129,6 @@
             this.tslblReport.Size = new System.Drawing.Size(287, 41);
             this.tslblReport.Text = "Paid Salary Balance Report";
             // 
-            // PaidSalarySheetPrintBindingSource
-            // 
-            this.PaidSalarySheetPrintBindingSource.DataSource = typeof(ChMME.BO.PaidSalarySheetPrint);
-            // 
             // rptPaidSalaryBalanceSheet
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -141,9 +141,9 @@
             this.Name = "rptPaidSalaryBalanceSheet";
             this.Text = "PaidSalaryBalanceSheet";
             this.Load += new System.EventHandler(this.rptPaidSalaryBalanceSheet_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.PaidSalarySheetPrintBindingSource)).EndInit();
             this.tslblBar2.ResumeLayout(false);
             this.tslblBar2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PaidSalarySheetPrintBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

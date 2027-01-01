@@ -31,7 +31,6 @@ BEGIN
 		  
 		  , Inv.[InvoiceDate]
 		  , Inv.[InvoiceNumber]
-		  , Inv.[InvoiceAmount]
 		  
 		  , Dgn.[DesignName]
 		  , Dgn.[DesignNumber]

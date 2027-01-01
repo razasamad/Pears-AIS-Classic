@@ -57,6 +57,8 @@ namespace ChMME
 
         private void frmProduction_Load(object sender, EventArgs e)
         {
+            HelperFunction.SetSearchControlColor(operatorComboBox, helperComboBox);
+
             WindowState = FormWindowState.Maximized;
             colorShadeBindingSource.DataSource = AddEmptyColorShades();
 

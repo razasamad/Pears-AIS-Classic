@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using ChMME.BLL;
 using ChMME.UserControls;
 using Microsoft.Reporting.WinForms;
+using System.Drawing;
 
 namespace ChMME
 {
@@ -174,6 +175,35 @@ namespace ChMME
         {
             return Convert.ToDouble((totalStitch / 1000) * rate) * 2.77;
         }
+
+        public static void SetReportPrint(ReportViewer reportViewer, ReportDataSource sourceData, string reportName, params ReportParameter[] param)
+        {
+            reportName = string.Format("ChMME.Reports.{0}.rdlc", reportName);
+
+            //reset the report viewer
+            reportViewer.Reset();
+
+            //set processing to local mode
+            reportViewer.ProcessingMode = ProcessingMode.Local;
+            reportViewer.LocalReport.DataSources.Clear();
+            reportViewer.LocalReport.ReportPath = null;
+            reportViewer.LocalReport.ReportEmbeddedResource = reportName;
+
+            reportViewer.LocalReport.SetParameters(param);
+            reportViewer.LocalReport.DataSources.Add(sourceData);
+
+            reportViewer.RefreshReport();
+        }
+
+        public static void SetSearchControlColor(params Control[] searchBindedControl)
+        {
+            foreach (Control ctrl in searchBindedControl)
+            {
+                ctrl.BackColor = Color.FromArgb(218, 228, 236);
+                ctrl.ForeColor = Color.FromArgb(16, 78, 94);
+                ctrl.Font = new Font(new FontFamily(System.Drawing.Text.GenericFontFamilies.SansSerif), ctrl.Font.Size, FontStyle.Bold);
+            }
+        }
         #endregion
 
         #region Class Methods
@@ -209,17 +239,20 @@ namespace ChMME
 
         public void RegisterControls(Control panelControl)
         {
-            foreach (Control c in panelControl.Controls)
+            foreach (Control ctrl in panelControl.Controls)
             {
                 try
                 {
-                    switch (c.GetType().Name)
+                    switch (ctrl.GetType().Name)
                     {
                         case "TextBox":
-                            ControlList.Add(c);
+                            ControlList.Add(ctrl);
                             break;
                         case "ComboBox":
-                            ControlList.Add(c);
+                            ControlList.Add(ctrl);
+                            break;
+                        case "Label":
+                            ctrl.ForeColor = Color.DimGray;
                             break;
                         default:
                             break;

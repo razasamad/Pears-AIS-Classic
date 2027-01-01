@@ -74,7 +74,7 @@
             this.grdPartyDesignList.AllowUserToDeleteRows = false;
             this.grdPartyDesignList.AllowUserToResizeColumns = false;
             this.grdPartyDesignList.AllowUserToResizeRows = false;
-            this.grdPartyDesignList.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.grdPartyDesignList.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.ColumnHeader;
             this.grdPartyDesignList.BackgroundColor = System.Drawing.Color.White;
             this.grdPartyDesignList.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.grdPartyDesignList.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;

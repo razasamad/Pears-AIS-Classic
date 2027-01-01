@@ -30,7 +30,9 @@ CREATE PROCEDURE usp_Get_EarnedProductionReport
 AS
 BEGIN
 
-	Select	Cast(Prd.[ConsumedSequenceCost] + Prd.[ConsumedThreadCost] + Prd.[ConsumedZariCost] as decimal(12,2)) ProductionCost
+	Select	Prd.[ProductionDate]
+		  , Prd.[ProductionNumber]
+		  , Cast(Prd.[ConsumedSequenceCost] + Prd.[ConsumedThreadCost] + Prd.[ConsumedZariCost] as decimal(12,2)) ProductionCost
 		  , Cast(Odr.[CostPerYard] * Prd.[TotalYardsPrint] as decimal(12,2)) ProductionEarned
 		  , Cast((Prd.[ConsumedSequenceCost] + Prd.[ConsumedThreadCost] + Prd.[ConsumedZariCost])
 				 - (Odr.[CostPerYard] * Prd.[TotalYardsPrint]) as decimal(12,2)) NetEarning

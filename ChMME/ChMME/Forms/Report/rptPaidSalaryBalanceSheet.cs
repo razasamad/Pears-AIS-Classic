@@ -26,14 +26,14 @@ namespace ChMME
                 tslblReport.Text = "Paid Salary Balance Report";
                 bRegisteredAsBS = true;
                 FormClosing += new FormClosingEventHandler(rptPaidSalaryBalanceReport_FormClosing);
-                rptName = "ChMME.rptPaidSalaryBalanceSheet.rdlc";
+                rptName = "rptPaidSalaryBalanceSheet";
             }
             else
             {
                 tslblReport.Text = "Monthly Salary Report";
                 bRegisteredAsBS = false;
                 FormClosing += new FormClosingEventHandler(rptMonthlySalaryReport_FormClosing);
-                rptName = "ChMME.rptMonthlySalarySheet.rdlc";
+                rptName = "rptMonthlySalarySheet";
             }
         }
 
@@ -49,17 +49,7 @@ namespace ChMME
 
         private void tsbtnSearch_Click(object sender, EventArgs e)
         {
-            //reset the report viewer
-            rptvProduction.Reset();
-
-            //set processing to local mode
-            rptvProduction.ProcessingMode = ProcessingMode.Local;
-            rptvProduction.LocalReport.DataSources.Clear();
-            rptvProduction.LocalReport.ReportPath = null;
-            rptvProduction.LocalReport.ReportEmbeddedResource = rptName;
-
-            rptvProduction.LocalReport.DataSources.Add(ReportSource());
-            rptvProduction.RefreshReport();
+            HelperFunction.SetReportPrint(rptvProduction, ReportSource(), rptName);
         }
 
         private void tsbtnPrint_Click(object sender, EventArgs e)

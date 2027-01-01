@@ -27,6 +27,7 @@ namespace ChMME
         /// Production
         /// </summary>
         public const string Get_Production = "usp_Get_Production";
+        public const string Get_EarnedProductionReport = "usp_Get_EarnedProductionReport";        
         public const string Get_ProductionSearch = "usp_Get_ProductionSearch";
         public const string Get_ProductionReport = "usp_Get_ProductionReport";
         public const string Save_Production = "usp_Save_Production";
@@ -85,7 +86,7 @@ namespace ChMME
         /// Invoice
         /// </summary>
         public const string Get_Invoice = "usp_Get_Invoice";
-        public const string Get_InvoicePrint = "usp_Get_InvoicePrint";
+        public const string Get_InvoiceBillPrint = "usp_Get_InvoicePrint";
         public const string Save_Invoice = "usp_Save_Invoice";
 
         /// <summary>
@@ -98,7 +99,7 @@ namespace ChMME
         /// <summary>
         /// Generic
         /// </summary>
-        public const string Get_LastID = "usp_Get_LastID";
+        public const string Get_LastID = "usp_Get_LastID";        
 
         /// <summary>
         /// Control Generic

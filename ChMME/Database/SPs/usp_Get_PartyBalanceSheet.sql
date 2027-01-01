@@ -60,7 +60,8 @@ BEGIN
 	Left Join [ReceivePayment] Paid	On Paid.[PkReceivePaymentID] = PB.[FkReceivePaymentID]
 	
 	Where	PB.[FkPartyDesignID] = @riPartyDesignID
-		
+	Order By PB.[PkPartyBalanceID]
+	
 	
 	-- recursive query
 	-- get desired result
@@ -99,20 +100,20 @@ BEGIN
 	
 	
 	-- get desired result
-	Select	Cast(ProcessDate as varchar(11)) 'Process Date'
-			, OrderNumber 'Order #'
-			, Cast(OrderCost as decimal(10,2)) 'Order Cost'
-			, Cast(RemOrder as decimal(10,2)) 'Remaining Order'
-			, Cast(NetOrderCost as decimal(10,2)) 'Net Order Cost'
-			, Cast(AccOrderCost as decimal(10,2)) 'Accumulated Order Cost'
-			, InvoiceNumber 'Invoice #'
-			, Cast(InvoiceAmount as decimal(10,2)) 'Invoice Amt'
-			, Cast(AccInvoiceAmt as decimal(10,2)) 'Accumulated Invoice Amt'
-			, Cast(OrderBalance as decimal(10,2)) 'Order Balance'
-			, ReceivingNumber 'Receiving #'
-			, Cast(ReceivedAmount as decimal(10,2)) 'Receiving Amount'
+	Select	Cast(ProcessDate as varchar(11)) 'ProcessDate'
+			, OrderNumber
+			, Cast(OrderCost as decimal(10,2)) 'OrderCost'
+			, Cast(RemOrder as decimal(10,2)) 'RemOrder'
+			, Cast(NetOrderCost as decimal(10,2)) 'NetOrderCost'
+			, Cast(AccOrderCost as decimal(10,2)) 'AccOrderCost'
+			, InvoiceNumber
+			, Cast(InvoiceAmount as decimal(10,2)) 'InvoiceAmount'
+			, Cast(AccInvoiceAmt as decimal(10,2)) 'AccInvoiceAmt'
+			, Cast(OrderBalance as decimal(10,2)) 'OrderBalance'
+			, ReceivingNumber
+			, Cast(ReceivedAmount as decimal(10,2)) 'ReceivingAmount'
 			, Cast(Balance as decimal(10,2)) 'Balance'
-			, Cast(AccRcvAmt as decimal(10,2)) 'Accumulated Receiving Amount'
+			, Cast(AccRcvAmt as decimal(10,2)) 'AccRcvAmt'
 			
 	From	#PartyBalance
 	
