@@ -101,9 +101,18 @@ namespace ChMME
         {
             try
             {
-                SalaryPaymentBusiness.DeleteSalaryPayment(selectedValue);
-                selectedValue = 0;
-                grdSearch.Rows.RemoveAt(grdSearch.SelectedRows[0].Index);
+                using (TransactionScope tran = new TransactionScope())
+                {
+                    if (MessageBox.Show(HelperFunction.GetMessageById(103), HelperFunction.GetMessageById(993), MessageBoxButtons.YesNo) == DialogResult.Yes &&
+                        SalaryPaymentBusiness.DeleteSalaryPayment(selectedValue))
+                    {
+                        tran.Complete();
+
+                        selectedValue = 0;
+                        grdSearch.Rows.RemoveAt(grdSearch.SelectedRows[0].Index);
+                        MessageBox.Show(HelperFunction.GetMessageById(101), HelperFunction.GetMessageById(991));
+                    }
+                }
             }
             catch (Exception exp)
             {

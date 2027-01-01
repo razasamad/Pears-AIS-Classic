@@ -98,8 +98,6 @@
             this.costCalculationBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.zariPurchasePriceTextBox = new System.Windows.Forms.TextBox();
             this.sequncePurchasePriceTextBox = new System.Windows.Forms.TextBox();
-            this.dayRadioButton = new System.Windows.Forms.RadioButton();
-            this.nightRadioButton = new System.Windows.Forms.RadioButton();
             this.machineNumberComboBox = new System.Windows.Forms.ComboBox();
             this.helperComboBox = new System.Windows.Forms.ComboBox();
             this.operatorComboBox = new System.Windows.Forms.ComboBox();
@@ -110,6 +108,9 @@
             this.partyNameTextBox = new System.Windows.Forms.TextBox();
             this.stitchQuantityTextBox = new System.Windows.Forms.TextBox();
             this.stitchPerYardTextBox = new System.Windows.Forms.TextBox();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.dayRadioButton = new System.Windows.Forms.RadioButton();
+            this.nightRadioButton = new System.Windows.Forms.RadioButton();
             this.ShadeNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ShadeQtyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             helperNameLabel = new System.Windows.Forms.Label();
@@ -149,6 +150,7 @@
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.costCalculationBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderBindingSource)).BeginInit();
+            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // helperNameLabel
@@ -622,8 +624,6 @@
             this.panel1.Controls.Add(completedNumberOfRoundsLabel);
             this.panel1.Controls.Add(numberOfSuitsLabel);
             this.panel1.Controls.Add(productionDateLabel);
-            this.panel1.Controls.Add(this.dayRadioButton);
-            this.panel1.Controls.Add(this.nightRadioButton);
             this.panel1.Controls.Add(this.machineNumberComboBox);
             this.panel1.Controls.Add(this.helperComboBox);
             this.panel1.Controls.Add(this.operatorComboBox);
@@ -644,11 +644,12 @@
             this.panel1.Controls.Add(this.stitchPerYardTextBox);
             this.panel1.Controls.Add(totalYardLabel);
             this.panel1.Controls.Add(zariLabel);
+            this.panel1.Controls.Add(this.panel3);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 44);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1008, 361);
-            this.panel1.TabIndex = 1;
+            this.panel1.TabIndex = 0;
             // 
             // panel2
             // 
@@ -660,7 +661,7 @@
             this.panel2.Location = new System.Drawing.Point(490, 114);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(134, 80);
-            this.panel2.TabIndex = 5;
+            this.panel2.TabIndex = 6;
             // 
             // backRadBtn
             // 
@@ -681,7 +682,7 @@
             this.galaRadBtn.Location = new System.Drawing.Point(75, 31);
             this.galaRadBtn.Name = "galaRadBtn";
             this.galaRadBtn.Size = new System.Drawing.Size(55, 20);
-            this.galaRadBtn.TabIndex = 4;
+            this.galaRadBtn.TabIndex = 3;
             this.galaRadBtn.TabStop = true;
             this.galaRadBtn.Text = "Gala";
             this.galaRadBtn.UseVisualStyleBackColor = true;
@@ -705,7 +706,7 @@
             this.frontRadBtn.Location = new System.Drawing.Point(3, 31);
             this.frontRadBtn.Name = "frontRadBtn";
             this.frontRadBtn.Size = new System.Drawing.Size(56, 20);
-            this.frontRadBtn.TabIndex = 3;
+            this.frontRadBtn.TabIndex = 2;
             this.frontRadBtn.TabStop = true;
             this.frontRadBtn.Text = "Front";
             this.frontRadBtn.UseVisualStyleBackColor = true;
@@ -717,7 +718,7 @@
             this.damanRadBtn.Location = new System.Drawing.Point(3, 59);
             this.damanRadBtn.Name = "damanRadBtn";
             this.damanRadBtn.Size = new System.Drawing.Size(70, 20);
-            this.damanRadBtn.TabIndex = 0;
+            this.damanRadBtn.TabIndex = 4;
             this.damanRadBtn.TabStop = true;
             this.damanRadBtn.Text = "Daman";
             this.damanRadBtn.UseVisualStyleBackColor = true;
@@ -795,7 +796,7 @@
             this.productionDateDateTimePicker.Location = new System.Drawing.Point(207, 114);
             this.productionDateDateTimePicker.Name = "productionDateDateTimePicker";
             this.productionDateDateTimePicker.Size = new System.Drawing.Size(130, 22);
-            this.productionDateDateTimePicker.TabIndex = 4;
+            this.productionDateDateTimePicker.TabIndex = 5;
             // 
             // numberOfSuitsTextBox
             // 
@@ -888,7 +889,7 @@
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.groupBox1.Size = new System.Drawing.Size(627, 51);
-            this.groupBox1.TabIndex = 0;
+            this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Unit Cost";
             // 
@@ -900,7 +901,7 @@
             this.conePurchasePriceTextBox.Location = new System.Drawing.Point(94, 17);
             this.conePurchasePriceTextBox.Name = "conePurchasePriceTextBox";
             this.conePurchasePriceTextBox.Size = new System.Drawing.Size(80, 22);
-            this.conePurchasePriceTextBox.TabIndex = 1;
+            this.conePurchasePriceTextBox.TabIndex = 0;
             // 
             // costCalculationBindingSource
             // 
@@ -914,7 +915,7 @@
             this.zariPurchasePriceTextBox.Location = new System.Drawing.Point(280, 17);
             this.zariPurchasePriceTextBox.Name = "zariPurchasePriceTextBox";
             this.zariPurchasePriceTextBox.Size = new System.Drawing.Size(80, 22);
-            this.zariPurchasePriceTextBox.TabIndex = 2;
+            this.zariPurchasePriceTextBox.TabIndex = 1;
             // 
             // sequncePurchasePriceTextBox
             // 
@@ -924,33 +925,7 @@
             this.sequncePurchasePriceTextBox.Location = new System.Drawing.Point(466, 17);
             this.sequncePurchasePriceTextBox.Name = "sequncePurchasePriceTextBox";
             this.sequncePurchasePriceTextBox.Size = new System.Drawing.Size(80, 22);
-            this.sequncePurchasePriceTextBox.TabIndex = 3;
-            // 
-            // dayRadioButton
-            // 
-            this.dayRadioButton.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.dayRadioButton.AutoSize = true;
-            this.dayRadioButton.Checked = true;
-            this.dayRadioButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dayRadioButton.Location = new System.Drawing.Point(207, 144);
-            this.dayRadioButton.Name = "dayRadioButton";
-            this.dayRadioButton.Size = new System.Drawing.Size(51, 20);
-            this.dayRadioButton.TabIndex = 6;
-            this.dayRadioButton.TabStop = true;
-            this.dayRadioButton.Text = "Day";
-            this.dayRadioButton.UseVisualStyleBackColor = true;
-            // 
-            // nightRadioButton
-            // 
-            this.nightRadioButton.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.nightRadioButton.AutoSize = true;
-            this.nightRadioButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nightRadioButton.Location = new System.Drawing.Point(280, 144);
-            this.nightRadioButton.Name = "nightRadioButton";
-            this.nightRadioButton.Size = new System.Drawing.Size(57, 20);
-            this.nightRadioButton.TabIndex = 7;
-            this.nightRadioButton.Text = "Night";
-            this.nightRadioButton.UseVisualStyleBackColor = true;
+            this.sequncePurchasePriceTextBox.TabIndex = 2;
             // 
             // machineNumberComboBox
             // 
@@ -981,7 +956,7 @@
             this.helperComboBox.Location = new System.Drawing.Point(490, 82);
             this.helperComboBox.Name = "helperComboBox";
             this.helperComboBox.Size = new System.Drawing.Size(124, 24);
-            this.helperComboBox.TabIndex = 2;
+            this.helperComboBox.TabIndex = 3;
             this.helperComboBox.ValueMember = "PkEmployeeId";
             // 
             // operatorComboBox
@@ -995,7 +970,7 @@
             this.operatorComboBox.Location = new System.Drawing.Point(207, 82);
             this.operatorComboBox.Name = "operatorComboBox";
             this.operatorComboBox.Size = new System.Drawing.Size(130, 24);
-            this.operatorComboBox.TabIndex = 1;
+            this.operatorComboBox.TabIndex = 2;
             this.operatorComboBox.ValueMember = "PkEmployeeId";
             // 
             // orderNumberComboBox
@@ -1012,7 +987,7 @@
             this.orderNumberComboBox.Location = new System.Drawing.Point(787, 82);
             this.orderNumberComboBox.Name = "orderNumberComboBox";
             this.orderNumberComboBox.Size = new System.Drawing.Size(124, 24);
-            this.orderNumberComboBox.TabIndex = 3;
+            this.orderNumberComboBox.TabIndex = 4;
             this.orderNumberComboBox.ValueMember = "PkOrderID";
             this.orderNumberComboBox.SelectionChangeCommitted += new System.EventHandler(this.billNumberComboBox_SelectionChangeCommitted);
             // 
@@ -1085,6 +1060,41 @@
             this.stitchPerYardTextBox.Size = new System.Drawing.Size(124, 15);
             this.stitchPerYardTextBox.TabIndex = 55;
             // 
+            // panel3
+            // 
+            this.panel3.Controls.Add(this.dayRadioButton);
+            this.panel3.Controls.Add(this.nightRadioButton);
+            this.panel3.Location = new System.Drawing.Point(207, 142);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(130, 25);
+            this.panel3.TabIndex = 7;
+            // 
+            // dayRadioButton
+            // 
+            this.dayRadioButton.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.dayRadioButton.AutoSize = true;
+            this.dayRadioButton.Checked = true;
+            this.dayRadioButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dayRadioButton.Location = new System.Drawing.Point(3, 2);
+            this.dayRadioButton.Name = "dayRadioButton";
+            this.dayRadioButton.Size = new System.Drawing.Size(51, 20);
+            this.dayRadioButton.TabIndex = 0;
+            this.dayRadioButton.TabStop = true;
+            this.dayRadioButton.Text = "Day";
+            this.dayRadioButton.UseVisualStyleBackColor = true;
+            // 
+            // nightRadioButton
+            // 
+            this.nightRadioButton.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.nightRadioButton.AutoSize = true;
+            this.nightRadioButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nightRadioButton.Location = new System.Drawing.Point(70, 2);
+            this.nightRadioButton.Name = "nightRadioButton";
+            this.nightRadioButton.Size = new System.Drawing.Size(57, 20);
+            this.nightRadioButton.TabIndex = 1;
+            this.nightRadioButton.Text = "Night";
+            this.nightRadioButton.UseVisualStyleBackColor = true;
+            // 
             // ShadeNameColumn
             // 
             this.ShadeNameColumn.DataPropertyName = "ShadeNameColumn";
@@ -1128,6 +1138,8 @@
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.costCalculationBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderBindingSource)).EndInit();
+            this.panel3.ResumeLayout(false);
+            this.panel3.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1200,6 +1212,7 @@
         private System.Windows.Forms.RadioButton dopattaRadBtn;
         private System.Windows.Forms.RadioButton backRadBtn;
         private System.Windows.Forms.RadioButton frontRadBtn;
+        private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.DataGridViewTextBoxColumn ShadeNameColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn ShadeQtyColumn;
     }

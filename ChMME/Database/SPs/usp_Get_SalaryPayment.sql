@@ -42,7 +42,9 @@ BEGIN
 	
 		Select	Paid.PkSalaryPaymentID, Paid.[SalaryOfMonth] as 'SalaryOfMonth',
 				Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ')' as 'EmployeeName',
-				Paid.[PaidSalaryAmount] as 'PaidSalaryAmount', Paid.[TotalBalance], Paid.[SalaryPaymentDate]
+				Cast(Paid.[PaidSalaryAmount] as decimal(10,2)) 'PaidSalaryAmount',
+				Cast(Paid.[TotalBalance] as decimal(10,2)) 'TotalBalance',
+				Paid.[SalaryPaymentDate]
 		From	[Employee] Emp
 		Inner Join [SalaryPayment] Paid	On Paid.[FkEmployeeID] = Emp.[PkEmployeeID]
 		Where	Emp.[PkEmployeeId] = Paid.[FkEmployeeId]		
@@ -59,7 +61,9 @@ BEGIN
 			
 		Select	Paid.PkSalaryPaymentID, Paid.[SalaryOfMonth] as 'SalaryOfMonth',
 				Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ')' as 'EmployeeName',
-				Paid.[PaidSalaryAmount] as 'PaidSalaryAmount', Paid.[TotalBalance], Paid.[SalaryPaymentDate]
+				Cast(Paid.[PaidSalaryAmount] as decimal(10,2)) 'PaidSalaryAmount',
+				Cast(Paid.[TotalBalance] as decimal(10,2)) 'TotalBalance',
+				Paid.[SalaryPaymentDate]
 		From	[Employee] Emp
 		Inner Join [SalaryPayment] Paid	On Paid.[FkEmployeeID] = Emp.[PkEmployeeID]
 		Where	Emp.[PkEmployeeId] = Paid.[FkEmployeeId]		

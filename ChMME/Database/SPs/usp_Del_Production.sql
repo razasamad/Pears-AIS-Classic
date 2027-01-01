@@ -28,8 +28,8 @@ BEGIN
 
 	Declare @dtSalaryMonth datetime,
 			@iDelOrderID int,
-			@iDelOperatorID int,
-			@iReseed int
+			@iDelOperatorID int
+			
 	
 	-- get delete production key values
 	Select	@iDelOrderID = P.[FkOrderID],
@@ -53,19 +53,26 @@ BEGIN
 						Where	Prd.ProductionDate <= Inv.InvoiceDate
 						And		Prd.PkProductionID = @riProductionID )
 			Begin
-				RaisError('This Production cannot be deleted. Because it is being Invoiced.',16,1)				
+				RaisError('This Production cannot be deleted. Because it is being Invoiced.',16,1)
 				Return
 			End
 	End
 	/* end HAS INVOICE FOR THIS ORDER (PRODUCTION) */
 	
 	----------------------------------------------------------------------------------
+		
+	/* begin HAS BEEN USED IN PRODUCTION */
+	If Exists (	Select	1	From	Production Pdt
+				Where	Pdt.FkExtensionOfProductionID = @riProductionID )
+	Begin
+		RaisError('This Production cannot be deleted. This Production is in use.',16,1)
+		Return
+	End
+	/* end HAS BEEN USED IN PRODUCTION */
 	
+	----------------------------------------------------------------------------------
 
 	Delete	From [Production]
 	Where	[PkProductionID] = @riProductionID
-	
-	Set @iReseed = @riProductionID - 1	
-	DBCC CHECKIDENT([SalaryPayment], RESEED, @iReseed);
 	
 END

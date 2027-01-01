@@ -26,7 +26,7 @@ As
 			E1.EmployeeName AS Operator, E2.EmployeeName AS Helper, Case When Pro.Shift = 0 Then 'Day' Else 'Night' End as Shift, Pro.HeadOff,
 			D.DesignNumber,D.DesignName,O.StitchQuantity as DesignStitch,Pro.DesignDescription, Pro.PreviousStitch, Pro.CurrentStitch,
 			Pro.TotalStitch, Pro.CompletedNumberOfRounds, Pro.TotalYardsPrint,
-			Cast((Pro.TotalStitch/Cast(OdrSt.[TotalStitches] as decimal(12,2)) * 100 * O.OrderCost) as decimal(10,2)) CompletedProductionCost
+			Cast(O.[CostPerYard] * Pro.[TotalYardsPrint] as decimal(12,2)) CompletedProductionCost
 					
 	From	Production AS Pro INNER JOIN
 			Employee AS E1 ON E1.PkEmployeeID = Pro.FkOperatorID INNER JOIN

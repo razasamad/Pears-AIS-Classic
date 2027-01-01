@@ -80,11 +80,16 @@ namespace ChMME
                     productionBindingSource.Position = grdSearch.SelectedRows[0].Index;
                     DataRowView row = (DataRowView)productionBindingSource.Current;
 
-                    if (MessageBox.Show(HelperFunction.GetMessageById(103), HelperFunction.GetMessageById(993), MessageBoxButtons.YesNo) == System.Windows.Forms.DialogResult.Yes &&
-                        ProductionBusiness.DeleteProduction(int.Parse(row["PkProductionID"].ToString())))
+                    using (TransactionScope tran = new TransactionScope())
                     {
-                        productionBindingSource.RemoveCurrent();
-                        MessageBox.Show(HelperFunction.GetMessageById(101), HelperFunction.GetMessageById(991));
+                        if (MessageBox.Show(HelperFunction.GetMessageById(103), HelperFunction.GetMessageById(993), MessageBoxButtons.YesNo) == System.Windows.Forms.DialogResult.Yes &&
+                            ProductionBusiness.DeleteProduction(int.Parse(row["PkProductionID"].ToString())))
+                        {
+                            tran.Complete();
+
+                            productionBindingSource.RemoveCurrent();
+                            MessageBox.Show(HelperFunction.GetMessageById(101), HelperFunction.GetMessageById(991));
+                        }
                     }
 
                     ClearFields(true);
@@ -163,7 +168,7 @@ namespace ChMME
             productionBindingSource.ResumeBinding();
 
             ClearFields();
-            SetButtonsEnable(search: true, add: true, save: true, remove: true);
+            SetButtonsEnable(search: true, add: true, save: false, remove: true);
 
             try
             {
@@ -249,6 +254,8 @@ namespace ChMME
 
                 SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
                     true, true, true, true, true, true, true, true, true);
+
+                SetButtonsEnable(search: true, add: true, save: false, remove: true);
             }
         }
 
@@ -494,7 +501,9 @@ namespace ChMME
                 stitchConcernwWithTodayProduction = totalSt - current;
 
                 // (number of rounds = total yards / 7.5)
-                exactTotalRounds = (stitchConcernwWithTodayProduction / spy) / 7.5;
+                // (number of rounds = stitch of this production / design stitch)
+                //exactTotalRounds = (stitchConcernwWithTodayProduction / spy) / 7.5;
+                exactTotalRounds = (stitchConcernwWithTodayProduction / designSt);
 
                 totalYards = HelperFunction.GetUpto2Decimals(totalYards);
                 completedRounds = Convert.ToInt32(Math.Floor(exactTotalRounds));

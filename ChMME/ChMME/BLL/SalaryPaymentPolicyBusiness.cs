@@ -15,9 +15,7 @@ namespace ChMME.BLL
 
         public static bool GetPolicyUsageBySalaryMonth(DateTime paymentMonth)
         {
-            object isPolicyUsing = ChocosDb.ExecuteScalar(SPsName.Get_PolicyUsageBySalaryMonth, paymentMonth);
-
-            return (isPolicyUsing == "0") ? false : true;
+            return (bool)ChocosDb.ExecuteScalar(SPsName.Get_PolicyUsageBySalaryMonth, paymentMonth);
         }
 
         public static List<SalaryPolicyLine> GetSalaryPaymentPolicyLine(int salaryPolicyId)
