@@ -115,6 +115,15 @@ namespace ChMME {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You cannot build new policy, because some payments for Current month has been already paid under implemented Policy..
+        /// </summary>
+        public static string _504 {
+            get {
+                return ResourceManager.GetString("504", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Your old password does not match. Please enter correct password..
         /// </summary>
         public static string _550 {

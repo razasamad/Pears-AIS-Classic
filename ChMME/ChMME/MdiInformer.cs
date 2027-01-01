@@ -15,7 +15,7 @@ namespace ChMME
             SalaryPayment, ExpensePayment, ReceivePayment,
             MonthlySalarySheet, PaidSalaryBalanceSheet, InvoiceBalanceSheet, ReceivePaymentBalanceSheet,
             OrderReport, ProductionReport, CostCalculationReport, InvoiceReport, ExpenseReport,
-            PaidSalaryBalanceReport, MonthlySalaryReport, ReceivingBalanceReport
+            PaidSalaryBalanceReport, MonthlySalaryReport, ReceivingBalanceReport, InvoiceBalanceReport
         };
         private static Dictionary<Windows, Form> _openWindows = new Dictionary<Windows, Form>();
 

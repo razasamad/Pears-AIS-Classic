@@ -171,4 +171,7 @@
   <data name="550" xml:space="preserve">
     <value>Your old password does not match. Please enter correct password.</value>
   </data>
+  <data name="504" xml:space="preserve">
+    <value>You cannot build new policy, because some payments for Current month has been already paid under implemented Policy.</value>
+  </data>
 </root>

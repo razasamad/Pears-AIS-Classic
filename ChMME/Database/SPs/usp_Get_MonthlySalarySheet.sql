@@ -42,8 +42,8 @@ BEGIN
 			Max(SalaryOfMonth) SalaryOfMonth,
 			EmployeeName,
 			Cast(Max(TotalSalary) as decimal(10,2)) TotalSalary,
-			Cast(Max(PaidSalary) as decimal(10,2)) PaidSalary,
-			Cast(Max(BalanceSalary) as decimal(10,2)) BalanceSalary
+			Cast(Sum(PaidSalary) as decimal(10,2)) PaidSalary,
+			Cast(Min(BalanceSalary) as decimal(10,2)) BalanceSalary
 	From	#MonthlySalaryPaymentSheet
 	Group by EmployeeID,EmployeeName
 	Order by EmployeeName

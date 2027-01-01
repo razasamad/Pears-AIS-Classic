@@ -37,18 +37,18 @@
             this.tslblReport = new System.Windows.Forms.ToolStripLabel();
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
             this.tsbtnPrint = new System.Windows.Forms.ToolStripButton();
-            this.expensePaymentBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.ReceivingBalanceSheetPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tslblBar1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.expensePaymentBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ReceivingBalanceSheetPrintBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // rptvProduction
             // 
             this.rptvProduction.Dock = System.Windows.Forms.DockStyle.Fill;
-            reportDataSource1.Name = "objExpensePayment";
-            reportDataSource1.Value = this.expensePaymentBindingSource;
+            reportDataSource1.Name = "objReceivingBalance";
+            reportDataSource1.Value = this.ReceivingBalanceSheetPrintBindingSource;
             this.rptvProduction.LocalReport.DataSources.Add(reportDataSource1);
-            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.rptExpense.rdlc";
+            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.rptReceivingBalance.rdlc";
             this.rptvProduction.Location = new System.Drawing.Point(0, 44);
             this.rptvProduction.Name = "rptvProduction";
             this.rptvProduction.ShowBackButton = false;
@@ -124,9 +124,9 @@
             this.tsbtnPrint.Text = "&Print this report";
             this.tsbtnPrint.Click += new System.EventHandler(this.tsbtnPrint_Click);
             // 
-            // expensePaymentBindingSource
+            // ReceivingBalanceSheetPrintBindingSource
             // 
-            this.expensePaymentBindingSource.DataSource = typeof(ChMME.BO.ExpensePayment);
+            this.ReceivingBalanceSheetPrintBindingSource.DataSource = typeof(ChMME.BO.ReceivingBalanceSheetPrint);
             // 
             // rptReceivingBalance
             // 
@@ -142,7 +142,7 @@
             this.Click += new System.EventHandler(this.rptReceivingBalance_Load);
             this.tslblBar1.ResumeLayout(false);
             this.tslblBar1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.expensePaymentBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ReceivingBalanceSheetPrintBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -157,6 +157,6 @@
         private System.Windows.Forms.ToolStripLabel tslblReport;
         private System.Windows.Forms.ToolStripButton tsbtnSearch;
         private System.Windows.Forms.ToolStripButton tsbtnPrint;
-        private System.Windows.Forms.BindingSource expensePaymentBindingSource;
+        private System.Windows.Forms.BindingSource ReceivingBalanceSheetPrintBindingSource;
     }
 }

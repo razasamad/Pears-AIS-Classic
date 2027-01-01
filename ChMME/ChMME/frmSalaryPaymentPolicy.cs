@@ -64,7 +64,7 @@ namespace ChMME
             // if some policy already in use
             if (policyId.HasValue)
             {
-                MessageBox.Show("Cannot Allow to create new policy");
+                MessageBox.Show(HelperFunction.GetMessageById(504));
             }
             else
             {

@@ -113,6 +113,8 @@
     <Compile Include="BLL\ProductionBusiness.cs" />
     <Compile Include="BLL\SystemInstallation.cs" />
     <Compile Include="BO\ColorShade.cs" />
+    <Compile Include="BO\ReceivingBalanceSheetPrint.cs" />
+    <Compile Include="BO\InvoiceBalanceSheetPrint.cs" />
     <Compile Include="BO\PaidSalarySheetPrint.cs" />
     <Compile Include="BO\Order.cs" />
     <Compile Include="BO\CostCalculation.cs" />
@@ -155,12 +157,6 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>dsProductionReport.xsd</DependentUpon>
-    </Compile>
-    <Compile Include="Form1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
     <Compile Include="frmCostCalculation.cs">
       <SubType>Form</SubType>
@@ -286,6 +282,12 @@
     <Compile Include="rptInvoice.Designer.cs">
       <DependentUpon>rptInvoice.cs</DependentUpon>
     </Compile>
+    <Compile Include="rptInvoiceBalance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rptInvoiceBalance.Designer.cs">
+      <DependentUpon>rptInvoiceBalance.cs</DependentUpon>
+    </Compile>
     <Compile Include="rptOrder.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -311,24 +313,19 @@
       <DependentUpon>rptReceivingBalance.cs</DependentUpon>
     </Compile>
     <Compile Include="SPsName.cs" />
+    <EmbeddedResource Include="rptInvoiceBalanceSheet.rdlc" />
     <EmbeddedResource Include="rptExpense.rdlc">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Report1.rdlc">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="rptReceivingBalance.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="rptExpense.resx">
       <DependentUpon>rptExpense.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="rptInvoiceBalance.resx">
+      <DependentUpon>rptInvoiceBalance.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="rptMonthlySalarySheet.rdlc" />
     <EmbeddedResource Include="dlgAbout.resx">
       <DependentUpon>dlgAbout.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmCostCalculation.resx">
       <DependentUpon>frmCostCalculation.cs</DependentUpon>
@@ -406,6 +403,9 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="rptReceivingBalance.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="rptReceivingBalance.resx">
       <DependentUpon>rptReceivingBalance.cs</DependentUpon>
     </EmbeddedResource>
@@ -470,10 +470,12 @@
     <None Include="Properties\DataSources\ChMME.BO.Employee.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.ExpensePayment.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Invoice.datasource" />
+    <None Include="Properties\DataSources\ChMME.BO.InvoiceBalanceSheetPrint.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Order.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.PaidSalarySheetPrint.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Production.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.ReceivePayment.datasource" />
+    <None Include="Properties\DataSources\ChMME.BO.ReceivingBalanceSheetPrint.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.SalaryPayment.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.SalaryPolicy.datasource" />
     <None Include="Properties\Settings.settings">

@@ -99,7 +99,7 @@ BEGIN
 	)
 
 	Update	CTE2
-	Set		@mTotalSalary = Case When [EmpID] = @iEmpID Then [BalanceSalary] Else [TotalSalary] End,
+	Set		@mTotalSalary = Case When [EmpID] = @iEmpID Then [PaidSalary] + [BalanceSalary] Else [TotalSalary] End,
 			[TotalSalary] = @mTotalSalary,
 			@iEmpID = [EmpID]
 			

@@ -49,8 +49,9 @@ namespace ChMME
         private ReportDataSource ReportSource()
         {
             DataTable table = ReceivePaymentBusiness.GetReceivePaymentBalanceSheet(tstxtInvoiceNum.Text);
+            ReceivingBalanceSheetPrintBindingSource.DataSource = table;
 
-            return new ReportDataSource("dsInvoiceReport", table);
+            return new ReportDataSource("objReceivingBalance", table);
         }
     }
 }

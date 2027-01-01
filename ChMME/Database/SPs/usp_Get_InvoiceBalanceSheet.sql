@@ -32,7 +32,7 @@ BEGIN
 	Set		@totalAmount = 0
 
 	-- get all fixed values into a temp table
-	Select	Inv.InvoiceNumber, Inv.InvoiceDate, Ord.OrderCost, Inv.InvoiceAmount, cast(0 as money) Balance
+	Select	Ord.OrderNumber, Inv.InvoiceNumber, Inv.InvoiceDate, Ord.OrderCost, Inv.InvoiceAmount, cast(0 as money) Balance
 	Into	#InvoiceBalance
 	From	Invoice Inv
 	Inner Join [Order] Ord On Ord.[PkOrderID] = Inv.[FkOrderID]
@@ -51,7 +51,7 @@ BEGIN
 	As
 	(
 		Select Top(2147483647) -- Select upto max length of INT (because CTE must requires TOP clause)
-				InvoiceNumber, InvoiceDate, OrderCost, InvoiceAmount, Balance
+				OrderNumber, InvoiceNumber, InvoiceDate, OrderCost, InvoiceAmount, Balance
 		From	#InvoiceBalance
 	)
 
@@ -63,6 +63,8 @@ BEGIN
 	
 	-- get desired result
 	Select	InvoiceNumber,
+			OrderNumber,
+			OrderNumber,
 			InvoiceDate,
 			Cast(OrderCost as decimal(10,2)) OrderCost,
 			Cast(InvoiceAmount as decimal(10,2)) InvoiceAmount,

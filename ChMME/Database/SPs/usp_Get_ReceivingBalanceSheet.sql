@@ -32,7 +32,7 @@ BEGIN
 	Set		@totalAmount = 0
 
 	-- get all fixed values into a temp table
-	Select	Paid.ReceivingDate, Inv.InvoiceAmount, Paid.ReceivedAmount, cast(0 as money) Balance
+	Select	Inv.InvoiceNumber, Paid.ReceivingDate, Inv.InvoiceAmount, Paid.ReceivedAmount, cast(0 as money) Balance
 	Into	#ReceivingBal
 	From	ReceivePayment Paid
 	Inner Join Invoice Inv On Inv.[PkInvoiceID] = Paid.[FkInvoiceID]
@@ -51,7 +51,7 @@ BEGIN
 	As
 	(
 		Select Top(2147483647) -- Select upto max length of INT (because CTE must requires TOP clause)
-				ReceivingDate, InvoiceAmount, ReceivedAmount, Balance
+				InvoiceNumber,ReceivingDate, InvoiceAmount, ReceivedAmount, Balance
 		From	#ReceivingBal	
 		Order by ReceivingDate
 	)
@@ -64,6 +64,7 @@ BEGIN
 	
 	-- get desired result
 	Select	ReceivingDate,
+			InvoiceNumber,
 			Cast(InvoiceAmount as decimal(10,2)) InvoiceAmount,
 			Cast(ReceivedAmount as decimal(10,2)) ReceivedAmount,
 			Cast(Balance as decimal(10,2)) Balance

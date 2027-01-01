@@ -61,12 +61,14 @@
             this.miReportsSep2 = new System.Windows.Forms.ToolStripSeparator();
             this.miMonthlySalRpt = new System.Windows.Forms.ToolStripMenuItem();
             this.miPaidSalBalRpt = new System.Windows.Forms.ToolStripMenuItem();
+            this.miInvoiceBalRpt = new System.Windows.Forms.ToolStripMenuItem();
             this.miReceiveRpt = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuAbout = new System.Windows.Forms.ToolStripMenuItem();
             this.miCloseAllOpen = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuAbout = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.miReportsSep3 = new System.Windows.Forms.ToolStripSeparator();
             this.menuStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
             this.SuspendLayout();
@@ -266,6 +268,8 @@
             this.miReportsSep2,
             this.miMonthlySalRpt,
             this.miPaidSalBalRpt,
+            this.miReportsSep3,
+            this.miInvoiceBalRpt,
             this.miReceiveRpt});
             this.mnuReports.Image = global::ChMME.Properties.Resources.reports;
             this.mnuReports.Name = "mnuReports";
@@ -331,12 +335,28 @@
             this.miPaidSalBalRpt.Text = "&Paid Salary Balance Report";
             this.miPaidSalBalRpt.Click += new System.EventHandler(this.miPaidSalBalRpt_Click);
             // 
+            // miInvoiceBalRpt
+            // 
+            this.miInvoiceBalRpt.Name = "miInvoiceBalRpt";
+            this.miInvoiceBalRpt.Size = new System.Drawing.Size(265, 22);
+            this.miInvoiceBalRpt.Text = "&Invoice Balance Report";
+            this.miInvoiceBalRpt.Click += new System.EventHandler(this.miInvoiceBalRpt_Click);
+            // 
             // miReceiveRpt
             // 
             this.miReceiveRpt.Name = "miReceiveRpt";
             this.miReceiveRpt.Size = new System.Drawing.Size(265, 22);
             this.miReceiveRpt.Text = "&Receive Payment Balance Report";
             this.miReceiveRpt.Click += new System.EventHandler(this.miReceiveRpt_Click);
+            // 
+            // miCloseAllOpen
+            // 
+            this.miCloseAllOpen.Image = global::ChMME.Properties.Resources.Close;
+            this.miCloseAllOpen.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.miCloseAllOpen.Name = "miCloseAllOpen";
+            this.miCloseAllOpen.Size = new System.Drawing.Size(130, 28);
+            this.miCloseAllOpen.Text = "Close All Open";
+            this.miCloseAllOpen.Click += new System.EventHandler(this.miCloseAllOpen_Click);
             // 
             // mnuAbout
             // 
@@ -347,15 +367,6 @@
             this.mnuAbout.Size = new System.Drawing.Size(79, 28);
             this.mnuAbout.Text = "About";
             this.mnuAbout.Click += new System.EventHandler(this.mnuAbout_Click);
-            // 
-            // miCloseAllOpen
-            // 
-            this.miCloseAllOpen.Image = global::ChMME.Properties.Resources.Close;
-            this.miCloseAllOpen.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.miCloseAllOpen.Name = "miCloseAllOpen";
-            this.miCloseAllOpen.Size = new System.Drawing.Size(130, 28);
-            this.miCloseAllOpen.Text = "Close All Open";
-            this.miCloseAllOpen.Click += new System.EventHandler(this.miCloseAllOpen_Click);
             // 
             // statusStrip
             // 
@@ -373,6 +384,11 @@
             this.toolStripStatusLabel.Name = "toolStripStatusLabel";
             this.toolStripStatusLabel.Size = new System.Drawing.Size(39, 17);
             this.toolStripStatusLabel.Text = "Status";
+            // 
+            // miReportsSep3
+            // 
+            this.miReportsSep3.Name = "miReportsSep3";
+            this.miReportsSep3.Size = new System.Drawing.Size(262, 6);
             // 
             // mdiMain
             // 
@@ -442,6 +458,8 @@
         private System.Windows.Forms.ToolStripSeparator miReportsSep2;
         private System.Windows.Forms.ToolStripMenuItem miMonthlySalRpt;
         private System.Windows.Forms.ToolStripMenuItem miCloseAllOpen;
+        private System.Windows.Forms.ToolStripMenuItem miInvoiceBalRpt;
+        private System.Windows.Forms.ToolStripSeparator miReportsSep3;
     }
 }
 

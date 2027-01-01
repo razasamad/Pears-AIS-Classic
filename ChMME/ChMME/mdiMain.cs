@@ -157,6 +157,11 @@ namespace ChMME
         {
             MdiInformer.OpenForm(new rptPaidSalaryBalanceSheet(MdiInformer.Windows.MonthlySalaryReport), MdiInformer.Windows.MonthlySalaryReport, this);
         }
+
+        private void miInvoiceBalRpt_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new rptInvoiceBalance(), MdiInformer.Windows.InvoiceBalanceReport, this);
+        }
         #endregion
         #endregion
     }

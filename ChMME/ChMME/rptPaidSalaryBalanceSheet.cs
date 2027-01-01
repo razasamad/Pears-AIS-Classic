@@ -70,7 +70,6 @@ namespace ChMME
 
         private void rptPaidSalaryBalanceSheet_Load(object sender, EventArgs e)
         {
-            PaidSalarySheetPrintBindingSource.DataSource = SalaryPaymentBusiness.GetPaidSalaryBalanceSheet(dtpkrFromDate.Value);
             WindowState = FormWindowState.Maximized;
             dtpkrFromDate.Value = DateTime.Now;
         }
@@ -80,9 +79,11 @@ namespace ChMME
             DataTable table = new DataTable();
 
             if (bRegisteredAsBS)
-                table =SalaryPaymentBusiness.GetPaidSalaryBalanceSheet(dtpkrFromDate.Value);
+                table = SalaryPaymentBusiness.GetPaidSalaryBalanceSheet(dtpkrFromDate.Value);
             else
                 table = SalaryPaymentBusiness.GetMonthlySalarySheet(dtpkrFromDate.Value);
+
+            PaidSalarySheetPrintBindingSource.DataSource = table;
 
             return new ReportDataSource("objPaidSalaryBalanceSheet", table);
         }

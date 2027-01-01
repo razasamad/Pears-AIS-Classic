@@ -7,7 +7,7 @@ namespace ChMME
     public partial class frmPaidSalaryBalanceSheet : Form
     {
         private bool RegisteredAsBS = false;
-        
+
         internal frmPaidSalaryBalanceSheet(MdiInformer.Windows RegisteredAs)
         {
             InitializeComponent();
@@ -46,6 +46,9 @@ namespace ChMME
 
             if (grdSearchResult.Rows.Count > 0)
             {
+                if (grdSearchResult.Columns.Contains("EmpID"))
+                    grdSearchResult.Columns["EmpID"].Visible = false;
+
                 lblNoRecord.Visible = false;
             }
             else
