@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace ChMME
+{
+    public class SPsName
+    {
+        /// <summary>
+        /// Employee
+        /// </summary>
+        public const string Get_Employee = "usp_Get_Employee";
+        public const string Del_Employee = "usp_Del_Employee";
+        public const string Save_Employee = "usp_Save_Employee";
+
+        /// <summary>
+        /// Billing
+        /// </summary>
+        public const string Get_Billing = "usp_Get_Billing";
+        public const string Get_BillingView = "usp_Get_BillingView";
+        public const string Del_Billing = "usp_Del_Billing";
+        public const string Save_Billing = "usp_Save_Billing";
+
+        /// <summary>
+        /// Production
+        /// </summary>
+        public const string Get_Production = "usp_Get_Production";
+        public const string Get_ProductionView = "usp_Get_ProductionView";
+        public const string Del_Production = "usp_Del_Production";
+        public const string Save_Production = "usp_Save_Production";
+
+        /// <summary>
+        /// SystemInstallation
+        /// </summary>
+        public const string Get_SystemInstallation = "usp_Get_SystemInstallation";
+        public const string Set_SystemInstallation = "usp_Set_SystemInstallation";
+
+        /// <summary>
+        /// Login
+        /// </summary>
+        public const string Get_Login = "usp_Get_Login";
+        public const string Set_Login = "usp_Set_Login";
+
+        /// <summary>
+        /// Expense
+        /// </summary>
+        public const string Get_AllExpense = "usp_Get_AllExpense";
+        public const string Get_EmployeeSalary = "usp_Get_EmployeeSalary";
+    }
+}

@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsProduction" targetNamespace="http://tempuri.org/dsProduction.xsd" xmlns:mstns="http://tempuri.org/dsProduction.xsd" xmlns="http://tempuri.org/dsProduction.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="chMMEConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="chMMEConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.ChMME.Properties.Settings.GlobalReference.Default.chMMEConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vwProductionTableAdapter" GeneratorDataComponentClassName="vwProductionTableAdapter" Name="vwProduction" UserDataComponentName="vwProductionTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="chMMEConnectionString (Settings)" DbObjectName="cocMME.dbo.vwProduction" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT Operator, Helper, Shift, Date, PartyName, DesignName, FabricName, ColorCode, Description, Zari, Sequence, NumberOfRounds, DesignStitch, PreviousStitch, CurrentStitch, TotalStitch, HeadOff, Suits, TotalYard, StitchYard, TotalAmount FROM dbo.vwProduction</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="Operator" DataSetColumn="Operator" />
+              <Mapping SourceColumn="Helper" DataSetColumn="Helper" />
+              <Mapping SourceColumn="Shift" DataSetColumn="Shift" />
+              <Mapping SourceColumn="Date" DataSetColumn="Date" />
+              <Mapping SourceColumn="PartyName" DataSetColumn="PartyName" />
+              <Mapping SourceColumn="DesignName" DataSetColumn="DesignName" />
+              <Mapping SourceColumn="FabricName" DataSetColumn="FabricName" />
+              <Mapping SourceColumn="ColorCode" DataSetColumn="ColorCode" />
+              <Mapping SourceColumn="Description" DataSetColumn="Description" />
+              <Mapping SourceColumn="Zari" DataSetColumn="Zari" />
+              <Mapping SourceColumn="Sequence" DataSetColumn="Sequence" />
+              <Mapping SourceColumn="NumberOfRounds" DataSetColumn="NumberOfRounds" />
+              <Mapping SourceColumn="DesignStitch" DataSetColumn="DesignStitch" />
+              <Mapping SourceColumn="PreviousStitch" DataSetColumn="PreviousStitch" />
+              <Mapping SourceColumn="CurrentStitch" DataSetColumn="CurrentStitch" />
+              <Mapping SourceColumn="TotalStitch" DataSetColumn="TotalStitch" />
+              <Mapping SourceColumn="HeadOff" DataSetColumn="HeadOff" />
+              <Mapping SourceColumn="Suits" DataSetColumn="Suits" />
+              <Mapping SourceColumn="TotalYard" DataSetColumn="TotalYard" />
+              <Mapping SourceColumn="StitchYard" DataSetColumn="StitchYard" />
+              <Mapping SourceColumn="TotalAmount" DataSetColumn="TotalAmount" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsProduction" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="dsProduction" msprop:Generator_UserDSName="dsProduction">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vwProduction" msprop:Generator_TableClassName="vwProductionDataTable" msprop:Generator_TableVarName="tablevwProduction" msprop:Generator_TablePropName="vwProduction" msprop:Generator_RowDeletingName="vwProductionRowDeleting" msprop:Generator_UserTableName="vwProduction" msprop:Generator_RowChangingName="vwProductionRowChanging" msprop:Generator_RowEvHandlerName="vwProductionRowChangeEventHandler" msprop:Generator_RowDeletedName="vwProductionRowDeleted" msprop:Generator_RowEvArgName="vwProductionRowChangeEvent" msprop:Generator_RowChangedName="vwProductionRowChanged" msprop:Generator_RowClassName="vwProductionRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Operator" msprop:Generator_ColumnVarNameInTable="columnOperator" msprop:Generator_ColumnPropNameInRow="Operator" msprop:Generator_ColumnPropNameInTable="OperatorColumn" msprop:Generator_UserColumnName="Operator">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Helper" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnHelper" msprop:Generator_ColumnPropNameInRow="Helper" msprop:Generator_ColumnPropNameInTable="HelperColumn" msprop:Generator_UserColumnName="Helper" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Shift" msprop:Generator_ColumnVarNameInTable="columnShift" msprop:Generator_ColumnPropNameInRow="Shift" msprop:Generator_ColumnPropNameInTable="ShiftColumn" msprop:Generator_UserColumnName="Shift" type="xs:boolean" />
+              <xs:element name="Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInRow="Date" msprop:Generator_ColumnPropNameInTable="DateColumn" msprop:Generator_UserColumnName="Date" type="xs:dateTime" />
+              <xs:element name="PartyName" msprop:Generator_ColumnVarNameInTable="columnPartyName" msprop:Generator_ColumnPropNameInRow="PartyName" msprop:Generator_ColumnPropNameInTable="PartyNameColumn" msprop:Generator_UserColumnName="PartyName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DesignName" msprop:Generator_ColumnVarNameInTable="columnDesignName" msprop:Generator_ColumnPropNameInRow="DesignName" msprop:Generator_ColumnPropNameInTable="DesignNameColumn" msprop:Generator_UserColumnName="DesignName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FabricName" msprop:Generator_ColumnVarNameInTable="columnFabricName" msprop:Generator_ColumnPropNameInRow="FabricName" msprop:Generator_ColumnPropNameInTable="FabricNameColumn" msprop:Generator_UserColumnName="FabricName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ColorCode" msprop:Generator_ColumnVarNameInTable="columnColorCode" msprop:Generator_ColumnPropNameInRow="ColorCode" msprop:Generator_ColumnPropNameInTable="ColorCodeColumn" msprop:Generator_UserColumnName="ColorCode">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Description" msprop:Generator_ColumnVarNameInTable="columnDescription" msprop:Generator_ColumnPropNameInRow="Description" msprop:Generator_ColumnPropNameInTable="DescriptionColumn" msprop:Generator_UserColumnName="Description">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Zari" msprop:Generator_ColumnVarNameInTable="columnZari" msprop:Generator_ColumnPropNameInRow="Zari" msprop:Generator_ColumnPropNameInTable="ZariColumn" msprop:Generator_UserColumnName="Zari">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Sequence" msprop:Generator_ColumnVarNameInTable="columnSequence" msprop:Generator_ColumnPropNameInRow="Sequence" msprop:Generator_ColumnPropNameInTable="SequenceColumn" msprop:Generator_UserColumnName="Sequence">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NumberOfRounds" msprop:Generator_ColumnVarNameInTable="columnNumberOfRounds" msprop:Generator_ColumnPropNameInRow="NumberOfRounds" msprop:Generator_ColumnPropNameInTable="NumberOfRoundsColumn" msprop:Generator_UserColumnName="NumberOfRounds" type="xs:int" />
+              <xs:element name="DesignStitch" msprop:Generator_ColumnVarNameInTable="columnDesignStitch" msprop:Generator_ColumnPropNameInRow="DesignStitch" msprop:Generator_ColumnPropNameInTable="DesignStitchColumn" msprop:Generator_UserColumnName="DesignStitch" type="xs:long" />
+              <xs:element name="PreviousStitch" msprop:Generator_ColumnVarNameInTable="columnPreviousStitch" msprop:Generator_ColumnPropNameInRow="PreviousStitch" msprop:Generator_ColumnPropNameInTable="PreviousStitchColumn" msprop:Generator_UserColumnName="PreviousStitch" type="xs:long" minOccurs="0" />
+              <xs:element name="CurrentStitch" msprop:Generator_ColumnVarNameInTable="columnCurrentStitch" msprop:Generator_ColumnPropNameInRow="CurrentStitch" msprop:Generator_ColumnPropNameInTable="CurrentStitchColumn" msprop:Generator_UserColumnName="CurrentStitch" type="xs:long" />
+              <xs:element name="TotalStitch" msprop:Generator_ColumnVarNameInTable="columnTotalStitch" msprop:Generator_ColumnPropNameInRow="TotalStitch" msprop:Generator_ColumnPropNameInTable="TotalStitchColumn" msprop:Generator_UserColumnName="TotalStitch" type="xs:long" />
+              <xs:element name="HeadOff" msprop:Generator_ColumnVarNameInTable="columnHeadOff" msprop:Generator_ColumnPropNameInRow="HeadOff" msprop:Generator_ColumnPropNameInTable="HeadOffColumn" msprop:Generator_UserColumnName="HeadOff">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Suits" msprop:Generator_ColumnVarNameInTable="columnSuits" msprop:Generator_ColumnPropNameInRow="Suits" msprop:Generator_ColumnPropNameInTable="SuitsColumn" msprop:Generator_UserColumnName="Suits" type="xs:int" />
+              <xs:element name="TotalYard" msprop:Generator_ColumnVarNameInTable="columnTotalYard" msprop:Generator_ColumnPropNameInRow="TotalYard" msprop:Generator_ColumnPropNameInTable="TotalYardColumn" msprop:Generator_UserColumnName="TotalYard" type="xs:decimal" />
+              <xs:element name="StitchYard" msprop:Generator_ColumnVarNameInTable="columnStitchYard" msprop:Generator_ColumnPropNameInRow="StitchYard" msprop:Generator_ColumnPropNameInTable="StitchYardColumn" msprop:Generator_UserColumnName="StitchYard" type="xs:decimal" />
+              <xs:element name="TotalAmount" msprop:Generator_ColumnVarNameInTable="columnTotalAmount" msprop:Generator_ColumnPropNameInRow="TotalAmount" msprop:Generator_ColumnPropNameInTable="TotalAmountColumn" msprop:Generator_UserColumnName="TotalAmount" type="xs:decimal" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
