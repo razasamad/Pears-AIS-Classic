@@ -63,7 +63,7 @@ namespace ChMME
 
         private ReportDataSource ReportSource()
         {
-            DataTable table = BillingeBusiness.GetBillingPrint(dtpkrFromDate.Value, dtpkrToDate.Value, tstxtBillCode.Text, tstxtParty.Text);
+            DataTable table = OrderBusiness.GetOrderPrint(dtpkrFromDate.Value, dtpkrToDate.Value, tstxtBillCode.Text, tstxtParty.Text);
 
             return new ReportDataSource("DataSet1", table);
         }

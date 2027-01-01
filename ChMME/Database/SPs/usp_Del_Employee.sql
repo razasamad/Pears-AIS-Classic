@@ -22,9 +22,9 @@ Who            Date           Description
 ***************************************************************/ 
 -- Procedure Block
 CREATE PROCEDURE [dbo].[usp_Del_Employee]
-		@riEmployeeId	int
+		@riEmployeeID	int
 AS
 BEGIN
 	Delete	From [Employee]
-	Where	[pkEmployeeId] = @riEmployeeId
+	Where	[PkEmployeeID] = @riEmployeeID
 END

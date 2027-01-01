@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using ChMME.BO;
+
+namespace ChMME.BLL
+{
+    abstract class ReceivePaymentBusiness : BaseBusiness
+    {
+        public static List<ReceivePayment> GetReceivePaymentPrint(DateTime fromDate, DateTime toDate, int empId = -1)
+        {
+            List<ReceivePayment> receive = new List<ReceivePayment>();
+            /*
+            using (IDataReader reader = ChocosDb.ExecuteReader(SPsName.Get_SalaryPayment, empId, fromDate, toDate))
+            {
+                while (reader.Read())
+                {
+                    salary.Add(new ReceivePayment()
+                        {
+                            SalaryOfMonth = Convert.ToDateTime(reader["SalaryMonth"]),
+                            EmployeeName = reader["EmployeeName"].ToString(),
+                            PaidSalaryAmount = Convert.ToDouble(reader["SalaryAmount"])
+                        });
+                }
+            }
+            */
+            return receive;
+        }
+
+        public static DataTable GetReceivePayment(DateTime fromDate, DateTime toDate, string invoiceNumber = "")
+        {
+            return ChocosDb.ExecuteDataSet(SPsName.Get_SalaryPayment, invoiceNumber, fromDate, toDate).Tables[0];
+        }
+
+        public static bool SaveReceivePayment(DateTime receivingDate, int forInvoice, double receiveAmount, double balanceAmountForInovice)
+        {
+            int result = -1;
+            result = ChocosDb.ExecuteNonQuery(SPsName.Save_ReceivePayment, forInvoice, balanceAmountForInovice, receiveAmount, receivingDate);
+
+            return result > 0;
+        }
+
+        public static bool DeleteReceivePayment(int receivePaymentId)
+        {
+            int result = -1;
+            result = ChocosDb.ExecuteNonQuery(SPsName.Del_ReceivePayment, receivePaymentId);
+
+            return result > 0;
+        }
+    }
+}

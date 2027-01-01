@@ -28,19 +28,9 @@ namespace ChMME
             MdiInformer.OpenForm(new frmEmployee(), MdiInformer.Windows.Employee, this);
         }
 
-        private void miExpense_Click(object sender, EventArgs e)
-        {
-            MdiInformer.OpenForm(new frmExpense(), MdiInformer.Windows.Expense, this);
-        }
-
-        private void miSalary_Click(object sender, EventArgs e)
-        {
-            MdiInformer.OpenForm(new frmSalary(), MdiInformer.Windows.Salary, this);
-        }
-
         private void miSalaryRpt_Click(object sender, EventArgs e)
         {
-            MdiInformer.OpenForm(new rptSalary(), MdiInformer.Windows.SalaryReport, this);
+            //MdiInformer.OpenForm(new rptSalary(), MdiInformer.Windows.SalaryReport, this);
         }
 
         private void miProduction_Click(object sender, EventArgs e)
@@ -48,24 +38,19 @@ namespace ChMME
             MdiInformer.OpenForm(new frmProduction(), MdiInformer.Windows.Production, this);
         }
 
-        private void miBilling_Click(object sender, EventArgs e)
-        {
-            MdiInformer.OpenForm(new frmBilling(), MdiInformer.Windows.Billing, this);
-        }
-
         private void miBillingRpt_Click(object sender, EventArgs e)
         {
-            MdiInformer.OpenForm(new rptBilling(), MdiInformer.Windows.BillingReport, this);
+            //MdiInformer.OpenForm(new rptBilling(), MdiInformer.Windows.BillingReport, this);
         }
 
         private void miProductionRpt_Click(object sender, EventArgs e)
         {
-            MdiInformer.OpenForm(new rptProduction(), MdiInformer.Windows.ProductionReport, this);
+            //MdiInformer.OpenForm(new rptProduction(), MdiInformer.Windows.ProductionReport, this);
         }
 
         private void miExpenseRpt_Click(object sender, EventArgs e)
         {
-            MdiInformer.OpenForm(new rptExpense(), MdiInformer.Windows.ExpenseReport, this);
+            //MdiInformer.OpenForm(new rptExpense(), MdiInformer.Windows.ExpenseReport, this);
         }
 
         private void miCostCalculation_Click(object sender, EventArgs e)
@@ -82,6 +67,36 @@ namespace ChMME
         private void mdiMain_Load(object sender, EventArgs e)
         {
             toolStripStatusLabel.Text = "Login Time : " + DateTime.Now;
+        }
+
+        private void miOrder_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new frmOrder(), MdiInformer.Windows.Order, this);
+        }
+
+        private void miInvoice_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new frmInvoice(), MdiInformer.Windows.Invoice, this);
+        }
+
+        private void miPolicy_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new frmSalaryPaymentPolicy(), MdiInformer.Windows.Policy, this);
+        }
+
+        private void miExpensePmt_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new frmInvoice(), MdiInformer.Windows.ExpensePayment, this);
+        }
+
+        private void miSalaryPmt_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new frmSalaryPmt(), MdiInformer.Windows.SalaryPayment, this);
+        }
+
+        private void miReceivePmt_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new frmReceivePmt(), MdiInformer.Windows.ReceivePayment, this);
         }
     }
 }

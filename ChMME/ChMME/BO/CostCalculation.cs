@@ -7,48 +7,60 @@ namespace ChMME.BO
 {
     class CostCalculation
     {
-        private long _PkProductionId;
-
-        public long PkProductionId
+        int _PkProductionID;
+        public int PkProductionID
         {
-            get { return _PkProductionId; }
-            set { _PkProductionId = value; }
+            get { return _PkProductionID; }
+            set { _PkProductionID = value; }
         }
 
-        private long _MarkedStitches;
-
-        public long MarkedStitches
+        double _ConeConsumptionCost;
+        public double ConeConsumptionCost
         {
-            get { return _MarkedStitches; }
-            set { _MarkedStitches = value; }
+            get { return _ConeConsumptionCost; }
+            set { _ConeConsumptionCost = value; }
         }
-        private double _CostPerCone;
 
-        public double CostPerCone
+        double _ZariConsumptionCost;
+        public double ZariConsumptionCost
         {
-            get { return _CostPerCone; }
-            set { _CostPerCone = value; }
+            get { return _ZariConsumptionCost; }
+            set { _ZariConsumptionCost = value; }
         }
-        private decimal _ConsumptionPerDesign;
 
-        public decimal ConsumptionPerDesign
+        double _SequenceConsumptionCost;
+        public double SequenceConsumptionCost
         {
-            get { return _ConsumptionPerDesign; }
-            set { _ConsumptionPerDesign = value; }
+            get { return _SequenceConsumptionCost; }
+            set { _SequenceConsumptionCost = value; }
         }
-        private double _ConeConsumption;
 
-        public double ConeConsumption
+        double _ConePurchasePrice;
+        public double ConePurchasePrice
         {
-            get { return _ConeConsumption; }
-            set { _ConeConsumption = value; }
+            get { return _ConePurchasePrice; }
+            set { _ConePurchasePrice = value; }
         }
-        private double _TotalConsumption;
 
-        public double TotalConsumption
+        double _ZariPurchasePrice;
+        public double ZariPurchasePrice
         {
-            get { return _TotalConsumption; }
-            set { _TotalConsumption = value; }
+            get { return _ZariPurchasePrice; }
+            set { _ZariPurchasePrice = value; }
+        }
+
+        double _SequncePurchasePrice;
+        public double SequncePurchasePrice
+        {
+            get { return _SequncePurchasePrice; }
+            set { _SequncePurchasePrice = value; }
+        }
+
+        double _TotalConsumedCone;
+        public double TotalConsumedCone
+        {
+            get { return _TotalConsumedCone; }
+            set { _TotalConsumedCone = value; }
         }
     }
 }

@@ -22,9 +22,9 @@ Who            Date           Description
 ***************************************************************/ 
 -- Procedure Block
 CREATE PROCEDURE [dbo].[usp_Del_Production]
-		@riProductionId		bigint
+		@riProductionID		int
 AS
 BEGIN
 	Delete	From [Production]
-	Where	[pkProductionId] = @riProductionId
+	Where	[PkProductionID] = @riProductionID
 END

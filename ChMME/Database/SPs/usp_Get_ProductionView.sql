@@ -30,12 +30,14 @@ CREATE PROCEDURE [dbo].[usp_Get_ProductionView]
 AS
 BEGIN
 
-	Select	[ProductionNumber],[BillNumber],[MachineNumber],[Operator],[Helper],[Shift],[ProductionDate],[PartyName],[ColorCode],[DesignDescription]
-			,[Zari],[Sequence],[NumberOfRounds],[CurrentStitch],[HeadOff],[NumberOfSuits],[TotalYard] 
-	From	[vwProduction] p
-	Where	(@rvcOperator = '' Or p.[Operator] like '%' + @rvcOperator + '%')
-	And		(@rvcHelper = '' Or p.[Helper] like '%' + @rvcHelper + '%')
-	And		(@rvcPartyName = '' Or p.[PartyName] like '%' + @rvcPartyName + '%')
+	Select	Pro.ProductionDate, Pro.ProductionNumber, Pro.JointProduction, Pro.PartyName, Pro.OrderNumber, Pro.MachineNumber, 
+			Operator,Helper,Pro.Shift, Colors, Pro.DesignDescription, Pro.StitchQuantity, Pro.ZariQty, Pro.SequenceQty, Pro.CompletedNumberOfRounds,
+			Pro.PreviousStitch,Pro.CurrentStitch, Pro.TotalStitch, Pro.HeadOff, Pro.NumberOfSuits, Pro.TotalYardsPrint
+			
+	From	[vwProduction] Pro
+	Where	(@rvcOperator = '' Or Pro.[Operator] like '%' + @rvcOperator + '%')
+	And		(@rvcHelper = '' Or Pro.[Helper] like '%' + @rvcHelper + '%')
+	And		(@rvcPartyName = '' Or Pro.[PartyName] like '%' + @rvcPartyName + '%')
 	And		Convert(datetime, cast([ProductionDate] as char(11))) >= Convert(datetime, cast(@rdtFromDate as char(11)))
 	And		Convert(datetime, cast([ProductionDate] as char(11))) <= Convert(datetime, cast(@rdtToDate as char(11)))
 	

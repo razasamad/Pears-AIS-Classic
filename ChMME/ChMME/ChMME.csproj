@@ -89,6 +89,7 @@
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -101,16 +102,26 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BLL\BaseBusiness.cs" />
-    <Compile Include="BLL\BillingBusiness.cs" />
-    <Compile Include="BLL\ExpenseBusiness.cs" />
+    <Compile Include="BLL\BusinessGenerics.cs" />
+    <Compile Include="BLL\SalaryPaymentPolicyBusiness.cs" />
+    <Compile Include="BLL\InvoiceBusiness.cs" />
+    <Compile Include="BLL\ReceivePaymentBusiness.cs" />
+    <Compile Include="BLL\SalaryPaymentBusiness.cs" />
+    <Compile Include="BLL\OrderBusiness.cs" />
+    <Compile Include="BLL\ExpensePaymentBusiness.cs" />
     <Compile Include="BLL\EmployeeBusiness.cs" />
     <Compile Include="BLL\ProductionBusiness.cs" />
     <Compile Include="BLL\SystemInstallation.cs" />
-    <Compile Include="BO\Billing.cs" />
+    <Compile Include="BO\ColorShade.cs" />
+    <Compile Include="BO\Order.cs" />
     <Compile Include="BO\CostCalculation.cs" />
     <Compile Include="BO\Employee.cs" />
-    <Compile Include="BO\Expense.cs" />
+    <Compile Include="BO\ExpensePayment.cs" />
+    <Compile Include="BO\Invoice.cs" />
     <Compile Include="BO\Production.cs" />
+    <Compile Include="BO\SalaryPayment.cs" />
+    <Compile Include="BO\ReceivePayment.cs" />
+    <Compile Include="BO\SalaryPolicy.cs" />
     <Compile Include="ComboboxItem.cs" />
     <Compile Include="dlgAbout.cs">
       <SubType>Form</SubType>
@@ -118,26 +129,16 @@
     <Compile Include="dlgAbout.Designer.cs">
       <DependentUpon>dlgAbout.cs</DependentUpon>
     </Compile>
-    <Compile Include="dsBillingView.Designer.cs">
+    <Compile Include="dsCostCalculationScreen.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>dsBillingView.xsd</DependentUpon>
+      <DependentUpon>dsCostCalculationScreen.xsd</DependentUpon>
     </Compile>
-    <Compile Include="dsCostCalculationView.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>dsCostCalculationView.xsd</DependentUpon>
-    </Compile>
-    <Compile Include="dsProductionView.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>dsProductionView.xsd</DependentUpon>
-    </Compile>
-    <Compile Include="frmBilling.cs">
+    <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmBilling.Designer.cs">
-      <DependentUpon>frmBilling.cs</DependentUpon>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
     <Compile Include="frmCostCalculation.cs">
       <SubType>Form</SubType>
@@ -151,11 +152,17 @@
     <Compile Include="frmEmployee.Designer.cs">
       <DependentUpon>frmEmployee.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmExpense.cs">
+    <Compile Include="frmExpensePmt.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmExpense.Designer.cs">
-      <DependentUpon>frmExpense.cs</DependentUpon>
+    <Compile Include="frmExpensePmt.Designer.cs">
+      <DependentUpon>frmExpensePmt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInvoice.Designer.cs">
+      <DependentUpon>frmInvoice.cs</DependentUpon>
     </Compile>
     <Compile Include="frmLogin.cs">
       <SubType>Form</SubType>
@@ -169,17 +176,35 @@
     <Compile Include="frmNewPassword.Designer.cs">
       <DependentUpon>frmNewPassword.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmOrder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmOrder.Designer.cs">
+      <DependentUpon>frmOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSalaryPaymentPolicy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSalaryPaymentPolicy.Designer.cs">
+      <DependentUpon>frmSalaryPaymentPolicy.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmProduction.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmProduction.Designer.cs">
       <DependentUpon>frmProduction.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmSalary.cs">
+    <Compile Include="frmReceivePmt.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSalary.Designer.cs">
-      <DependentUpon>frmSalary.cs</DependentUpon>
+    <Compile Include="frmReceivePmt.Designer.cs">
+      <DependentUpon>frmReceivePmt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSalaryPmt.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSalaryPmt.Designer.cs">
+      <DependentUpon>frmSalaryPmt.cs</DependentUpon>
     </Compile>
     <Compile Include="HelperFunction.cs" />
     <Compile Include="MdiInformer.cs" />
@@ -194,60 +219,33 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Messages.resx</DependentUpon>
     </Compile>
-    <Compile Include="Program.cs" />
+    <Compile Include="Program.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="rptBilling.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="rptBilling.Designer.cs">
-      <DependentUpon>rptBilling.cs</DependentUpon>
-    </Compile>
-    <Compile Include="rptExpense.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="rptExpense.Designer.cs">
-      <DependentUpon>rptExpense.cs</DependentUpon>
-    </Compile>
-    <Compile Include="rptProduction.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="rptProduction.Designer.cs">
-      <DependentUpon>rptProduction.cs</DependentUpon>
-    </Compile>
-    <Compile Include="rptSalary.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="rptSalary.Designer.cs">
-      <DependentUpon>rptSalary.cs</DependentUpon>
-    </Compile>
     <Compile Include="SPsName.cs" />
     <EmbeddedResource Include="dlgAbout.resx">
       <DependentUpon>dlgAbout.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmExpense.resx">
-      <DependentUpon>frmExpense.cs</DependentUpon>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSalary.resx">
-      <DependentUpon>frmSalary.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="rptSalary.rdlc" />
     <EmbeddedResource Include="frmCostCalculation.resx">
       <DependentUpon>frmCostCalculation.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptBilling.rdlc" />
-    <EmbeddedResource Include="rptProduction.resx">
-      <DependentUpon>rptProduction.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmBilling.resx">
-      <DependentUpon>frmBilling.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmEmployee.resx">
       <DependentUpon>frmEmployee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmExpensePmt.resx">
+      <DependentUpon>frmExpensePmt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInvoice.resx">
+      <DependentUpon>frmInvoice.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
@@ -256,12 +254,26 @@
     <EmbeddedResource Include="frmNewPassword.resx">
       <DependentUpon>frmNewPassword.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmOrder.resx">
+      <DependentUpon>frmOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSalaryPaymentPolicy.resx">
+      <DependentUpon>frmSalaryPaymentPolicy.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmProduction.resx">
       <DependentUpon>frmProduction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReceivePmt.resx">
+      <DependentUpon>frmReceivePmt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSalaryPmt.resx">
+      <DependentUpon>frmSalaryPmt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="mdiMain.resx">
       <DependentUpon>mdiMain.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="rptSalary.rdlc" />
+    <EmbeddedResource Include="rptBilling.rdlc" />
     <EmbeddedResource Include="Messages.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Messages.Designer.cs</LastGenOutput>
@@ -272,58 +284,31 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptBilling.resx">
-      <DependentUpon>rptBilling.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="rptExpense.rdlc" />
-    <EmbeddedResource Include="rptExpense.resx">
-      <DependentUpon>rptExpense.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="rptProduction.rdlc" />
-    <EmbeddedResource Include="rptSalary.resx">
-      <DependentUpon>rptSalary.cs</DependentUpon>
-    </EmbeddedResource>
     <None Include="app.config" />
-    <None Include="dsBillingView.xsc">
-      <DependentUpon>dsBillingView.xsd</DependentUpon>
+    <None Include="dsCostCalculationScreen.xsc">
+      <DependentUpon>dsCostCalculationScreen.xsd</DependentUpon>
     </None>
-    <None Include="dsBillingView.xsd">
+    <None Include="dsCostCalculationScreen.xsd">
       <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>dsBillingView.Designer.cs</LastGenOutput>
+      <LastGenOutput>dsCostCalculationScreen.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
-    <None Include="dsBillingView.xss">
-      <DependentUpon>dsBillingView.xsd</DependentUpon>
+    <None Include="dsCostCalculationScreen.xss">
+      <DependentUpon>dsCostCalculationScreen.xsd</DependentUpon>
     </None>
-    <None Include="dsCostCalculationView.xsc">
-      <DependentUpon>dsCostCalculationView.xsd</DependentUpon>
-    </None>
-    <None Include="dsCostCalculationView.xsd">
-      <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>dsCostCalculationView.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="dsCostCalculationView.xss">
-      <DependentUpon>dsCostCalculationView.xsd</DependentUpon>
-    </None>
-    <None Include="dsProductionView.xsc">
-      <DependentUpon>dsProductionView.xsd</DependentUpon>
-    </None>
-    <None Include="dsProductionView.xsd">
-      <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>dsProductionView.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="dsProductionView.xss">
-      <DependentUpon>dsProductionView.xsd</DependentUpon>
-    </None>
-    <None Include="Properties\DataSources\ChMME.BO.Billing.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.CostCalculation.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Employee.datasource" />
+    <None Include="Properties\DataSources\ChMME.BO.Invoice.datasource" />
+    <None Include="Properties\DataSources\ChMME.BO.Order.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Production.datasource" />
+    <None Include="Properties\DataSources\ChMME.BO.SalaryPayment.datasource" />
+    <None Include="Properties\DataSources\ChMME.BO.SalaryPolicy.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </None>
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -381,6 +366,10 @@
     <None Include="Resources\clear.png" />
     <None Include="Resources\chMME_Bg.png" />
     <None Include="Resources\header 90.png" />
+    <None Include="Resources\order.png" />
+    <None Include="Resources\about.png" />
+    <None Include="Resources\about1.png" />
+    <None Include="Resources\about2.png" />
     <Content Include="Resources\report.png" />
     <None Include="Resources\print 3.png" />
     <None Include="Resources\reports.png" />

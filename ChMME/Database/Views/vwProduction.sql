@@ -1,8 +1,42 @@
-SELECT     p1.ProductionNumber, b1.BillNumber, p1.MachineNumber, e1.EmployeeName AS Operator,
-                          (SELECT     EmployeeName
-                            FROM          dbo.Employee
-                            WHERE      (pkEmployeeId = p1.FkHelperId)) AS Helper, p1.Shift, p1.ProductionDate, b1.PartyName, p1.ColorCode, p1.DesignDescription, p1.Zari, p1.Sequence, 
-                      p1.NumberOfRounds, p1.CurrentStitch, p1.HeadOff, p1.NumberOfSuits, p1.TotalYard
-FROM         dbo.Production AS p1 INNER JOIN
-                      dbo.Employee AS e1 ON e1.pkEmployeeId = p1.FkOperatorId INNER JOIN
-                      dbo.Billing AS b1 ON b1.PkBillingId = p1.FkBillingId
+If Exists (Select *
+           From   INFORMATION_SCHEMA.VIEWS
+           Where  TABLE_NAME = 'vwProduction')
+	
+	Drop View dbo.vwProduction
+Go
+Set ANSI_NULLS On
+Go
+Set QUOTED_IDENTIFIER On
+Go
+/***************************************************************
+Module      : usp_Get_Member
+Created By  : Raza us Samad (raza)
+Created On  : Dec 25, 2011
+Description : get Member info against LoginId
+****************************************************************
+Who            Date           Description
+****************************************************************
+
+***************************************************************/ 
+-- Procedure Block
+Create View vwProduction
+As
+(
+	SELECT	Pro.ProductionDate, Pro.ProductionNumber, Pro.[FkExtensionOfProductionID] as 'JointProduction', P.PartyName, O.OrderNumber, Pro.MachineNumber, 
+			E.EmployeeName as Operator,
+			(SELECT	[EmployeeName]
+			FROM	[Employee] Emp
+			WHERE	(Emp.[PkEmployeeID] = Pro.FkHelperID)) as Helper,
+			Pro.Shift, 
+			(Pro.ColorShade1 + ',' + Pro.Shade1Qty + ' | ' +
+			Pro.ColorShade2 + ',' + Pro.Shade2Qty + ' | ' +
+			Pro.ColorShade3 + ',' + Pro.Shade3Qty + ' | ' +
+			Pro.ColorShade4 + ',' + Pro.Shade4Qty + ' | ' +
+			Pro.ColorShade5 + ',' + Pro.Shade5Qty) as Colors,
+			Pro.DesignDescription, O.StitchQuantity, Pro.ZariQty, Pro.SequenceQty, Pro.CompletedNumberOfRounds,
+			Pro.PreviousStitch,Pro.CurrentStitch, Pro.TotalStitch, Pro.HeadOff, Pro.NumberOfSuits, Pro.TotalYardsPrint
+	FROM	[Production] Pro
+	INNER JOIN	[Employee] E	ON E.PkEmployeeID = Pro.FkOperatorId
+	INNER JOIN	[Order] O	ON O.PkOrderID = Pro.FkOrderID
+	INNER JOIN	[Party] P	ON P.PkPartyID = O.FkPartyID
+)

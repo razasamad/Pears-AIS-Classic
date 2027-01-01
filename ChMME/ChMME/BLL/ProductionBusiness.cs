@@ -6,30 +6,58 @@ namespace ChMME.BLL
 {
     abstract class ProductionBusiness : BaseBusiness
     {
-        public static long SaveProduction(BO.Production p)
+        public static int SaveProduction(BO.Production p)
         {
             object productionId = ChocosDb.ExecuteScalar(SPsName.Save_Production,
-                p.PkProductionId, p.FkOperatorId, p.FkHelperId, p.ProductionDate, p.MachineNumber, p.Shift, p.FkBillingId, p.ColorCode, p.DesignDescription,
-                p.Zari, p.Sequence, p.NumberOfRounds, p.CurrentStitch, p.HeadOff, p.NumberOfSuits, p.TotalYard, p.StitchPerYard, p.ProductionNumber);
+                p.PkProductionID,
+                p.FkOperatorID,
+                p.FkHelperID,
+                p.FkOrderID,
+                p.ProductionDate,
+                p.Shift,
+                p.ProductionNumber,
+                p.FkExtensionOfProductionID,
+                p.DesignDescription,
+                p.CurrentStitch,
+                p.CompletedNumberOfRounds,
+                p.StitchPerYard,
+                p.TotalYardsPrint,
+                p.HeadOff,
+                p.MachineNumber,
+                p.NumberOfSuits,
+                p.SequenceQty,
+                p.ZariQty,
+                p.TotalStitch,
+                p.PreviousStitch,
+                p.ColorShades.ShadeName[0],
+                p.ColorShades.ShadeName[1],
+                p.ColorShades.ShadeName[2],
+                p.ColorShades.ShadeName[3],
+                p.ColorShades.ShadeName[4],
+                p.ColorShades.ShadeNameQty[0],
+                p.ColorShades.ShadeNameQty[1],
+                p.ColorShades.ShadeNameQty[2],
+                p.ColorShades.ShadeNameQty[3],
+                p.ColorShades.ShadeNameQty[4]);
 
-            return Convert.ToInt64(productionId);
+            return Convert.ToInt32(productionId);
         }
 
-        public static bool DeleteProduction(int ProductionId)
+        public static bool DeleteProduction(int productionId)
         {
-            int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Del_Production, ProductionId);
+            int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Del_Production, productionId);
 
             return affectedRows > 0;
         }
 
-        public static DataTable GetProduction(int operatorId = -1, int helperId = -1, int fkBillingId = -1)
+        public static DataTable GetProduction(int operatorID = -1, int helperID = -1, int forOrderID = -1)
         {
             DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_Production, operatorId, helperId, fkBillingId).Tables[0];
+                ChocosDb.ExecuteDataSet(SPsName.Get_Production, operatorID, helperID, forOrderID).Tables[0];
 
             return table;
         }
-        
+
         public static DataTable GetProductionPrint(DateTime fromDate, DateTime toDate, string operatorName = "", string helperName = "", string partyName = "")
         {
             DataTable table =
@@ -41,7 +69,14 @@ namespace ChMME.BLL
         public static bool SaveCostCalculation(BO.CostCalculation cc)
         {
             int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_CostCalculation,
-                cc.PkProductionId, cc.MarkedStitches, cc.CostPerCone, cc.ConsumptionPerDesign, cc.ConeConsumption, cc.TotalConsumption);
+                cc.PkProductionID,
+                cc.ConeConsumptionCost,
+                cc.ZariConsumptionCost,
+                cc.SequenceConsumptionCost,
+                cc.ConePurchasePrice,
+                cc.ZariPurchasePrice,
+                cc.SequncePurchasePrice,
+                cc.TotalConsumedCone);
 
             return affectedRows > 0;
         }

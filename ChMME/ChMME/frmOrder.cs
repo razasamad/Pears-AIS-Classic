@@ -1,0 +1,290 @@
+﻿using System;
+using System.Data;
+using System.Text;
+using System.Windows.Forms;
+using ChMME.BLL;
+using ChMME.BO;
+
+namespace ChMME
+{
+    public partial class frmOrder : Form
+    {
+        public frmOrder()
+        {
+            InitializeComponent();
+        }
+
+        private void FormatBinding()
+        {
+
+            //lblTotalCost.DataBindings[0].FormatString =
+            //lblCostPerYard.DataBindings[0].FormatString =
+            //lblCostPerRound.DataBindings[0].FormatString = "N2";
+
+            //costPerRoundTextBox.DataBindings[0].FormatString =
+            //costPerYardTextBox.DataBindings[0].FormatString =
+            //orderCostTextBox.DataBindings[0].FormatString = "N2";
+        }
+
+        private void AutoCompleteBindings()
+        {
+            designNumberTextBox.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            designNumberTextBox.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            designNumberTextBox.AutoCompleteCustomSource.AddRange(BusinessGenerics.GetAutoComleteList(BusinessGenerics.AutoCompleteList.DesignNumber));
+        }
+
+        private void tsbtnAdd_Click(object sender, EventArgs e)
+        {
+            orderBindingSource.SuspendBinding();
+            ClearFields(true);
+            SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
+            SetButtonsEnable(save: true, search: true);
+            orderNumberTextBox.Text = BaseBusiness.GenerateCode("00", "Order");
+
+            AutoCompleteBindings();
+        }
+
+        private void tsbtnDelete_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (orderBindingSource.Position > -1 && orderBindingSource.Current != null)
+                {
+                    orderBindingSource.Position = grdSearch.SelectedRows[0].Index;
+                    DataRowView row = (DataRowView)orderBindingSource.Current;
+
+                    if (MessageBox.Show(HelperFunction.GetMessageById(103), HelperFunction.GetMessageById(993), MessageBoxButtons.YesNo) == System.Windows.Forms.DialogResult.Yes &&
+                        OrderBusiness.DeleteOrder(int.Parse(row["PkOrderId"].ToString())))
+                    {
+                        orderBindingSource.RemoveCurrent();
+                        MessageBox.Show(HelperFunction.GetMessageById(101), HelperFunction.GetMessageById(991));
+                    }
+
+                    ClearFields(true);
+                }
+            }
+            catch (Exception exp)
+            {
+                MessageBox.Show(exp.Message);
+            }
+        }
+
+        private void TrimAllTextboxes()
+        {
+            costPerMStitchesTextBox.Text = costPerMStitchesTextBox.Text.Trim();
+            fabricColorQtyTextBox.Text = fabricColorQtyTextBox.Text.Trim();
+            fabricLengthTextBox.Text = fabricLengthTextBox.Text.Trim();
+            orderCostTextBox.Text = orderCostTextBox.Text.Trim();
+            orderNumberTextBox.Text = orderNumberTextBox.Text.Trim();
+            stitchQuantityTextBox.Text = stitchQuantityTextBox.Text.Trim();
+
+            fabricNameTextBox.Text = fabricNameTextBox.Text.Trim();
+            designNumberTextBox.Text = designNumberTextBox.Text.Trim();
+            partyNameTextBox.Text = partyNameTextBox.Text.Trim();
+            designNameTextBox.Text = designNameTextBox.Text.Trim();
+        }
+
+        private void tsbtnSave_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                TrimAllTextboxes();
+                Order order = new Order();
+
+                // cost per yard
+                int qty = int.Parse(stitchQuantityTextBox.Text);
+                double rate = double.Parse(costPerMStitchesTextBox.Text);
+                double cpy = Convert.ToDouble((qty / 1000) * rate) * 2.77;
+                //cpy = Math.Round(cpy, 2);
+
+                // cost per round (1 round = 7.5 yards)                
+                double cpr = cpy * 7.5;
+                //cpr = Math.Round(cpr, 2);
+
+                // total rounds (fabric length / 7.5 yards)
+                double fabLen = 0;
+                double.TryParse(fabricLengthTextBox.Text, out fabLen);
+                int totalRounds = Convert.ToInt32(fabLen / 7.5);
+
+                // total cost (per fabric length) (cpr * fabric length)
+                double totalCost = cpr * totalRounds;
+                //totalCost = Math.Round(totalCost, 2);
+
+                //cpr = Math.Round(cpr, MidpointRounding.ToEven);
+                //cpy = Math.Round(cpy, MidpointRounding.ToEven);
+                //totalCost = Math.Round(totalCost, MidpointRounding.ToEven);
+
+                costPerRoundTextBox.Text = HelperFunction.GetUpto2Decimals(cpr).ToString();
+                costPerYardTextBox.Text = HelperFunction.GetUpto2Decimals(cpy).ToString();
+                orderCostTextBox.Text = HelperFunction.GetUpto2Decimals(totalCost).ToString();
+                totalRoundsTextBox.Text = totalRounds.ToString();
+
+                order.PkOrderID = order.FkDesignID = order.FkPartyID = order.FkFabricID = -1;
+                order.CostPerMStitches = Convert.ToDouble(costPerMStitchesTextBox.Text);
+                order.FabricColorQty = Convert.ToInt32(fabricColorQtyTextBox.Text);
+                order.FabricLength = Convert.ToDecimal(fabricLengthTextBox.Text);
+                order.OrderCost = Convert.ToDouble(orderCostTextBox.Text);
+                order.OrderDate = Convert.ToDateTime(orderDateDateTimePicker.Value);
+                order.OrderNumber = Convert.ToString(orderNumberTextBox.Text);
+                order.StitchQuantity = Convert.ToInt32(stitchQuantityTextBox.Text);
+
+                order.FabricName = Convert.ToString(fabricNameTextBox.Text);
+                order.DesignNumber = Convert.ToString(designNumberTextBox.Text);
+                order.PartyName = Convert.ToString(partyNameTextBox.Text);
+                order.DesignName = Convert.ToString(designNameTextBox.Text);
+
+                order.TotalRounds = totalRounds;
+                order.OrderCost = totalCost;
+                order.CostPerRound = cpr;
+                order.CostPerYard = cpy;
+
+                order.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+
+                if (OrderBusiness.SaveOrder(order))
+                    MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+
+                SetButtonsEnable(add: true, search: true);
+            }
+            catch (Exception exp)
+            {
+                MessageBox.Show(exp.Message);
+            }
+        }
+
+        private void tsbtnSearch_Click(object sender, EventArgs e)
+        {
+            orderBindingSource.EndEdit();
+            orderBindingSource.ResumeBinding();
+
+            ClearFields();
+            SetButtonsEnable(search: true, add: true, save: true, remove: true);
+            DataTable table = OrderBusiness.GetOrder(orderNumberTextBox.Text, partyNameTextBox.Text);
+
+            if (table.Rows.Count > 0)
+            {
+                orderBindingSource.Filter = SetFilter();
+
+                try
+                {
+                    orderBindingSource.DataSource = null;
+                }
+                catch
+                { }
+
+                orderBindingSource.DataSource = table;
+
+
+
+                grdSearch.DataSource = orderBindingSource;
+                grdSearch.Columns[0].Visible = false;
+                SetFieldsEnable(grid: true);
+            }
+            else
+            {
+                SetFieldsEnable();
+            }
+        }
+
+        private void frmBilling_Load(object sender, EventArgs e)
+        {
+            ClearFields(true);
+            FormatBinding();
+            AutoCompleteBindings();
+            SetFieldsEnable();
+            SetButtonsEnable(add: true, search: true);
+            WindowState = FormWindowState.Maximized;
+            grdSearch.DataSource = orderBindingSource;
+            orderNumberTextBox.Focus();
+        }
+
+        private void tsbtnClear_Click(object sender, EventArgs e)
+        {
+            ClearFields(true);
+        }
+
+        #region Method
+        private string SetFilter()
+        {
+            StringBuilder filter = new StringBuilder();
+            bool isConcatenate = false;
+
+            if (orderNumberTextBox.Text != string.Empty)
+            {
+                filter.Append(string.Format("OrderNumber = '{0}'", orderNumberTextBox.Text.Trim()));
+                isConcatenate = true;
+            }
+            if (partyNameTextBox.Text != string.Empty)
+            {
+                if (isConcatenate == true) filter.Append("AND ");
+                filter.Append(string.Format("PartyName like '%{0}%'", partyNameTextBox.Text.Trim()));
+            }
+
+            return (filter.ToString() != string.Empty) ? filter.ToString() : null;
+        }
+
+        private void SetButtonsEnable(bool add = false, bool remove = false, bool save = false, bool search = false)
+        {
+            tsbtnAdd.Enabled = add;
+            tsbtnDelete.Enabled = remove;
+            tsbtnSave.Enabled = save;
+            tsbtnSearch.Enabled = search;
+        }
+
+        private void SetFieldsEnable(bool code = true, bool invoiceTo = true, bool billingDate = false,
+            bool costPerXYZ = false, bool designColor = false, bool designDescription = false, bool designName = false,
+            bool fabricLength = false, bool stitchQuantity = false, bool xYZ = false, bool grid = false)
+        {/*
+            billCodeTextBox.Enabled = code;
+            invoiceToTextBox.Enabled = invoiceTo;
+
+            billingDateDateTimePicker.Enabled = billingDate;
+            costPerXYZstitchesTextBox.Enabled = costPerXYZ;
+            designColorTextBox.Enabled = designColor;
+            designDescriptionTextBox.Enabled = designDescription;
+            designNameTextBox.Enabled = designName;
+            fabricLengthTextBox.Enabled = fabricLength;
+            stitchQuantityTextBox.Enabled = stitchQuantity;
+            xYZTextBox.Enabled = xYZ;
+            */
+            gbSearchResult.Visible = grid;
+        }
+
+        private void ClearFields(bool isClearAll = false)
+        {
+            if (isClearAll)
+            {
+                orderNumberTextBox.Text =
+                partyNameTextBox.Text = string.Empty;
+            }
+
+            orderDateDateTimePicker.Text =
+            costPerMStitchesTextBox.Text =
+            designNameTextBox.Text =
+            fabricLengthTextBox.Text =
+            stitchQuantityTextBox.Text = string.Empty;
+        }
+        #endregion
+
+        private void frmBilling_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            MdiInformer.CloseWindow(MdiInformer.Windows.Order);
+        }
+
+        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
+            {
+                orderBindingSource.Position = grdSearch.SelectedRows[0].Index;
+                //billNumberTextBox.DataBindings.DefaultDataSourceUpdateMode = DataSourceUpdateMode.OnPropertyChanged;
+
+                // set design description boxes
+                HelperFunction.GetDesignDescription((orderBindingSource.Current as DataRowView).Row["DesignDescription"].ToString(),
+                    frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+
+                SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
+                SetButtonsEnable(true, true, false, true);
+            }
+        }
+
+    }
+}

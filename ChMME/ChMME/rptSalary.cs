@@ -42,9 +42,9 @@ namespace ChMME
             dtpkrToDate.Text = dtpkrFromDate.Text = DateTime.Now.ToString();
         }
 
-        private List<Expense> ReportSource(bool GetEmployeeSalaryOnly = false)
+        private List<ExpensePayment> ReportSource(bool GetEmployeeSalaryOnly = false)
         {
-            List<Expense> list = null;
+            List<ExpensePayment > list = null;
 
             DateTime fromDate = dtpkrFromDate.Value;
             DateTime toDate = dtpkrToDate.Value;
@@ -56,7 +56,7 @@ namespace ChMME
             toDate = toDate.AddMonths(1).AddDays(-toDate.Day);
 
             // get selected employee salary record
-            list = ExpenseBusiness.GetEmployeeSalaryPrint(fromDate, toDate);
+            //list = ExpensePaymentBusiness.GetEmployeeSalaryPrint(fromDate, toDate);
 
             return list;
         }

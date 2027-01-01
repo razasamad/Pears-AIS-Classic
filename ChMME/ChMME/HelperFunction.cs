@@ -88,5 +88,15 @@ namespace ChMME
                     item.Checked = false;
             }
         }
+
+        public static decimal GetUpto2Decimals(decimal number)
+        {
+            return Convert.ToDecimal(String.Format("{0:0.00}", number));
+        }
+
+        public static double GetUpto2Decimals(double number)
+        {
+            return Convert.ToDouble(String.Format("{0:0.00}", number));
+        }
     }
 }

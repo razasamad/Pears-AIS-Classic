@@ -31,18 +31,16 @@
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.Label helperNameLabel;
             System.Windows.Forms.Label operatorNameLabel;
-            System.Windows.Forms.Label billNumberLabel;
+            System.Windows.Forms.Label orderNumberLabel;
             System.Windows.Forms.Label designNumberLabel;
-            System.Windows.Forms.Label fabricNameLabel;
             System.Windows.Forms.Label stitchQuantityLabel;
             System.Windows.Forms.Label designNameLabel;
             System.Windows.Forms.Label partyNameLabel;
-            System.Windows.Forms.Label colorCodeLabel;
             System.Windows.Forms.Label currentStitchLabel;
             System.Windows.Forms.Label designDescriptionLabel;
             System.Windows.Forms.Label headOffLabel;
             System.Windows.Forms.Label machineNumberLabel;
-            System.Windows.Forms.Label numberOfRoundsLabel;
+            System.Windows.Forms.Label completedNumberOfRoundsLabel;
             System.Windows.Forms.Label numberOfSuitsLabel;
             System.Windows.Forms.Label productionDateLabel;
             System.Windows.Forms.Label sequenceLabel;
@@ -52,19 +50,18 @@
             System.Windows.Forms.Label zariLabel;
             System.Windows.Forms.Label productionNumberLabel;
             System.Windows.Forms.Label label1;
+            System.Windows.Forms.Label label2;
+            System.Windows.Forms.Label label3;
+            System.Windows.Forms.Label label4;
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmProduction));
             this.gbSearchResult = new System.Windows.Forms.GroupBox();
             this.grdSearch = new System.Windows.Forms.DataGridView();
-            this.productionDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.OperatorName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.HelperName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.PartyName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.fkOperatorIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.fkHelperIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.fkBillingIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Shift = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.productionBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.billingBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.operatorBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tsStandardBar = new System.Windows.Forms.ToolStrip();
             this.tsbtnAdd = new System.Windows.Forms.ToolStripButton();
@@ -76,6 +73,25 @@
             this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
             this.helperBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel1 = new System.Windows.Forms.Panel();
+            this.zariQtyTextBox = new System.Windows.Forms.TextBox();
+            this.productionBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.totalYardsPrintTextBox = new System.Windows.Forms.TextBox();
+            this.totalStitchTextBox = new System.Windows.Forms.TextBox();
+            this.extensionOfProduction = new System.Windows.Forms.TextBox();
+            this.productionNumberTextBox = new System.Windows.Forms.TextBox();
+            this.sequenceQtyTextBox = new System.Windows.Forms.TextBox();
+            this.productionDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
+            this.numberOfSuitsTextBox = new System.Windows.Forms.TextBox();
+            this.completedNumberOfRoundsTextBox = new System.Windows.Forms.TextBox();
+            this.headOffTextBox = new System.Windows.Forms.TextBox();
+            this.grdColorShades = new System.Windows.Forms.DataGridView();
+            this.ShadeNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ShadeQtyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.conePurchasePriceTextBox = new System.Windows.Forms.TextBox();
+            this.costCalculationBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.zariPurchasePriceTextBox = new System.Windows.Forms.TextBox();
+            this.sequncePurchasePriceTextBox = new System.Windows.Forms.TextBox();
             this.galaCheckBox = new System.Windows.Forms.CheckBox();
             this.dopattaCheckBox = new System.Windows.Forms.CheckBox();
             this.damanCheckBox = new System.Windows.Forms.CheckBox();
@@ -86,38 +102,25 @@
             this.machineNumberComboBox = new System.Windows.Forms.ComboBox();
             this.helperComboBox = new System.Windows.Forms.ComboBox();
             this.operatorComboBox = new System.Windows.Forms.ComboBox();
-            this.billNumberComboBox = new System.Windows.Forms.ComboBox();
+            this.orderNumberComboBox = new System.Windows.Forms.ComboBox();
+            this.orderBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.designNameTextBox = new System.Windows.Forms.TextBox();
-            this.productionNumberTextBox = new System.Windows.Forms.TextBox();
             this.designNumberTextBox = new System.Windows.Forms.TextBox();
             this.partyNameTextBox = new System.Windows.Forms.TextBox();
-            this.fabricNameTextBox = new System.Windows.Forms.TextBox();
             this.stitchQuantityTextBox = new System.Windows.Forms.TextBox();
-            this.colorCodeTextBox = new System.Windows.Forms.TextBox();
-            this.currentStitchTextBox = new System.Windows.Forms.TextBox();
-            this.headOffTextBox = new System.Windows.Forms.TextBox();
-            this.numberOfRoundsTextBox = new System.Windows.Forms.TextBox();
-            this.numberOfSuitsTextBox = new System.Windows.Forms.TextBox();
-            this.productionDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
-            this.costPerConeTextBox = new System.Windows.Forms.TextBox();
-            this.sequenceTextBox = new System.Windows.Forms.TextBox();
             this.stitchPerYardTextBox = new System.Windows.Forms.TextBox();
-            this.totalYardTextBox = new System.Windows.Forms.TextBox();
-            this.zariTextBox = new System.Windows.Forms.TextBox();
             helperNameLabel = new System.Windows.Forms.Label();
             operatorNameLabel = new System.Windows.Forms.Label();
-            billNumberLabel = new System.Windows.Forms.Label();
+            orderNumberLabel = new System.Windows.Forms.Label();
             designNumberLabel = new System.Windows.Forms.Label();
-            fabricNameLabel = new System.Windows.Forms.Label();
             stitchQuantityLabel = new System.Windows.Forms.Label();
             designNameLabel = new System.Windows.Forms.Label();
             partyNameLabel = new System.Windows.Forms.Label();
-            colorCodeLabel = new System.Windows.Forms.Label();
             currentStitchLabel = new System.Windows.Forms.Label();
             designDescriptionLabel = new System.Windows.Forms.Label();
             headOffLabel = new System.Windows.Forms.Label();
             machineNumberLabel = new System.Windows.Forms.Label();
-            numberOfRoundsLabel = new System.Windows.Forms.Label();
+            completedNumberOfRoundsLabel = new System.Windows.Forms.Label();
             numberOfSuitsLabel = new System.Windows.Forms.Label();
             productionDateLabel = new System.Windows.Forms.Label();
             sequenceLabel = new System.Windows.Forms.Label();
@@ -127,14 +130,20 @@
             zariLabel = new System.Windows.Forms.Label();
             productionNumberLabel = new System.Windows.Forms.Label();
             label1 = new System.Windows.Forms.Label();
+            label2 = new System.Windows.Forms.Label();
+            label3 = new System.Windows.Forms.Label();
+            label4 = new System.Windows.Forms.Label();
             this.gbSearchResult.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.productionBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.billingBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.operatorBindingSource)).BeginInit();
             this.tsStandardBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.helperBindingSource)).BeginInit();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.productionBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.grdColorShades)).BeginInit();
+            this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.costCalculationBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.orderBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // helperNameLabel
@@ -142,7 +151,7 @@
             helperNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             helperNameLabel.BackColor = System.Drawing.Color.White;
             helperNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            helperNameLabel.Location = new System.Drawing.Point(372, 81);
+            helperNameLabel.Location = new System.Drawing.Point(360, 78);
             helperNameLabel.Name = "helperNameLabel";
             helperNameLabel.Size = new System.Drawing.Size(122, 24);
             helperNameLabel.TabIndex = 74;
@@ -154,52 +163,41 @@
             operatorNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             operatorNameLabel.BackColor = System.Drawing.Color.White;
             operatorNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            operatorNameLabel.Location = new System.Drawing.Point(89, 81);
+            operatorNameLabel.Location = new System.Drawing.Point(77, 78);
             operatorNameLabel.Name = "operatorNameLabel";
             operatorNameLabel.Size = new System.Drawing.Size(122, 24);
             operatorNameLabel.TabIndex = 74;
             operatorNameLabel.Text = "Operator Name:";
             operatorNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
-            // billNumberLabel
+            // orderNumberLabel
             // 
-            billNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            billNumberLabel.BackColor = System.Drawing.Color.White;
-            billNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            billNumberLabel.Location = new System.Drawing.Point(89, 113);
-            billNumberLabel.Name = "billNumberLabel";
-            billNumberLabel.Size = new System.Drawing.Size(122, 24);
-            billNumberLabel.TabIndex = 62;
-            billNumberLabel.Text = "Bill Number:";
-            billNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            orderNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            orderNumberLabel.BackColor = System.Drawing.Color.White;
+            orderNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            orderNumberLabel.Location = new System.Drawing.Point(657, 78);
+            orderNumberLabel.Name = "orderNumberLabel";
+            orderNumberLabel.Size = new System.Drawing.Size(122, 24);
+            orderNumberLabel.TabIndex = 62;
+            orderNumberLabel.Text = "Order Number:";
+            orderNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // designNumberLabel
             // 
             designNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             designNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            designNumberLabel.Location = new System.Drawing.Point(389, 140);
+            designNumberLabel.Location = new System.Drawing.Point(674, 141);
             designNumberLabel.Name = "designNumberLabel";
             designNumberLabel.Size = new System.Drawing.Size(105, 16);
             designNumberLabel.TabIndex = 66;
             designNumberLabel.Text = "Design Number:";
             designNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
-            // fabricNameLabel
-            // 
-            fabricNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            fabricNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            fabricNameLabel.Location = new System.Drawing.Point(122, 175);
-            fabricNameLabel.Name = "fabricNameLabel";
-            fabricNameLabel.Size = new System.Drawing.Size(89, 16);
-            fabricNameLabel.TabIndex = 68;
-            fabricNameLabel.Text = "Fabric Name:";
-            fabricNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // stitchQuantityLabel
             // 
             stitchQuantityLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             stitchQuantityLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            stitchQuantityLabel.Location = new System.Drawing.Point(696, 172);
+            stitchQuantityLabel.Location = new System.Drawing.Point(685, 198);
             stitchQuantityLabel.Name = "stitchQuantityLabel";
             stitchQuantityLabel.Size = new System.Drawing.Size(94, 16);
             stitchQuantityLabel.TabIndex = 72;
@@ -210,7 +208,7 @@
             // 
             designNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             designNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            designNameLabel.Location = new System.Drawing.Point(696, 140);
+            designNameLabel.Location = new System.Drawing.Point(685, 168);
             designNameLabel.Name = "designNameLabel";
             designNameLabel.Size = new System.Drawing.Size(94, 16);
             designNameLabel.TabIndex = 64;
@@ -221,40 +219,29 @@
             // 
             partyNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             partyNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            partyNameLabel.Location = new System.Drawing.Point(129, 145);
+            partyNameLabel.Location = new System.Drawing.Point(697, 108);
             partyNameLabel.Name = "partyNameLabel";
             partyNameLabel.Size = new System.Drawing.Size(82, 16);
             partyNameLabel.TabIndex = 70;
             partyNameLabel.Text = "Party Name:";
             partyNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
-            // colorCodeLabel
-            // 
-            colorCodeLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            colorCodeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            colorCodeLabel.Location = new System.Drawing.Point(711, 204);
-            colorCodeLabel.Name = "colorCodeLabel";
-            colorCodeLabel.Size = new System.Drawing.Size(79, 16);
-            colorCodeLabel.TabIndex = 35;
-            colorCodeLabel.Text = "Color Code:";
-            colorCodeLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // currentStitchLabel
             // 
             currentStitchLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             currentStitchLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            currentStitchLabel.Location = new System.Drawing.Point(702, 236);
+            currentStitchLabel.Location = new System.Drawing.Point(109, 317);
             currentStitchLabel.Name = "currentStitchLabel";
             currentStitchLabel.Size = new System.Drawing.Size(88, 16);
             currentStitchLabel.TabIndex = 37;
-            currentStitchLabel.Text = "Current Stitch:";
+            currentStitchLabel.Text = "Total Stitch:";
             currentStitchLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // designDescriptionLabel
             // 
             designDescriptionLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             designDescriptionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            designDescriptionLabel.Location = new System.Drawing.Point(369, 241);
+            designDescriptionLabel.Location = new System.Drawing.Point(360, 108);
             designDescriptionLabel.Name = "designDescriptionLabel";
             designDescriptionLabel.Size = new System.Drawing.Size(125, 16);
             designDescriptionLabel.TabIndex = 39;
@@ -265,7 +252,7 @@
             // 
             headOffLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             headOffLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            headOffLabel.Location = new System.Drawing.Point(147, 205);
+            headOffLabel.Location = new System.Drawing.Point(135, 168);
             headOffLabel.Name = "headOffLabel";
             headOffLabel.Size = new System.Drawing.Size(64, 16);
             headOffLabel.TabIndex = 41;
@@ -276,29 +263,29 @@
             // 
             machineNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             machineNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            machineNumberLabel.Location = new System.Drawing.Point(98, 235);
+            machineNumberLabel.Location = new System.Drawing.Point(86, 198);
             machineNumberLabel.Name = "machineNumberLabel";
             machineNumberLabel.Size = new System.Drawing.Size(113, 16);
             machineNumberLabel.TabIndex = 43;
             machineNumberLabel.Text = "Machine Number:";
             machineNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
-            // numberOfRoundsLabel
+            // completedNumberOfRoundsLabel
             // 
-            numberOfRoundsLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            numberOfRoundsLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            numberOfRoundsLabel.Location = new System.Drawing.Point(86, 264);
-            numberOfRoundsLabel.Name = "numberOfRoundsLabel";
-            numberOfRoundsLabel.Size = new System.Drawing.Size(125, 16);
-            numberOfRoundsLabel.TabIndex = 45;
-            numberOfRoundsLabel.Text = "Number Of Rounds:";
-            numberOfRoundsLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            completedNumberOfRoundsLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            completedNumberOfRoundsLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            completedNumberOfRoundsLabel.Location = new System.Drawing.Point(654, 287);
+            completedNumberOfRoundsLabel.Name = "completedNumberOfRoundsLabel";
+            completedNumberOfRoundsLabel.Size = new System.Drawing.Size(125, 16);
+            completedNumberOfRoundsLabel.TabIndex = 45;
+            completedNumberOfRoundsLabel.Text = "Number Of Rounds:";
+            completedNumberOfRoundsLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // numberOfSuitsLabel
             // 
             numberOfSuitsLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             numberOfSuitsLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            numberOfSuitsLabel.Location = new System.Drawing.Point(104, 294);
+            numberOfSuitsLabel.Location = new System.Drawing.Point(92, 227);
             numberOfSuitsLabel.Name = "numberOfSuitsLabel";
             numberOfSuitsLabel.Size = new System.Drawing.Size(107, 16);
             numberOfSuitsLabel.TabIndex = 47;
@@ -309,7 +296,7 @@
             // 
             productionDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             productionDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            productionDateLabel.Location = new System.Drawing.Point(104, 51);
+            productionDateLabel.Location = new System.Drawing.Point(92, 108);
             productionDateLabel.Name = "productionDateLabel";
             productionDateLabel.Size = new System.Drawing.Size(107, 22);
             productionDateLabel.TabIndex = 49;
@@ -320,18 +307,18 @@
             // 
             sequenceLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             sequenceLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            sequenceLabel.Location = new System.Drawing.Point(421, 172);
+            sequenceLabel.Location = new System.Drawing.Point(92, 257);
             sequenceLabel.Name = "sequenceLabel";
-            sequenceLabel.Size = new System.Drawing.Size(73, 16);
+            sequenceLabel.Size = new System.Drawing.Size(102, 16);
             sequenceLabel.TabIndex = 51;
-            sequenceLabel.Text = "Sequence:";
+            sequenceLabel.Text = "Sequence Qty:";
             sequenceLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // shiftLabel
             // 
             shiftLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             shiftLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            shiftLabel.Location = new System.Drawing.Point(754, 83);
+            shiftLabel.Location = new System.Drawing.Point(158, 141);
             shiftLabel.Name = "shiftLabel";
             shiftLabel.Size = new System.Drawing.Size(36, 16);
             shiftLabel.TabIndex = 53;
@@ -342,7 +329,7 @@
             // 
             stitchPerYardLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             stitchPerYardLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            stitchPerYardLabel.Location = new System.Drawing.Point(395, 204);
+            stitchPerYardLabel.Location = new System.Drawing.Point(680, 259);
             stitchPerYardLabel.Name = "stitchPerYardLabel";
             stitchPerYardLabel.Size = new System.Drawing.Size(99, 16);
             stitchPerYardLabel.TabIndex = 54;
@@ -353,7 +340,7 @@
             // 
             totalYardLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             totalYardLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            totalYardLabel.Location = new System.Drawing.Point(716, 268);
+            totalYardLabel.Location = new System.Drawing.Point(705, 317);
             totalYardLabel.Name = "totalYardLabel";
             totalYardLabel.Size = new System.Drawing.Size(74, 16);
             totalYardLabel.TabIndex = 56;
@@ -364,20 +351,20 @@
             // 
             zariLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             zariLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            zariLabel.Location = new System.Drawing.Point(756, 300);
+            zariLabel.Location = new System.Drawing.Point(136, 287);
             zariLabel.Name = "zariLabel";
-            zariLabel.Size = new System.Drawing.Size(34, 16);
+            zariLabel.Size = new System.Drawing.Size(60, 16);
             zariLabel.TabIndex = 58;
-            zariLabel.Text = "Zari:";
+            zariLabel.Text = "Zari %:";
             zariLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // productionNumberLabel
             // 
             productionNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             productionNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            productionNumberLabel.Location = new System.Drawing.Point(126, 21);
+            productionNumberLabel.Location = new System.Drawing.Point(114, 26);
             productionNumberLabel.Name = "productionNumberLabel";
-            productionNumberLabel.Size = new System.Drawing.Size(85, 22);
+            productionNumberLabel.Size = new System.Drawing.Size(85, 19);
             productionNumberLabel.TabIndex = 79;
             productionNumberLabel.Text = "Production #:";
             productionNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -385,13 +372,49 @@
             // label1
             // 
             label1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            label1.BackColor = System.Drawing.Color.LightGray;
             label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            label1.Location = new System.Drawing.Point(400, 21);
+            label1.Location = new System.Drawing.Point(17, 16);
             label1.Name = "label1";
-            label1.Size = new System.Drawing.Size(94, 16);
+            label1.Size = new System.Drawing.Size(165, 25);
             label1.TabIndex = 51;
-            label1.Text = "Cost Per Cone";
-            label1.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            label1.Text = "Cone Cost";
+            label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label2
+            // 
+            label2.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            label2.BackColor = System.Drawing.Color.LightGray;
+            label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            label2.Location = new System.Drawing.Point(203, 16);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(165, 25);
+            label2.TabIndex = 53;
+            label2.Text = "Zari Cost";
+            label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label3
+            // 
+            label3.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            label3.BackColor = System.Drawing.Color.LightGray;
+            label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            label3.Location = new System.Drawing.Point(389, 16);
+            label3.Name = "label3";
+            label3.Size = new System.Drawing.Size(165, 25);
+            label3.TabIndex = 55;
+            label3.Text = "Seq. Cost";
+            label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label4
+            // 
+            label4.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            label4.Location = new System.Drawing.Point(25, 49);
+            label4.Name = "label4";
+            label4.Size = new System.Drawing.Size(174, 16);
+            label4.TabIndex = 43;
+            label4.Text = "Continue From Production #:";
+            label4.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // gbSearchResult
             // 
@@ -399,11 +422,11 @@
             this.gbSearchResult.Controls.Add(this.grdSearch);
             this.gbSearchResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gbSearchResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.gbSearchResult.Location = new System.Drawing.Point(0, 378);
+            this.gbSearchResult.Location = new System.Drawing.Point(0, 405);
             this.gbSearchResult.Margin = new System.Windows.Forms.Padding(12);
             this.gbSearchResult.Name = "gbSearchResult";
             this.gbSearchResult.Padding = new System.Windows.Forms.Padding(12);
-            this.gbSearchResult.Size = new System.Drawing.Size(1008, 324);
+            this.gbSearchResult.Size = new System.Drawing.Size(1008, 297);
             this.gbSearchResult.TabIndex = 38;
             this.gbSearchResult.TabStop = false;
             this.gbSearchResult.Text = "Search Result";
@@ -412,35 +435,22 @@
             // 
             this.grdSearch.AllowUserToAddRows = false;
             this.grdSearch.AllowUserToDeleteRows = false;
-            this.grdSearch.AutoGenerateColumns = false;
             this.grdSearch.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.grdSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.grdSearch.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.productionDateDataGridViewTextBoxColumn,
             this.OperatorName,
             this.HelperName,
             this.PartyName,
-            this.fkOperatorIdDataGridViewTextBoxColumn,
-            this.fkHelperIdDataGridViewTextBoxColumn,
-            this.fkBillingIdDataGridViewTextBoxColumn,
             this.Shift});
-            this.grdSearch.DataSource = this.productionBindingSource;
             this.grdSearch.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grdSearch.Location = new System.Drawing.Point(12, 27);
             this.grdSearch.MultiSelect = false;
             this.grdSearch.Name = "grdSearch";
             this.grdSearch.ReadOnly = true;
             this.grdSearch.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.grdSearch.Size = new System.Drawing.Size(984, 285);
+            this.grdSearch.Size = new System.Drawing.Size(984, 258);
             this.grdSearch.TabIndex = 110;
             this.grdSearch.CellMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.grdSearch_CellMouseClick);
-            // 
-            // productionDateDataGridViewTextBoxColumn
-            // 
-            this.productionDateDataGridViewTextBoxColumn.DataPropertyName = "ProductionDate";
-            this.productionDateDataGridViewTextBoxColumn.HeaderText = "ProductionDate";
-            this.productionDateDataGridViewTextBoxColumn.Name = "productionDateDataGridViewTextBoxColumn";
-            this.productionDateDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // OperatorName
             // 
@@ -463,32 +473,6 @@
             this.PartyName.Name = "PartyName";
             this.PartyName.ReadOnly = true;
             // 
-            // fkOperatorIdDataGridViewTextBoxColumn
-            // 
-            this.fkOperatorIdDataGridViewTextBoxColumn.DataPropertyName = "FkOperatorId";
-            this.fkOperatorIdDataGridViewTextBoxColumn.HeaderText = "FkOperatorId";
-            this.fkOperatorIdDataGridViewTextBoxColumn.Name = "fkOperatorIdDataGridViewTextBoxColumn";
-            this.fkOperatorIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.fkOperatorIdDataGridViewTextBoxColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.fkOperatorIdDataGridViewTextBoxColumn.Visible = false;
-            // 
-            // fkHelperIdDataGridViewTextBoxColumn
-            // 
-            this.fkHelperIdDataGridViewTextBoxColumn.DataPropertyName = "FkHelperId";
-            this.fkHelperIdDataGridViewTextBoxColumn.HeaderText = "FkHelperId";
-            this.fkHelperIdDataGridViewTextBoxColumn.Name = "fkHelperIdDataGridViewTextBoxColumn";
-            this.fkHelperIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.fkHelperIdDataGridViewTextBoxColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.fkHelperIdDataGridViewTextBoxColumn.Visible = false;
-            // 
-            // fkBillingIdDataGridViewTextBoxColumn
-            // 
-            this.fkBillingIdDataGridViewTextBoxColumn.DataPropertyName = "FkBillingId";
-            this.fkBillingIdDataGridViewTextBoxColumn.HeaderText = "FkBillingId";
-            this.fkBillingIdDataGridViewTextBoxColumn.Name = "fkBillingIdDataGridViewTextBoxColumn";
-            this.fkBillingIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.fkBillingIdDataGridViewTextBoxColumn.Visible = false;
-            // 
             // Shift
             // 
             this.Shift.DataPropertyName = "Shift";
@@ -496,14 +480,6 @@
             this.Shift.Name = "Shift";
             this.Shift.ReadOnly = true;
             this.Shift.Visible = false;
-            // 
-            // productionBindingSource
-            // 
-            this.productionBindingSource.DataSource = typeof(ChMME.BO.Production);
-            // 
-            // billingBindingSource
-            // 
-            this.billingBindingSource.DataSource = typeof(ChMME.BO.Billing);
             // 
             // operatorBindingSource
             // 
@@ -605,14 +581,26 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.Transparent;
+            this.panel1.Controls.Add(this.zariQtyTextBox);
+            this.panel1.Controls.Add(this.totalYardsPrintTextBox);
+            this.panel1.Controls.Add(this.totalStitchTextBox);
+            this.panel1.Controls.Add(this.extensionOfProduction);
+            this.panel1.Controls.Add(this.productionNumberTextBox);
+            this.panel1.Controls.Add(this.sequenceQtyTextBox);
+            this.panel1.Controls.Add(this.productionDateDateTimePicker);
+            this.panel1.Controls.Add(this.numberOfSuitsTextBox);
+            this.panel1.Controls.Add(this.completedNumberOfRoundsTextBox);
+            this.panel1.Controls.Add(this.headOffTextBox);
+            this.panel1.Controls.Add(this.grdColorShades);
+            this.panel1.Controls.Add(this.groupBox1);
             this.panel1.Controls.Add(productionNumberLabel);
             this.panel1.Controls.Add(operatorNameLabel);
-            this.panel1.Controls.Add(billNumberLabel);
-            this.panel1.Controls.Add(fabricNameLabel);
+            this.panel1.Controls.Add(orderNumberLabel);
             this.panel1.Controls.Add(partyNameLabel);
             this.panel1.Controls.Add(headOffLabel);
+            this.panel1.Controls.Add(label4);
             this.panel1.Controls.Add(machineNumberLabel);
-            this.panel1.Controls.Add(numberOfRoundsLabel);
+            this.panel1.Controls.Add(completedNumberOfRoundsLabel);
             this.panel1.Controls.Add(numberOfSuitsLabel);
             this.panel1.Controls.Add(productionDateLabel);
             this.panel1.Controls.Add(this.galaCheckBox);
@@ -625,48 +613,230 @@
             this.panel1.Controls.Add(this.machineNumberComboBox);
             this.panel1.Controls.Add(this.helperComboBox);
             this.panel1.Controls.Add(this.operatorComboBox);
-            this.panel1.Controls.Add(this.billNumberComboBox);
+            this.panel1.Controls.Add(this.orderNumberComboBox);
             this.panel1.Controls.Add(helperNameLabel);
             this.panel1.Controls.Add(this.designNameTextBox);
             this.panel1.Controls.Add(designNumberLabel);
-            this.panel1.Controls.Add(this.productionNumberTextBox);
             this.panel1.Controls.Add(this.designNumberTextBox);
             this.panel1.Controls.Add(this.partyNameTextBox);
             this.panel1.Controls.Add(stitchQuantityLabel);
             this.panel1.Controls.Add(designNameLabel);
-            this.panel1.Controls.Add(this.fabricNameTextBox);
             this.panel1.Controls.Add(this.stitchQuantityTextBox);
-            this.panel1.Controls.Add(colorCodeLabel);
-            this.panel1.Controls.Add(this.colorCodeTextBox);
             this.panel1.Controls.Add(currentStitchLabel);
-            this.panel1.Controls.Add(this.currentStitchTextBox);
             this.panel1.Controls.Add(designDescriptionLabel);
-            this.panel1.Controls.Add(this.headOffTextBox);
-            this.panel1.Controls.Add(this.numberOfRoundsTextBox);
-            this.panel1.Controls.Add(this.numberOfSuitsTextBox);
-            this.panel1.Controls.Add(this.productionDateDateTimePicker);
-            this.panel1.Controls.Add(label1);
             this.panel1.Controls.Add(sequenceLabel);
-            this.panel1.Controls.Add(this.costPerConeTextBox);
-            this.panel1.Controls.Add(this.sequenceTextBox);
             this.panel1.Controls.Add(shiftLabel);
             this.panel1.Controls.Add(stitchPerYardLabel);
             this.panel1.Controls.Add(this.stitchPerYardTextBox);
             this.panel1.Controls.Add(totalYardLabel);
-            this.panel1.Controls.Add(this.totalYardTextBox);
             this.panel1.Controls.Add(zariLabel);
-            this.panel1.Controls.Add(this.zariTextBox);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 44);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1008, 334);
+            this.panel1.Size = new System.Drawing.Size(1008, 361);
             this.panel1.TabIndex = 42;
+            // 
+            // zariQtyTextBox
+            // 
+            this.zariQtyTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "ZariQty", true));
+            this.zariQtyTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.zariQtyTextBox.Location = new System.Drawing.Point(205, 287);
+            this.zariQtyTextBox.Name = "zariQtyTextBox";
+            this.zariQtyTextBox.Size = new System.Drawing.Size(126, 22);
+            this.zariQtyTextBox.TabIndex = 90;
+            // 
+            // productionBindingSource
+            // 
+            this.productionBindingSource.DataSource = typeof(ChMME.BO.Production);
+            // 
+            // totalYardsPrintTextBox
+            // 
+            this.totalYardsPrintTextBox.BackColor = System.Drawing.Color.White;
+            this.totalYardsPrintTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.totalYardsPrintTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "TotalYardsPrint", true));
+            this.totalYardsPrintTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.totalYardsPrintTextBox.Location = new System.Drawing.Point(796, 316);
+            this.totalYardsPrintTextBox.Name = "totalYardsPrintTextBox";
+            this.totalYardsPrintTextBox.Size = new System.Drawing.Size(113, 15);
+            this.totalYardsPrintTextBox.TabIndex = 89;
+            // 
+            // totalStitchTextBox
+            // 
+            this.totalStitchTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "TotalStitch", true));
+            this.totalStitchTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.totalStitchTextBox.Location = new System.Drawing.Point(205, 319);
+            this.totalStitchTextBox.Name = "totalStitchTextBox";
+            this.totalStitchTextBox.Size = new System.Drawing.Size(126, 22);
+            this.totalStitchTextBox.TabIndex = 88;
+            // 
+            // extensionOfProduction
+            // 
+            this.extensionOfProduction.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.extensionOfProduction.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.extensionOfProduction.Location = new System.Drawing.Point(205, 50);
+            this.extensionOfProduction.Name = "extensionOfProduction";
+            this.extensionOfProduction.Size = new System.Drawing.Size(126, 15);
+            this.extensionOfProduction.TabIndex = 86;
+            // 
+            // productionNumberTextBox
+            // 
+            this.productionNumberTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.productionNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "ProductionNumber", true));
+            this.productionNumberTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.productionNumberTextBox.Location = new System.Drawing.Point(203, 25);
+            this.productionNumberTextBox.Name = "productionNumberTextBox";
+            this.productionNumberTextBox.Size = new System.Drawing.Size(126, 15);
+            this.productionNumberTextBox.TabIndex = 86;
+            // 
+            // sequenceQtyTextBox
+            // 
+            this.sequenceQtyTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "SequenceQty", true));
+            this.sequenceQtyTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.sequenceQtyTextBox.Location = new System.Drawing.Point(205, 253);
+            this.sequenceQtyTextBox.Name = "sequenceQtyTextBox";
+            this.sequenceQtyTextBox.Size = new System.Drawing.Size(126, 22);
+            this.sequenceQtyTextBox.TabIndex = 87;
+            // 
+            // productionDateDateTimePicker
+            // 
+            this.productionDateDateTimePicker.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.productionDateDateTimePicker.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.productionBindingSource, "ProductionDate", true));
+            this.productionDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.productionDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.productionDateDateTimePicker.Location = new System.Drawing.Point(205, 110);
+            this.productionDateDateTimePicker.Name = "productionDateDateTimePicker";
+            this.productionDateDateTimePicker.Size = new System.Drawing.Size(126, 22);
+            this.productionDateDateTimePicker.TabIndex = 85;
+            // 
+            // numberOfSuitsTextBox
+            // 
+            this.numberOfSuitsTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "NumberOfSuits", true));
+            this.numberOfSuitsTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numberOfSuitsTextBox.Location = new System.Drawing.Point(205, 227);
+            this.numberOfSuitsTextBox.Name = "numberOfSuitsTextBox";
+            this.numberOfSuitsTextBox.Size = new System.Drawing.Size(126, 22);
+            this.numberOfSuitsTextBox.TabIndex = 84;
+            // 
+            // completedNumberOfRoundsTextBox
+            // 
+            this.completedNumberOfRoundsTextBox.BackColor = System.Drawing.Color.White;
+            this.completedNumberOfRoundsTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.completedNumberOfRoundsTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "CompletedNumberOfRounds", true));
+            this.completedNumberOfRoundsTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.completedNumberOfRoundsTextBox.Location = new System.Drawing.Point(796, 287);
+            this.completedNumberOfRoundsTextBox.Name = "completedNumberOfRoundsTextBox";
+            this.completedNumberOfRoundsTextBox.Size = new System.Drawing.Size(113, 15);
+            this.completedNumberOfRoundsTextBox.TabIndex = 82;
+            // 
+            // headOffTextBox
+            // 
+            this.headOffTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "HeadOff", true));
+            this.headOffTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.headOffTextBox.Location = new System.Drawing.Point(205, 166);
+            this.headOffTextBox.Name = "headOffTextBox";
+            this.headOffTextBox.Size = new System.Drawing.Size(124, 22);
+            this.headOffTextBox.TabIndex = 83;
+            // 
+            // grdColorShades
+            // 
+            this.grdColorShades.AllowUserToAddRows = false;
+            this.grdColorShades.AllowUserToDeleteRows = false;
+            this.grdColorShades.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.grdColorShades.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.grdColorShades.BackgroundColor = System.Drawing.Color.White;
+            this.grdColorShades.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Sunken;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.LightGray;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.grdColorShades.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.grdColorShades.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.grdColorShades.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.ShadeNameColumn,
+            this.ShadeQtyColumn});
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.grdColorShades.DefaultCellStyle = dataGridViewCellStyle2;
+            this.grdColorShades.EnableHeadersVisualStyles = false;
+            this.grdColorShades.Location = new System.Drawing.Point(363, 198);
+            this.grdColorShades.MultiSelect = false;
+            this.grdColorShades.Name = "grdColorShades";
+            this.grdColorShades.RowHeadersVisible = false;
+            this.grdColorShades.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            this.grdColorShades.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            this.grdColorShades.Size = new System.Drawing.Size(249, 141);
+            this.grdColorShades.TabIndex = 81;
+            // 
+            // ShadeNameColumn
+            // 
+            this.ShadeNameColumn.HeaderText = "Shade Name";
+            this.ShadeNameColumn.Name = "ShadeNameColumn";
+            // 
+            // ShadeQtyColumn
+            // 
+            this.ShadeQtyColumn.HeaderText = "Shade %";
+            this.ShadeQtyColumn.Name = "ShadeQtyColumn";
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.groupBox1.BackColor = System.Drawing.Color.Transparent;
+            this.groupBox1.Controls.Add(this.conePurchasePriceTextBox);
+            this.groupBox1.Controls.Add(this.zariPurchasePriceTextBox);
+            this.groupBox1.Controls.Add(this.sequncePurchasePriceTextBox);
+            this.groupBox1.Controls.Add(label3);
+            this.groupBox1.Controls.Add(label2);
+            this.groupBox1.Controls.Add(label1);
+            this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.Location = new System.Drawing.Point(357, 10);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.groupBox1.Size = new System.Drawing.Size(627, 51);
+            this.groupBox1.TabIndex = 80;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Unit Cost";
+            // 
+            // conePurchasePriceTextBox
+            // 
+            this.conePurchasePriceTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationBindingSource, "ConePurchasePrice", true));
+            this.conePurchasePriceTextBox.Location = new System.Drawing.Point(102, 16);
+            this.conePurchasePriceTextBox.Name = "conePurchasePriceTextBox";
+            this.conePurchasePriceTextBox.Size = new System.Drawing.Size(80, 22);
+            this.conePurchasePriceTextBox.TabIndex = 56;
+            // 
+            // costCalculationBindingSource
+            // 
+            this.costCalculationBindingSource.DataSource = typeof(ChMME.BO.CostCalculation);
+            // 
+            // zariPurchasePriceTextBox
+            // 
+            this.zariPurchasePriceTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationBindingSource, "ZariPurchasePrice", true));
+            this.zariPurchasePriceTextBox.Location = new System.Drawing.Point(288, 16);
+            this.zariPurchasePriceTextBox.Name = "zariPurchasePriceTextBox";
+            this.zariPurchasePriceTextBox.Size = new System.Drawing.Size(80, 22);
+            this.zariPurchasePriceTextBox.TabIndex = 58;
+            // 
+            // sequncePurchasePriceTextBox
+            // 
+            this.sequncePurchasePriceTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.costCalculationBindingSource, "SequncePurchasePrice", true));
+            this.sequncePurchasePriceTextBox.Location = new System.Drawing.Point(474, 16);
+            this.sequncePurchasePriceTextBox.Name = "sequncePurchasePriceTextBox";
+            this.sequncePurchasePriceTextBox.Size = new System.Drawing.Size(80, 22);
+            this.sequncePurchasePriceTextBox.TabIndex = 57;
             // 
             // galaCheckBox
             // 
             this.galaCheckBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.galaCheckBox.AutoSize = true;
-            this.galaCheckBox.Location = new System.Drawing.Point(503, 299);
+            this.galaCheckBox.Location = new System.Drawing.Point(494, 152);
             this.galaCheckBox.Name = "galaCheckBox";
             this.galaCheckBox.Size = new System.Drawing.Size(48, 17);
             this.galaCheckBox.TabIndex = 78;
@@ -677,7 +847,7 @@
             // 
             this.dopattaCheckBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.dopattaCheckBox.AutoSize = true;
-            this.dopattaCheckBox.Location = new System.Drawing.Point(563, 270);
+            this.dopattaCheckBox.Location = new System.Drawing.Point(554, 131);
             this.dopattaCheckBox.Name = "dopattaCheckBox";
             this.dopattaCheckBox.Size = new System.Drawing.Size(64, 17);
             this.dopattaCheckBox.TabIndex = 78;
@@ -688,7 +858,7 @@
             // 
             this.damanCheckBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.damanCheckBox.AutoSize = true;
-            this.damanCheckBox.Location = new System.Drawing.Point(503, 270);
+            this.damanCheckBox.Location = new System.Drawing.Point(494, 131);
             this.damanCheckBox.Name = "damanCheckBox";
             this.damanCheckBox.Size = new System.Drawing.Size(60, 17);
             this.damanCheckBox.TabIndex = 78;
@@ -699,7 +869,7 @@
             // 
             this.backCheckBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.backCheckBox.AutoSize = true;
-            this.backCheckBox.Location = new System.Drawing.Point(563, 241);
+            this.backCheckBox.Location = new System.Drawing.Point(554, 108);
             this.backCheckBox.Name = "backCheckBox";
             this.backCheckBox.Size = new System.Drawing.Size(51, 17);
             this.backCheckBox.TabIndex = 78;
@@ -710,7 +880,7 @@
             // 
             this.frontCheckBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.frontCheckBox.AutoSize = true;
-            this.frontCheckBox.Location = new System.Drawing.Point(503, 241);
+            this.frontCheckBox.Location = new System.Drawing.Point(494, 108);
             this.frontCheckBox.Name = "frontCheckBox";
             this.frontCheckBox.Size = new System.Drawing.Size(50, 17);
             this.frontCheckBox.TabIndex = 78;
@@ -723,7 +893,7 @@
             this.dayRadioButton.AutoSize = true;
             this.dayRadioButton.Checked = true;
             this.dayRadioButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dayRadioButton.Location = new System.Drawing.Point(800, 83);
+            this.dayRadioButton.Location = new System.Drawing.Point(204, 141);
             this.dayRadioButton.Name = "dayRadioButton";
             this.dayRadioButton.Size = new System.Drawing.Size(51, 20);
             this.dayRadioButton.TabIndex = 77;
@@ -736,7 +906,7 @@
             this.nightRadioButton.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.nightRadioButton.AutoSize = true;
             this.nightRadioButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nightRadioButton.Location = new System.Drawing.Point(856, 83);
+            this.nightRadioButton.Location = new System.Drawing.Point(260, 140);
             this.nightRadioButton.Name = "nightRadioButton";
             this.nightRadioButton.Size = new System.Drawing.Size(57, 20);
             this.nightRadioButton.TabIndex = 76;
@@ -746,30 +916,29 @@
             // machineNumberComboBox
             // 
             this.machineNumberComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.machineNumberComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.productionBindingSource, "MachineNumber", true));
+            this.machineNumberComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.machineNumberComboBox.FormattingEnabled = true;
             this.machineNumberComboBox.Items.AddRange(new object[] {
-            "A - 21 Heads",
-            "B - 21 Heads",
-            "C - 21 Heads",
-            "D - 21 Heads",
-            "E - 42 Heads",
-            "F - 42 Heads"});
-            this.machineNumberComboBox.Location = new System.Drawing.Point(217, 235);
+            "A (ZGM) - 21 Heads",
+            "B (ZGM) - 21 Heads",
+            "C (ZGM) - 21 Heads",
+            "D (ZGM) - 21 Heads",
+            "E (Seeing) - 42 Heads",
+            "F (Seeing) - 42 Heads"});
+            this.machineNumberComboBox.Location = new System.Drawing.Point(205, 198);
             this.machineNumberComboBox.Name = "machineNumberComboBox";
-            this.machineNumberComboBox.Size = new System.Drawing.Size(124, 21);
+            this.machineNumberComboBox.Size = new System.Drawing.Size(124, 24);
             this.machineNumberComboBox.TabIndex = 75;
             // 
             // helperComboBox
             // 
             this.helperComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.helperComboBox.BackColor = System.Drawing.Color.Khaki;
-            this.helperComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.productionBindingSource, "FkHelperId", true));
             this.helperComboBox.DataSource = this.helperBindingSource;
             this.helperComboBox.DisplayMember = "EmployeeName";
             this.helperComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.helperComboBox.FormattingEnabled = true;
-            this.helperComboBox.Location = new System.Drawing.Point(500, 81);
+            this.helperComboBox.Location = new System.Drawing.Point(488, 78);
             this.helperComboBox.Name = "helperComboBox";
             this.helperComboBox.Size = new System.Drawing.Size(124, 24);
             this.helperComboBox.TabIndex = 75;
@@ -779,67 +948,59 @@
             // 
             this.operatorComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.operatorComboBox.BackColor = System.Drawing.Color.Khaki;
-            this.operatorComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.productionBindingSource, "FkOperatorId", true));
             this.operatorComboBox.DataSource = this.operatorBindingSource;
             this.operatorComboBox.DisplayMember = "EmployeeName";
             this.operatorComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.operatorComboBox.FormattingEnabled = true;
-            this.operatorComboBox.Location = new System.Drawing.Point(217, 81);
+            this.operatorComboBox.Location = new System.Drawing.Point(205, 78);
             this.operatorComboBox.Name = "operatorComboBox";
             this.operatorComboBox.Size = new System.Drawing.Size(124, 24);
             this.operatorComboBox.TabIndex = 75;
             this.operatorComboBox.ValueMember = "PkEmployeeId";
             // 
-            // billNumberComboBox
+            // orderNumberComboBox
             // 
-            this.billNumberComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.billNumberComboBox.BackColor = System.Drawing.Color.Khaki;
-            this.billNumberComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.productionBindingSource, "FkBillingId", true));
-            this.billNumberComboBox.DataSource = this.billingBindingSource;
-            this.billNumberComboBox.DisplayMember = "BillNumber";
-            this.billNumberComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.billNumberComboBox.FormattingEnabled = true;
-            this.billNumberComboBox.Location = new System.Drawing.Point(217, 113);
-            this.billNumberComboBox.Name = "billNumberComboBox";
-            this.billNumberComboBox.Size = new System.Drawing.Size(124, 24);
-            this.billNumberComboBox.TabIndex = 75;
-            this.billNumberComboBox.ValueMember = "PkBillingId";
-            this.billNumberComboBox.SelectionChangeCommitted += new System.EventHandler(this.billNumberComboBox_SelectionChangeCommitted);
+            this.orderNumberComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.orderNumberComboBox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            this.orderNumberComboBox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.AllSystemSources;
+            this.orderNumberComboBox.BackColor = System.Drawing.Color.Khaki;
+            this.orderNumberComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.productionBindingSource, "FkOrderID", true));
+            this.orderNumberComboBox.DataSource = this.orderBindingSource;
+            this.orderNumberComboBox.DisplayMember = "OrderNumber";
+            this.orderNumberComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.orderNumberComboBox.FormattingEnabled = true;
+            this.orderNumberComboBox.Location = new System.Drawing.Point(784, 78);
+            this.orderNumberComboBox.Name = "orderNumberComboBox";
+            this.orderNumberComboBox.Size = new System.Drawing.Size(124, 24);
+            this.orderNumberComboBox.TabIndex = 75;
+            this.orderNumberComboBox.ValueMember = "PkOrderID";
+            this.orderNumberComboBox.SelectionChangeCommitted += new System.EventHandler(this.billNumberComboBox_SelectionChangeCommitted);
+            // 
+            // orderBindingSource
+            // 
+            this.orderBindingSource.DataSource = typeof(ChMME.BO.Order);
             // 
             // designNameTextBox
             // 
             this.designNameTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.designNameTextBox.BackColor = System.Drawing.Color.White;
             this.designNameTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.designNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.billingBindingSource, "DesignName", true));
+            this.designNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.orderBindingSource, "DesignName", true));
             this.designNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.designNameTextBox.Location = new System.Drawing.Point(796, 140);
+            this.designNameTextBox.Location = new System.Drawing.Point(784, 168);
             this.designNameTextBox.Name = "designNameTextBox";
             this.designNameTextBox.ReadOnly = true;
             this.designNameTextBox.Size = new System.Drawing.Size(124, 15);
             this.designNameTextBox.TabIndex = 65;
-            // 
-            // productionNumberTextBox
-            // 
-            this.productionNumberTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.productionNumberTextBox.BackColor = System.Drawing.Color.White;
-            this.productionNumberTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.productionNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "ProductionNumber", true));
-            this.productionNumberTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.productionNumberTextBox.Location = new System.Drawing.Point(217, 21);
-            this.productionNumberTextBox.Name = "productionNumberTextBox";
-            this.productionNumberTextBox.ReadOnly = true;
-            this.productionNumberTextBox.Size = new System.Drawing.Size(124, 15);
-            this.productionNumberTextBox.TabIndex = 67;
             // 
             // designNumberTextBox
             // 
             this.designNumberTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.designNumberTextBox.BackColor = System.Drawing.Color.White;
             this.designNumberTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.designNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.billingBindingSource, "DesignNumber", true));
+            this.designNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.orderBindingSource, "DesignNumber", true));
             this.designNumberTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.designNumberTextBox.Location = new System.Drawing.Point(502, 140);
+            this.designNumberTextBox.Location = new System.Drawing.Point(784, 141);
             this.designNumberTextBox.Name = "designNumberTextBox";
             this.designNumberTextBox.ReadOnly = true;
             this.designNumberTextBox.Size = new System.Drawing.Size(124, 15);
@@ -850,123 +1011,27 @@
             this.partyNameTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.partyNameTextBox.BackColor = System.Drawing.Color.White;
             this.partyNameTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.partyNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.billingBindingSource, "PartyName", true));
+            this.partyNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.orderBindingSource, "PartyName", true));
             this.partyNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.partyNameTextBox.Location = new System.Drawing.Point(217, 145);
+            this.partyNameTextBox.Location = new System.Drawing.Point(784, 108);
             this.partyNameTextBox.Name = "partyNameTextBox";
             this.partyNameTextBox.ReadOnly = true;
             this.partyNameTextBox.Size = new System.Drawing.Size(124, 15);
             this.partyNameTextBox.TabIndex = 71;
-            // 
-            // fabricNameTextBox
-            // 
-            this.fabricNameTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.fabricNameTextBox.BackColor = System.Drawing.Color.White;
-            this.fabricNameTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.fabricNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.billingBindingSource, "FabricName", true));
-            this.fabricNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.fabricNameTextBox.Location = new System.Drawing.Point(217, 175);
-            this.fabricNameTextBox.Name = "fabricNameTextBox";
-            this.fabricNameTextBox.ReadOnly = true;
-            this.fabricNameTextBox.Size = new System.Drawing.Size(124, 15);
-            this.fabricNameTextBox.TabIndex = 69;
             // 
             // stitchQuantityTextBox
             // 
             this.stitchQuantityTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.stitchQuantityTextBox.BackColor = System.Drawing.Color.White;
             this.stitchQuantityTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.stitchQuantityTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.billingBindingSource, "StitchQuantity", true));
+            this.stitchQuantityTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.orderBindingSource, "StitchQuantity", true));
             this.stitchQuantityTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stitchQuantityTextBox.Location = new System.Drawing.Point(796, 172);
+            this.stitchQuantityTextBox.Location = new System.Drawing.Point(784, 198);
             this.stitchQuantityTextBox.Name = "stitchQuantityTextBox";
             this.stitchQuantityTextBox.ReadOnly = true;
             this.stitchQuantityTextBox.Size = new System.Drawing.Size(124, 15);
             this.stitchQuantityTextBox.TabIndex = 73;
             this.stitchQuantityTextBox.TextChanged += new System.EventHandler(this.stitchQuantityTextBox_TextChanged);
-            // 
-            // colorCodeTextBox
-            // 
-            this.colorCodeTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.colorCodeTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "ColorCode", true));
-            this.colorCodeTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.colorCodeTextBox.Location = new System.Drawing.Point(796, 204);
-            this.colorCodeTextBox.Name = "colorCodeTextBox";
-            this.colorCodeTextBox.Size = new System.Drawing.Size(124, 22);
-            this.colorCodeTextBox.TabIndex = 36;
-            // 
-            // currentStitchTextBox
-            // 
-            this.currentStitchTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.currentStitchTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "CurrentStitch", true));
-            this.currentStitchTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.currentStitchTextBox.Location = new System.Drawing.Point(796, 236);
-            this.currentStitchTextBox.Name = "currentStitchTextBox";
-            this.currentStitchTextBox.Size = new System.Drawing.Size(124, 22);
-            this.currentStitchTextBox.TabIndex = 38;
-            // 
-            // headOffTextBox
-            // 
-            this.headOffTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.headOffTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "HeadOff", true));
-            this.headOffTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.headOffTextBox.Location = new System.Drawing.Point(217, 205);
-            this.headOffTextBox.Name = "headOffTextBox";
-            this.headOffTextBox.Size = new System.Drawing.Size(124, 22);
-            this.headOffTextBox.TabIndex = 42;
-            // 
-            // numberOfRoundsTextBox
-            // 
-            this.numberOfRoundsTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.numberOfRoundsTextBox.BackColor = System.Drawing.Color.White;
-            this.numberOfRoundsTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.numberOfRoundsTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "NumberOfRounds", true));
-            this.numberOfRoundsTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numberOfRoundsTextBox.Location = new System.Drawing.Point(217, 264);
-            this.numberOfRoundsTextBox.Name = "numberOfRoundsTextBox";
-            this.numberOfRoundsTextBox.ReadOnly = true;
-            this.numberOfRoundsTextBox.Size = new System.Drawing.Size(124, 15);
-            this.numberOfRoundsTextBox.TabIndex = 46;
-            // 
-            // numberOfSuitsTextBox
-            // 
-            this.numberOfSuitsTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.numberOfSuitsTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "NumberOfSuits", true));
-            this.numberOfSuitsTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numberOfSuitsTextBox.Location = new System.Drawing.Point(217, 294);
-            this.numberOfSuitsTextBox.Name = "numberOfSuitsTextBox";
-            this.numberOfSuitsTextBox.Size = new System.Drawing.Size(124, 22);
-            this.numberOfSuitsTextBox.TabIndex = 48;
-            // 
-            // productionDateDateTimePicker
-            // 
-            this.productionDateDateTimePicker.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.productionDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.productionDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.productionDateDateTimePicker.Location = new System.Drawing.Point(217, 51);
-            this.productionDateDateTimePicker.Name = "productionDateDateTimePicker";
-            this.productionDateDateTimePicker.Size = new System.Drawing.Size(124, 22);
-            this.productionDateDateTimePicker.TabIndex = 50;
-            // 
-            // costPerConeTextBox
-            // 
-            this.costPerConeTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.costPerConeTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "CostPerCone", true));
-            this.costPerConeTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.costPerConeTextBox.Location = new System.Drawing.Point(500, 21);
-            this.costPerConeTextBox.Name = "costPerConeTextBox";
-            this.costPerConeTextBox.Size = new System.Drawing.Size(124, 22);
-            this.costPerConeTextBox.TabIndex = 52;
-            // 
-            // sequenceTextBox
-            // 
-            this.sequenceTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.sequenceTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "Sequence", true));
-            this.sequenceTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.sequenceTextBox.Location = new System.Drawing.Point(503, 172);
-            this.sequenceTextBox.Name = "sequenceTextBox";
-            this.sequenceTextBox.Size = new System.Drawing.Size(124, 22);
-            this.sequenceTextBox.TabIndex = 52;
             // 
             // stitchPerYardTextBox
             // 
@@ -974,34 +1039,11 @@
             this.stitchPerYardTextBox.BackColor = System.Drawing.Color.White;
             this.stitchPerYardTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.stitchPerYardTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stitchPerYardTextBox.Location = new System.Drawing.Point(503, 204);
+            this.stitchPerYardTextBox.Location = new System.Drawing.Point(784, 259);
             this.stitchPerYardTextBox.Name = "stitchPerYardTextBox";
             this.stitchPerYardTextBox.ReadOnly = true;
             this.stitchPerYardTextBox.Size = new System.Drawing.Size(124, 15);
             this.stitchPerYardTextBox.TabIndex = 55;
-            // 
-            // totalYardTextBox
-            // 
-            this.totalYardTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.totalYardTextBox.BackColor = System.Drawing.Color.White;
-            this.totalYardTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.totalYardTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "TotalYard", true));
-            this.totalYardTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.totalYardTextBox.Location = new System.Drawing.Point(797, 268);
-            this.totalYardTextBox.Name = "totalYardTextBox";
-            this.totalYardTextBox.ReadOnly = true;
-            this.totalYardTextBox.Size = new System.Drawing.Size(124, 15);
-            this.totalYardTextBox.TabIndex = 57;
-            // 
-            // zariTextBox
-            // 
-            this.zariTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.zariTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productionBindingSource, "Zari", true));
-            this.zariTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.zariTextBox.Location = new System.Drawing.Point(797, 300);
-            this.zariTextBox.Name = "zariTextBox";
-            this.zariTextBox.Size = new System.Drawing.Size(124, 22);
-            this.zariTextBox.TabIndex = 59;
             // 
             // frmProduction
             // 
@@ -1019,14 +1061,18 @@
             this.Load += new System.EventHandler(this.frmProduction_Load);
             this.gbSearchResult.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.productionBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.billingBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.operatorBindingSource)).EndInit();
             this.tsStandardBar.ResumeLayout(false);
             this.tsStandardBar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.helperBindingSource)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.productionBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.grdColorShades)).EndInit();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.costCalculationBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.orderBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1052,27 +1098,15 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn suitsDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn totalYardDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn totalAmountDataGridViewTextBoxColumn;
-        private System.Windows.Forms.BindingSource productionBindingSource;
-        private System.Windows.Forms.BindingSource billingBindingSource;
         private System.Windows.Forms.BindingSource operatorBindingSource;
         private System.Windows.Forms.BindingSource helperBindingSource;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.TextBox designNameTextBox;
         private System.Windows.Forms.TextBox designNumberTextBox;
         private System.Windows.Forms.TextBox partyNameTextBox;
-        private System.Windows.Forms.TextBox fabricNameTextBox;
         private System.Windows.Forms.TextBox stitchQuantityTextBox;
-        private System.Windows.Forms.TextBox colorCodeTextBox;
-        private System.Windows.Forms.TextBox currentStitchTextBox;
-        private System.Windows.Forms.TextBox headOffTextBox;
-        private System.Windows.Forms.TextBox numberOfRoundsTextBox;
-        private System.Windows.Forms.TextBox numberOfSuitsTextBox;
-        private System.Windows.Forms.DateTimePicker productionDateDateTimePicker;
-        private System.Windows.Forms.TextBox sequenceTextBox;
         private System.Windows.Forms.TextBox stitchPerYardTextBox;
-        private System.Windows.Forms.TextBox totalYardTextBox;
-        private System.Windows.Forms.TextBox zariTextBox;
-        private System.Windows.Forms.ComboBox billNumberComboBox;
+        private System.Windows.Forms.ComboBox orderNumberComboBox;
         private System.Windows.Forms.ComboBox machineNumberComboBox;
         private System.Windows.Forms.ComboBox helperComboBox;
         private System.Windows.Forms.ComboBox operatorComboBox;
@@ -1083,9 +1117,6 @@
         private System.Windows.Forms.CheckBox dopattaCheckBox;
         private System.Windows.Forms.CheckBox damanCheckBox;
         private System.Windows.Forms.CheckBox backCheckBox;
-        private System.Windows.Forms.TextBox productionNumberTextBox;
-        private System.Windows.Forms.TextBox costPerConeTextBox;
-        private System.Windows.Forms.DataGridViewTextBoxColumn productionDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn OperatorName;
         private System.Windows.Forms.DataGridViewTextBoxColumn HelperName;
         private System.Windows.Forms.DataGridViewTextBoxColumn PartyName;
@@ -1093,5 +1124,25 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn fkHelperIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn fkBillingIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewCheckBoxColumn Shift;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.DataGridView grdColorShades;
+        private System.Windows.Forms.BindingSource productionBindingSource;
+        private System.Windows.Forms.TextBox completedNumberOfRoundsTextBox;
+        private System.Windows.Forms.TextBox headOffTextBox;
+        private System.Windows.Forms.TextBox numberOfSuitsTextBox;
+        private System.Windows.Forms.DateTimePicker productionDateDateTimePicker;
+        private System.Windows.Forms.TextBox productionNumberTextBox;
+        private System.Windows.Forms.TextBox sequenceQtyTextBox;
+        private System.Windows.Forms.TextBox totalStitchTextBox;
+        private System.Windows.Forms.TextBox totalYardsPrintTextBox;
+        private System.Windows.Forms.TextBox zariQtyTextBox;
+        private System.Windows.Forms.BindingSource orderBindingSource;
+        private System.Windows.Forms.TextBox conePurchasePriceTextBox;
+        private System.Windows.Forms.BindingSource costCalculationBindingSource;
+        private System.Windows.Forms.TextBox zariPurchasePriceTextBox;
+        private System.Windows.Forms.TextBox sequncePurchasePriceTextBox;
+        private System.Windows.Forms.TextBox extensionOfProduction;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ShadeNameColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ShadeQtyColumn;
     }
 }

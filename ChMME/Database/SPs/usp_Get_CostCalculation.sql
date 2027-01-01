@@ -25,9 +25,10 @@ CREATE PROCEDURE [dbo].[usp_Get_CostCalculation]
 		@rvcProductionNumber varchar(50)
 AS
 BEGIN
-	Select	MarkedStitches, CostPerCone, ConsumptionPerDesign, ConeConsumption, TotalConsumption, ProductionDate,
-			MachineNumber, PartyName, DesignName, StitchQuantity, DesignNumber, ProductionNumber
-	
-	From	vwCostCalculation
-	Where	ProductionNumber = @rvcProductionNumber
+	Select	P.[ConeConsumptionCost],P.[ZariConsumptionCost],P.[SequenceConsumptionCost],P.[ConePurchasePrice],P.[ZariPurchasePrice],
+			P.[SequncePurchasePrice],P.[TotalConsumedCone],P.[ProductionDate],P.[TotalStitch],P.[MachineNumber],P.[ZariQty],P.[SequenceQty],
+			P.ThreadQty,P.[DesignName],P.[DesignNumber],P.[StitchQuantity]
+			
+	From	vwCostCalculation P
+	Where	P.[ProductionNumber] = @rvcProductionNumber
 END

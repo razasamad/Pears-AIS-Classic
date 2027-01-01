@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsCostCalculationScreen" targetNamespace="http://tempuri.org/dsCostCalculationScreen.xsd" xmlns:mstns="http://tempuri.org/dsCostCalculationScreen.xsd" xmlns="http://tempuri.org/dsCostCalculationScreen.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="chMMEConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="chMMEConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.ChMME.Properties.Settings.GlobalReference.Default.chMMEConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vwCostCalculationTableAdapter" GeneratorDataComponentClassName="vwCostCalculationTableAdapter" Name="vwCostCalculation" UserDataComponentName="vwCostCalculationTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="chMMEConnectionString (Settings)" DbObjectName="dbo.vwCostCalculation" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT ConeConsumptionCost, ZariConsumptionCost, SequenceConsumptionCost, ConePurchasePrice, ZariPurchasePrice, SequncePurchasePrice, TotalConsumedCone, ProductionDate, TotalStitch, MachineNumber, ZariQty, SequenceQty, ThreadQty, DesignName, DesignNumber, StitchQuantity, ProductionNumber FROM dbo.vwCostCalculation</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ConeConsumptionCost" DataSetColumn="ConeConsumptionCost" />
+              <Mapping SourceColumn="ZariConsumptionCost" DataSetColumn="ZariConsumptionCost" />
+              <Mapping SourceColumn="SequenceConsumptionCost" DataSetColumn="SequenceConsumptionCost" />
+              <Mapping SourceColumn="ConePurchasePrice" DataSetColumn="ConePurchasePrice" />
+              <Mapping SourceColumn="ZariPurchasePrice" DataSetColumn="ZariPurchasePrice" />
+              <Mapping SourceColumn="SequncePurchasePrice" DataSetColumn="SequncePurchasePrice" />
+              <Mapping SourceColumn="TotalConsumedCone" DataSetColumn="TotalConsumedCone" />
+              <Mapping SourceColumn="ProductionDate" DataSetColumn="ProductionDate" />
+              <Mapping SourceColumn="TotalStitch" DataSetColumn="TotalStitch" />
+              <Mapping SourceColumn="MachineNumber" DataSetColumn="MachineNumber" />
+              <Mapping SourceColumn="ZariQty" DataSetColumn="ZariQty" />
+              <Mapping SourceColumn="SequenceQty" DataSetColumn="SequenceQty" />
+              <Mapping SourceColumn="ThreadQty" DataSetColumn="ThreadQty" />
+              <Mapping SourceColumn="DesignName" DataSetColumn="DesignName" />
+              <Mapping SourceColumn="DesignNumber" DataSetColumn="DesignNumber" />
+              <Mapping SourceColumn="StitchQuantity" DataSetColumn="StitchQuantity" />
+              <Mapping SourceColumn="ProductionNumber" DataSetColumn="ProductionNumber" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsCostCalculationScreen" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="dsCostCalculationScreen" msprop:Generator_UserDSName="dsCostCalculationScreen">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vwCostCalculation" msprop:Generator_TableClassName="vwCostCalculationDataTable" msprop:Generator_TableVarName="tablevwCostCalculation" msprop:Generator_TablePropName="vwCostCalculation" msprop:Generator_RowDeletingName="vwCostCalculationRowDeleting" msprop:Generator_UserTableName="vwCostCalculation" msprop:Generator_RowChangingName="vwCostCalculationRowChanging" msprop:Generator_RowEvHandlerName="vwCostCalculationRowChangeEventHandler" msprop:Generator_RowDeletedName="vwCostCalculationRowDeleted" msprop:Generator_RowEvArgName="vwCostCalculationRowChangeEvent" msprop:Generator_RowChangedName="vwCostCalculationRowChanged" msprop:Generator_RowClassName="vwCostCalculationRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ConeConsumptionCost" msprop:Generator_ColumnVarNameInTable="columnConeConsumptionCost" msprop:Generator_ColumnPropNameInRow="ConeConsumptionCost" msprop:Generator_ColumnPropNameInTable="ConeConsumptionCostColumn" msprop:Generator_UserColumnName="ConeConsumptionCost" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ZariConsumptionCost" msprop:Generator_ColumnVarNameInTable="columnZariConsumptionCost" msprop:Generator_ColumnPropNameInRow="ZariConsumptionCost" msprop:Generator_ColumnPropNameInTable="ZariConsumptionCostColumn" msprop:Generator_UserColumnName="ZariConsumptionCost" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SequenceConsumptionCost" msprop:Generator_ColumnVarNameInTable="columnSequenceConsumptionCost" msprop:Generator_ColumnPropNameInRow="SequenceConsumptionCost" msprop:Generator_ColumnPropNameInTable="SequenceConsumptionCostColumn" msprop:Generator_UserColumnName="SequenceConsumptionCost" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ConePurchasePrice" msprop:Generator_ColumnVarNameInTable="columnConePurchasePrice" msprop:Generator_ColumnPropNameInRow="ConePurchasePrice" msprop:Generator_ColumnPropNameInTable="ConePurchasePriceColumn" msprop:Generator_UserColumnName="ConePurchasePrice" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ZariPurchasePrice" msprop:Generator_ColumnVarNameInTable="columnZariPurchasePrice" msprop:Generator_ColumnPropNameInRow="ZariPurchasePrice" msprop:Generator_ColumnPropNameInTable="ZariPurchasePriceColumn" msprop:Generator_UserColumnName="ZariPurchasePrice" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SequncePurchasePrice" msprop:Generator_ColumnVarNameInTable="columnSequncePurchasePrice" msprop:Generator_ColumnPropNameInRow="SequncePurchasePrice" msprop:Generator_ColumnPropNameInTable="SequncePurchasePriceColumn" msprop:Generator_UserColumnName="SequncePurchasePrice" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TotalConsumedCone" msprop:Generator_ColumnVarNameInTable="columnTotalConsumedCone" msprop:Generator_ColumnPropNameInRow="TotalConsumedCone" msprop:Generator_ColumnPropNameInTable="TotalConsumedConeColumn" msprop:Generator_UserColumnName="TotalConsumedCone" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ProductionDate" msprop:Generator_ColumnVarNameInTable="columnProductionDate" msprop:Generator_ColumnPropNameInRow="ProductionDate" msprop:Generator_ColumnPropNameInTable="ProductionDateColumn" msprop:Generator_UserColumnName="ProductionDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="TotalStitch" msprop:Generator_ColumnVarNameInTable="columnTotalStitch" msprop:Generator_ColumnPropNameInRow="TotalStitch" msprop:Generator_ColumnPropNameInTable="TotalStitchColumn" msprop:Generator_UserColumnName="TotalStitch" type="xs:int" minOccurs="0" />
+              <xs:element name="MachineNumber" msprop:Generator_ColumnVarNameInTable="columnMachineNumber" msprop:Generator_ColumnPropNameInRow="MachineNumber" msprop:Generator_ColumnPropNameInTable="MachineNumberColumn" msprop:Generator_UserColumnName="MachineNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ZariQty" msprop:Generator_ColumnVarNameInTable="columnZariQty" msprop:Generator_ColumnPropNameInRow="ZariQty" msprop:Generator_ColumnPropNameInTable="ZariQtyColumn" msprop:Generator_UserColumnName="ZariQty" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SequenceQty" msprop:Generator_ColumnVarNameInTable="columnSequenceQty" msprop:Generator_ColumnPropNameInRow="SequenceQty" msprop:Generator_ColumnPropNameInTable="SequenceQtyColumn" msprop:Generator_UserColumnName="SequenceQty" type="xs:int" minOccurs="0" />
+              <xs:element name="ThreadQty" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnThreadQty" msprop:Generator_ColumnPropNameInRow="ThreadQty" msprop:Generator_ColumnPropNameInTable="ThreadQtyColumn" msprop:Generator_UserColumnName="ThreadQty" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DesignName" msprop:Generator_ColumnVarNameInTable="columnDesignName" msprop:Generator_ColumnPropNameInRow="DesignName" msprop:Generator_ColumnPropNameInTable="DesignNameColumn" msprop:Generator_UserColumnName="DesignName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DesignNumber" msprop:Generator_ColumnVarNameInTable="columnDesignNumber" msprop:Generator_ColumnPropNameInRow="DesignNumber" msprop:Generator_ColumnPropNameInTable="DesignNumberColumn" msprop:Generator_UserColumnName="DesignNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="StitchQuantity" msprop:Generator_ColumnVarNameInTable="columnStitchQuantity" msprop:Generator_ColumnPropNameInRow="StitchQuantity" msprop:Generator_ColumnPropNameInTable="StitchQuantityColumn" msprop:Generator_UserColumnName="StitchQuantity" type="xs:int" minOccurs="0" />
+              <xs:element name="ProductionNumber" msprop:Generator_ColumnVarNameInTable="columnProductionNumber" msprop:Generator_ColumnPropNameInRow="ProductionNumber" msprop:Generator_ColumnPropNameInTable="ProductionNumberColumn" msprop:Generator_UserColumnName="ProductionNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

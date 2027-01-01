@@ -3,8 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 11.00
 # Visual Studio 2010
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChMME", "ChMME\ChMME.csproj", "{E7601D83-D0A6-4227-AD70-525FC04960DD}"
 EndProject
-Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Setup", "Setup\Setup.vdproj", "{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -25,12 +23,6 @@ Global
 		{E7601D83-D0A6-4227-AD70-525FC04960DD}.Release|Mixed Platforms.Build.0 = Release|x86
 		{E7601D83-D0A6-4227-AD70-525FC04960DD}.Release|x86.ActiveCfg = Release|x86
 		{E7601D83-D0A6-4227-AD70-525FC04960DD}.Release|x86.Build.0 = Release|x86
-		{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}.Debug|Any CPU.ActiveCfg = Debug
-		{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}.Debug|Mixed Platforms.ActiveCfg = Debug
-		{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}.Debug|x86.ActiveCfg = Debug
-		{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}.Release|Any CPU.ActiveCfg = Release
-		{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}.Release|Mixed Platforms.ActiveCfg = Release
-		{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}.Release|x86.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

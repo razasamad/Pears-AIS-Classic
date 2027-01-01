@@ -22,21 +22,25 @@ Who            Date           Description
 ***************************************************************/ 
 -- Procedure Block
 CREATE PROCEDURE [dbo].[usp_Get_Production]
-      @riOperatorId		int,
-      @riHelperId		int,
-      @riFkBillingId	int
+      @riOperatorID	int,
+      @riHelperID	int,
+      @riFkOrderID	int
 AS
 BEGIN
-	Select	Pro.ColorCode, Pro.CostPerCone, Pro.CurrentStitch, Pro.DesignDescription, Pro.FkBillingId,
-			Pro.FkHelperId, Pro.FkOperatorId, Pro.HeadOff, Pro.MachineNumber, Pro.MarkedStitches, Pro.NumberOfRounds,
-			Pro.NumberOfSuits, Pro.PkProductionId, Pro.ProductionDate, Pro.ProductionNumber, Pro.Sequence, Pro.Shift,
-			Pro.StitchPerYard, Pro.TotalYard, Pro.Zari,
-			Emp1.EmployeeName as OperatorName, Emp2.EmployeeName as HelperName, Bill.BillNumber, Bill.PartyName
+
+	Select	Pro.[PkProductionID],Pro.[FkOperatorID],Pro.[FkHelperID],Pro.[FkOrderID],Pro.[ProductionDate],Pro.[Shift],Pro.[ProductionNumber],
+			Pro.[FkExtensionOfProductionID],Pro.[DesignDescription],Pro.[CurrentStitch],Pro.[CompletedNumberOfRounds],Pro.[TotalYardsPrint],
+			Pro.[HeadOff],Pro.[MachineNumber],Pro.[NumberOfSuits],Pro.[SequenceQty],Pro.[ZariQty],Pro.[TotalStitch],Pro.[PreviousStitch],
+			Pro.[ColorShade1],Pro.[ColorShade2],Pro.[ColorShade3],Pro.[ColorShade4],Pro.[ColorShade5],Pro.[Shade1Qty],Pro.[Shade2Qty],
+			Pro.[Shade3Qty],Pro.[Shade4Qty],Pro.[Shade5Qty],			
+			Emp1.EmployeeName as OperatorName, Emp2.EmployeeName as HelperName, O.OrderNumber, P.PartyName
 	From	[Production] Pro
-	Inner Join [Billing] Bill On Bill.[PkBillingId] = Pro.[FkBillingId]
+	Inner Join	[Order] O On O.[PkOrderID] = Pro.[FkOrderID]
+	Inner Join	[Party] P On P.[PkPartyID] = O.[FkPartyID]
 	Inner Join [Employee] Emp1 On Emp1.[pkEmployeeId] = Pro.[FkOperatorId]
 	Left Join [Employee] Emp2 On Emp2.[pkEmployeeId] = Pro.[FkHelperId]
-	Where	(@riOperatorId <= 0 Or Pro.[fkOperatorId] = @riOperatorId)
-	And		(@riHelperId <= 0 Or Pro.[fkHelperId] = @riHelperId)
-	And		(@riFkBillingId <= 0 Or Pro.[FkBillingId] = @riFkBillingId)
+	Where	(@riOperatorID <= 0 Or Pro.[fkOperatorId] = @riOperatorID)
+	And		(@riHelperID <= 0 Or Pro.[fkHelperId] = @riHelperID)
+	And		(@riFkOrderID <= 0 Or Pro.[FkOrderID] = @riFkOrderID)
+	
 END

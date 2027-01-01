@@ -50,9 +50,9 @@ namespace ChMME
             rptvExpense.RefreshReport();
         }
 
-        private List<Expense> ReportSource()
+        private List<ExpensePayment> ReportSource()
         {
-            List<Expense> list = null;
+            List<ExpensePayment> list = null;
 
             DateTime fromDate = dtpkrFromDate.Value;
             DateTime toDate = dtpkrToDate.Value;
@@ -64,7 +64,7 @@ namespace ChMME
             toDate = toDate.AddMonths(1).AddDays(-toDate.Day);
 
 
-            list = ExpenseBusiness.GetAllExpensePrint(fromDate, toDate);
+            list = ExpensePaymentBusiness.GetAllExpensePrint(fromDate, toDate);
 
             return list;
         }

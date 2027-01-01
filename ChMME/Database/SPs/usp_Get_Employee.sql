@@ -22,7 +22,7 @@ Who            Date           Description
 ***************************************************************/ 
 -- Procedure Block
 CREATE PROCEDURE [dbo].[usp_Get_Employee]
-		@rvcEmployeeCode	varchar(8),
+		@rvcEmployeeCode	varchar(5),
 		@rvcEmployeeName	varchar(50),
 		@rbEmployeeType		int
 AS

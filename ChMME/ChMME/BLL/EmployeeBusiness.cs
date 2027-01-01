@@ -1,5 +1,4 @@
 ﻿using System.Data;
-using System;
 using ChMME.BO;
 
 namespace ChMME.BLL
@@ -9,14 +8,14 @@ namespace ChMME.BLL
         public static bool SaveEmployee(Employee e)
         {
             int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_Employee,
-        e.PkEmployeeId,
-        e.EmployeeName,
-        e.EmployeeCode,
-        e.JoiningDate,
-        e.NIC,
-        e.Contact,
-        e.Address,
-        e.Designation);
+                e.PkEmployeeId,
+                e.EmployeeName,
+                e.EmployeeCode,
+                e.JoiningDate,
+                e.NIC,
+                e.Contact,
+                e.Address,
+                e.Designation);
 
             return affectedRows > 0;
         }

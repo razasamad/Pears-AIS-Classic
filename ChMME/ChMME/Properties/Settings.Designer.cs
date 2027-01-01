@@ -27,7 +27,7 @@ namespace ChMME.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=.\\SQLEXPRESS;AttachDbFilename=C:\\Program Files\\Microsoft SQL Server\\M" +
-            "SSQL10_50.SQLEXPRESS\\MSSQL\\DATA\\chMME.mdf;Integrated Security=True")]
+            "SSQL10_50.SQLEXPRESS\\MSSQL\\DATA\\AIS.mdf;Integrated Security=True")]
         public string chMMEConnectionString {
             get {
                 return ((string)(this["chMMEConnectionString"]));
