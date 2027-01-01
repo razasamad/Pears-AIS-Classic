@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.Text;
+using System.Reflection;
 using System.Resources;
 using System.Windows.Forms;
 using Microsoft.Reporting.WinForms;
@@ -48,6 +49,43 @@ namespace ChMME
             reportViewer.SetPageSettings(setting);
             //reportViewer.Refresh();
             //reportViewer.RefreshReport();
+        }
+
+        public static string SetDesignDescription(params CheckBox[] designDescList)
+        {
+            StringBuilder strb = new StringBuilder();
+            int count = 0;
+
+            foreach (CheckBox item in designDescList)
+            {
+                count++;
+                if (item.Checked)
+                {
+                    strb.Append(item.Text);
+
+                    if (count != designDescList.Length)
+                        strb.Append("|");
+                }
+            }
+
+            return strb.ToString();
+        }
+
+        public static void GetDesignDescription(string fromDB_DescList, params CheckBox[] designDescList)
+        {
+            int index = 0;
+            string[] checkList = fromDB_DescList.Split('|');
+
+            foreach (CheckBox item in designDescList)
+            {
+                if (checkList[index] == item.Text)
+                {
+                    item.Checked = true;
+                    index++;
+                }
+                else
+                    item.Checked = false;
+            }
         }
     }
 }

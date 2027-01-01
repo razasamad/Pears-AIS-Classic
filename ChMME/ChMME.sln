@@ -3,8 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 11.00
 # Visual Studio 2010
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChMME", "ChMME\ChMME.csproj", "{E7601D83-D0A6-4227-AD70-525FC04960DD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomSetupInstaller", "CustomSetupInstaller\CustomSetupInstaller.csproj", "{88CDEA5D-23EF-4067-9B41-377FCE49531A}"
-EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Setup", "Setup\Setup.vdproj", "{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}"
 EndProject
 Global
@@ -27,16 +25,6 @@ Global
 		{E7601D83-D0A6-4227-AD70-525FC04960DD}.Release|Mixed Platforms.Build.0 = Release|x86
 		{E7601D83-D0A6-4227-AD70-525FC04960DD}.Release|x86.ActiveCfg = Release|x86
 		{E7601D83-D0A6-4227-AD70-525FC04960DD}.Release|x86.Build.0 = Release|x86
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{88CDEA5D-23EF-4067-9B41-377FCE49531A}.Release|x86.ActiveCfg = Release|Any CPU
 		{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}.Debug|Any CPU.ActiveCfg = Debug
 		{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}.Debug|Mixed Platforms.ActiveCfg = Debug
 		{6CDD5B23-E456-4D77-BE95-C6844AD48BD3}.Debug|x86.ActiveCfg = Debug

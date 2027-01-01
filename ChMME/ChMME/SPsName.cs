@@ -29,6 +29,8 @@ namespace ChMME
         public const string Get_ProductionView = "usp_Get_ProductionView";
         public const string Del_Production = "usp_Del_Production";
         public const string Save_Production = "usp_Save_Production";
+        public const string Save_CostCalculation = "usp_Save_CostCalculation";
+        public const string Get_CostCalculation = "usp_Get_CostCalculation";
 
         /// <summary>
         /// SystemInstallation

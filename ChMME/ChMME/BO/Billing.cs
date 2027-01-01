@@ -7,26 +7,26 @@ namespace ChMME.BO
 {
     class Billing
     {
-        private int _pkBillingId;
+        private int _PkBillingId;
 
         public int PkBillingId
         {
-            get { return _pkBillingId; }
-            set { _pkBillingId = value; }
+            get { return _PkBillingId; }
+            set { _PkBillingId = value; }
         }
-        private string _BillCode;
+        private string _BillNumber;
 
-        public string BillCode
+        public string BillNumber
         {
-            get { return _BillCode; }
-            set { _BillCode = value; }
+            get { return _BillNumber; }
+            set { _BillNumber = value; }
         }
-        private string _InvoiceTo;
+        private string _PartyName;
 
-        public string InvoiceTo
+        public string PartyName
         {
-            get { return _InvoiceTo; }
-            set { _InvoiceTo = value; }
+            get { return _PartyName; }
+            set { _PartyName = value; }
         }
         private string _DesignName;
 
@@ -56,26 +56,12 @@ namespace ChMME.BO
             get { return _StitchQuantity; }
             set { _StitchQuantity = value; }
         }
-        private decimal _FabricLength;
+        private double _FabricLength;
 
-        public decimal FabricLength
+        public double FabricLength
         {
             get { return _FabricLength; }
             set { _FabricLength = value; }
-        }
-        private decimal _CostPerXYZstitches;
-
-        public decimal CostPerXYZstitches
-        {
-            get { return _CostPerXYZstitches; }
-            set { _CostPerXYZstitches = value; }
-        }
-        private decimal _XYZ;
-
-        public decimal XYZ
-        {
-            get { return _XYZ; }
-            set { _XYZ = value; }
         }
         private DateTime _BillingDate;
 
@@ -84,15 +70,20 @@ namespace ChMME.BO
             get { return _BillingDate; }
             set { _BillingDate = value; }
         }
+        private double _CostPerThousandStitches;
 
-        private double _TotalAmount;
-
-        public double TotalAmount
+        public double CostPerThousandStitches
         {
-            get { return _TotalAmount; }
-            set { _TotalAmount = value; }
+            get { return _CostPerThousandStitches; }
+            set { _CostPerThousandStitches = value; }
         }
+        private double _CostPerYard;
 
+        public double CostPerYard
+        {
+            get { return _CostPerYard; }
+            set { _CostPerYard = value; }
+        }
         private double _CostPerRound;
 
         public double CostPerRound
@@ -100,13 +91,33 @@ namespace ChMME.BO
             get { return _CostPerRound; }
             set { _CostPerRound = value; }
         }
+        private double _TotalCost;
 
-        private double _CostPerYard;
-
-        public double CostPerYard
+        public double TotalCost
         {
-            get { return _CostPerYard; }
-            set { _CostPerYard = value; }
+            get { return _TotalCost; }
+            set { _TotalCost = value; }
+        }
+        private string _DesignNumber;
+
+        public string DesignNumber
+        {
+            get { return _DesignNumber; }
+            set { _DesignNumber = value; }
+        }
+        private double _TotalRounds;
+
+        public double TotalRounds
+        {
+            get { return _TotalRounds; }
+            set { _TotalRounds = value; }
+        }
+        private string _FabricName;
+
+        public string FabricName
+        {
+            get { return _FabricName; }
+            set { _FabricName = value; }
         }
     }
 }

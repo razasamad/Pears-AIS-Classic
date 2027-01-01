@@ -8,7 +8,7 @@ namespace ChMME
     {
         public static DateTime LastLoginDate;
         public static bool IsLogin = false;
-        public enum Windows { None = -1, Employee = 0, Production, Billing, ProductionReport, BillingReport, ExpenseReport };
+        public enum Windows { None = -1, Employee = 0, Production, Billing, ProductionReport, BillingReport, ExpenseReport, CostCalculation };
         private static Dictionary<Windows, Form> _openWindows = new Dictionary<Windows, Form>();
 
         public static void OpenForm(Form childForm, Windows windowName, Form parentForm)

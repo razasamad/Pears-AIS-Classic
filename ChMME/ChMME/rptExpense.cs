@@ -38,7 +38,7 @@ namespace ChMME
         }
 
         private void tsbtnSearch_Click(object sender, EventArgs e)
-        {
+        {/*
             // get employee
             if (tscboExpense.SelectedIndex >= 2)
             {
@@ -50,7 +50,7 @@ namespace ChMME
                 ExpenseBindingSource.DataSource = ReportSource();
             }
 
-            rptvExpense.RefreshReport();
+            rptvExpense.RefreshReport();*/
         }
 
         private List<Expense> ReportSource(bool GetEmployeeSalaryOnly = false)

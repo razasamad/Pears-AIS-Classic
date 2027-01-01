@@ -44,6 +44,7 @@
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.miCostCalculation = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
             this.SuspendLayout();
@@ -51,6 +52,7 @@
             // menuStrip
             // 
             this.menuStrip.BackColor = System.Drawing.Color.White;
+            this.menuStrip.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuEmployee,
             this.mnuProduction,
@@ -58,7 +60,8 @@
             this.mnuReports});
             this.menuStrip.Location = new System.Drawing.Point(0, 0);
             this.menuStrip.Name = "menuStrip";
-            this.menuStrip.Size = new System.Drawing.Size(1008, 24);
+            this.menuStrip.Padding = new System.Windows.Forms.Padding(8, 2, 0, 2);
+            this.menuStrip.Size = new System.Drawing.Size(1344, 25);
             this.menuStrip.TabIndex = 0;
             this.menuStrip.Text = "MenuStrip";
             // 
@@ -68,29 +71,30 @@
             this.miEmployee});
             this.mnuEmployee.Image = global::ChMME.Properties.Resources.employee;
             this.mnuEmployee.Name = "mnuEmployee";
-            this.mnuEmployee.Size = new System.Drawing.Size(87, 20);
+            this.mnuEmployee.Size = new System.Drawing.Size(93, 21);
             this.mnuEmployee.Text = "&Employee";
             // 
             // miEmployee
             // 
             this.miEmployee.Name = "miEmployee";
-            this.miEmployee.Size = new System.Drawing.Size(179, 22);
+            this.miEmployee.Size = new System.Drawing.Size(189, 22);
             this.miEmployee.Text = "Employee Accounts";
             this.miEmployee.Click += new System.EventHandler(this.miEmployee_Click);
             // 
             // mnuProduction
             // 
             this.mnuProduction.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.miProduction});
+            this.miProduction,
+            this.miCostCalculation});
             this.mnuProduction.Image = global::ChMME.Properties.Resources.product;
             this.mnuProduction.Name = "mnuProduction";
-            this.mnuProduction.Size = new System.Drawing.Size(94, 20);
+            this.mnuProduction.Size = new System.Drawing.Size(99, 21);
             this.mnuProduction.Text = "&Production";
             // 
             // miProduction
             // 
             this.miProduction.Name = "miProduction";
-            this.miProduction.Size = new System.Drawing.Size(186, 22);
+            this.miProduction.Size = new System.Drawing.Size(195, 22);
             this.miProduction.Text = "Production Accounts";
             this.miProduction.Click += new System.EventHandler(this.miProduction_Click);
             // 
@@ -100,13 +104,13 @@
             this.miBilling});
             this.mnuBilling.Image = global::ChMME.Properties.Resources.bill;
             this.mnuBilling.Name = "mnuBilling";
-            this.mnuBilling.Size = new System.Drawing.Size(68, 20);
+            this.mnuBilling.Size = new System.Drawing.Size(70, 21);
             this.mnuBilling.Text = "&Billing";
             // 
             // miBilling
             // 
             this.miBilling.Name = "miBilling";
-            this.miBilling.Size = new System.Drawing.Size(160, 22);
+            this.miBilling.Size = new System.Drawing.Size(166, 22);
             this.miBilling.Text = "Billing Accounts";
             this.miBilling.Click += new System.EventHandler(this.miBilling_Click);
             // 
@@ -118,27 +122,27 @@
             this.miExpenseRpt});
             this.mnuReports.Image = global::ChMME.Properties.Resources.reports;
             this.mnuReports.Name = "mnuReports";
-            this.mnuReports.Size = new System.Drawing.Size(75, 20);
+            this.mnuReports.Size = new System.Drawing.Size(82, 21);
             this.mnuReports.Text = "&Reports";
             // 
             // miBillingRpt
             // 
             this.miBillingRpt.Name = "miBillingRpt";
-            this.miBillingRpt.Size = new System.Drawing.Size(171, 22);
+            this.miBillingRpt.Size = new System.Drawing.Size(183, 22);
             this.miBillingRpt.Text = "&Billing Report";
             this.miBillingRpt.Click += new System.EventHandler(this.miBillingRpt_Click);
             // 
             // miProductionRpt
             // 
             this.miProductionRpt.Name = "miProductionRpt";
-            this.miProductionRpt.Size = new System.Drawing.Size(171, 22);
+            this.miProductionRpt.Size = new System.Drawing.Size(183, 22);
             this.miProductionRpt.Text = "&Production Report";
             this.miProductionRpt.Click += new System.EventHandler(this.miProductionRpt_Click);
             // 
             // miExpenseRpt
             // 
             this.miExpenseRpt.Name = "miExpenseRpt";
-            this.miExpenseRpt.Size = new System.Drawing.Size(171, 22);
+            this.miExpenseRpt.Size = new System.Drawing.Size(183, 22);
             this.miExpenseRpt.Text = "&Expense Report";
             this.miExpenseRpt.Click += new System.EventHandler(this.miExpenseRpt_Click);
             // 
@@ -146,9 +150,10 @@
             // 
             this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripStatusLabel});
-            this.statusStrip.Location = new System.Drawing.Point(0, 708);
+            this.statusStrip.Location = new System.Drawing.Point(0, 728);
             this.statusStrip.Name = "statusStrip";
-            this.statusStrip.Size = new System.Drawing.Size(1008, 22);
+            this.statusStrip.Padding = new System.Windows.Forms.Padding(1, 0, 19, 0);
+            this.statusStrip.Size = new System.Drawing.Size(1344, 22);
             this.statusStrip.TabIndex = 2;
             this.statusStrip.Text = "StatusStrip";
             // 
@@ -158,19 +163,28 @@
             this.toolStripStatusLabel.Size = new System.Drawing.Size(39, 17);
             this.toolStripStatusLabel.Text = "Status";
             // 
+            // miCostCalculation
+            // 
+            this.miCostCalculation.Name = "miCostCalculation";
+            this.miCostCalculation.Size = new System.Drawing.Size(195, 22);
+            this.miCostCalculation.Text = "Cost Calculation";
+            this.miCostCalculation.Click += new System.EventHandler(this.miCostCalculation_Click);
+            // 
             // mdiMain
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.BackgroundImage = global::ChMME.Properties.Resources.chMME_Bg;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.ClientSize = new System.Drawing.Size(1008, 730);
+            this.ClientSize = new System.Drawing.Size(1344, 750);
             this.Controls.Add(this.statusStrip);
             this.Controls.Add(this.menuStrip);
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuStrip;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MaximizeBox = false;
             this.Name = "mdiMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -201,6 +215,7 @@
         private System.Windows.Forms.ToolStripMenuItem miBillingRpt;
         private System.Windows.Forms.ToolStripMenuItem miProductionRpt;
         private System.Windows.Forms.ToolStripMenuItem miExpenseRpt;
+        private System.Windows.Forms.ToolStripMenuItem miCostCalculation;
     }
 }
 

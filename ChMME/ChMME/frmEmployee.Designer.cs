@@ -36,17 +36,11 @@
             System.Windows.Forms.Label employeeNameLabel;
             System.Windows.Forms.Label joiningDateLabel;
             System.Windows.Forms.Label nICLabel;
-            System.Windows.Forms.Label isHelperLabel;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmEmployee));
             this.panel1 = new System.Windows.Forms.Panel();
-            this.ucPanel = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.rbtnYes = new System.Windows.Forms.RadioButton();
-            this.employeeBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.rbtnNo = new System.Windows.Forms.RadioButton();
+            this.designationComboBox = new System.Windows.Forms.ComboBox();
             this.addressTextBox = new System.Windows.Forms.TextBox();
             this.contactTextBox = new System.Windows.Forms.TextBox();
-            this.designationTextBox = new System.Windows.Forms.TextBox();
             this.employeeCodeTextBox = new System.Windows.Forms.TextBox();
             this.employeeNameTextBox = new System.Windows.Forms.TextBox();
             this.joiningDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
@@ -61,11 +55,10 @@
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
             this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
             this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
-            this.employeeCodeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.employeeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.joiningDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.addressDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IsHelper = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.employeeBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             addressLabel = new System.Windows.Forms.Label();
             contactLabel = new System.Windows.Forms.Label();
             designationLabel = new System.Windows.Forms.Label();
@@ -73,226 +66,199 @@
             employeeNameLabel = new System.Windows.Forms.Label();
             joiningDateLabel = new System.Windows.Forms.Label();
             nICLabel = new System.Windows.Forms.Label();
-            isHelperLabel = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
-            this.ucPanel.SuspendLayout();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.employeeBindingSource)).BeginInit();
             this.gbSearchResult.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).BeginInit();
             this.tsStandardBar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.employeeBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // addressLabel
             // 
+            addressLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             addressLabel.AutoSize = true;
-            addressLabel.Location = new System.Drawing.Point(367, 93);
+            addressLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            addressLabel.Location = new System.Drawing.Point(561, 131);
             addressLabel.Name = "addressLabel";
-            addressLabel.Size = new System.Drawing.Size(48, 13);
-            addressLabel.TabIndex = 17;
+            addressLabel.Size = new System.Drawing.Size(62, 16);
+            addressLabel.TabIndex = 22;
             addressLabel.Text = "Address:";
             // 
             // contactLabel
             // 
+            contactLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             contactLabel.AutoSize = true;
-            contactLabel.Location = new System.Drawing.Point(45, 93);
+            contactLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            contactLabel.Location = new System.Drawing.Point(223, 131);
             contactLabel.Name = "contactLabel";
-            contactLabel.Size = new System.Drawing.Size(47, 13);
-            contactLabel.TabIndex = 19;
+            contactLabel.Size = new System.Drawing.Size(56, 16);
+            contactLabel.TabIndex = 23;
             contactLabel.Text = "Contact:";
             // 
             // designationLabel
             // 
+            designationLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             designationLabel.AutoSize = true;
-            designationLabel.Location = new System.Drawing.Point(349, 36);
+            designationLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            designationLabel.Location = new System.Drawing.Point(540, 55);
             designationLabel.Name = "designationLabel";
-            designationLabel.Size = new System.Drawing.Size(66, 13);
-            designationLabel.TabIndex = 21;
+            designationLabel.Size = new System.Drawing.Size(83, 16);
+            designationLabel.TabIndex = 24;
             designationLabel.Text = "Designation:";
             // 
             // employeeCodeLabel
             // 
+            employeeCodeLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             employeeCodeLabel.AutoSize = true;
-            employeeCodeLabel.Location = new System.Drawing.Point(8, 7);
+            employeeCodeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            employeeCodeLabel.Location = new System.Drawing.Point(170, 17);
             employeeCodeLabel.Name = "employeeCodeLabel";
-            employeeCodeLabel.Size = new System.Drawing.Size(84, 13);
-            employeeCodeLabel.TabIndex = 23;
+            employeeCodeLabel.Size = new System.Drawing.Size(109, 16);
+            employeeCodeLabel.TabIndex = 25;
             employeeCodeLabel.Text = "Employee Code:";
             // 
             // employeeNameLabel
             // 
+            employeeNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             employeeNameLabel.AutoSize = true;
-            employeeNameLabel.Location = new System.Drawing.Point(5, 35);
+            employeeNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            employeeNameLabel.Location = new System.Drawing.Point(166, 55);
             employeeNameLabel.Name = "employeeNameLabel";
-            employeeNameLabel.Size = new System.Drawing.Size(87, 13);
-            employeeNameLabel.TabIndex = 25;
+            employeeNameLabel.Size = new System.Drawing.Size(113, 16);
+            employeeNameLabel.TabIndex = 26;
             employeeNameLabel.Text = "Employee Name:";
             // 
             // joiningDateLabel
             // 
+            joiningDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             joiningDateLabel.AutoSize = true;
-            joiningDateLabel.Location = new System.Drawing.Point(23, 63);
+            joiningDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            joiningDateLabel.Location = new System.Drawing.Point(193, 93);
             joiningDateLabel.Name = "joiningDateLabel";
-            joiningDateLabel.Size = new System.Drawing.Size(69, 13);
+            joiningDateLabel.Size = new System.Drawing.Size(86, 16);
             joiningDateLabel.TabIndex = 27;
             joiningDateLabel.Text = "Joining Date:";
             // 
             // nICLabel
             // 
+            nICLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             nICLabel.AutoSize = true;
-            nICLabel.Location = new System.Drawing.Point(387, 64);
+            nICLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            nICLabel.Location = new System.Drawing.Point(590, 93);
             nICLabel.Name = "nICLabel";
-            nICLabel.Size = new System.Drawing.Size(28, 13);
-            nICLabel.TabIndex = 29;
+            nICLabel.Size = new System.Drawing.Size(33, 16);
+            nICLabel.TabIndex = 28;
             nICLabel.Text = "NIC:";
-            // 
-            // isHelperLabel
-            // 
-            isHelperLabel.AutoSize = true;
-            isHelperLabel.Location = new System.Drawing.Point(374, 7);
-            isHelperLabel.Name = "isHelperLabel";
-            isHelperLabel.Size = new System.Drawing.Size(41, 13);
-            isHelperLabel.TabIndex = 25;
-            isHelperLabel.Text = "Helper:";
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.Transparent;
-            this.panel1.Controls.Add(this.ucPanel);
+            this.panel1.Controls.Add(this.designationComboBox);
+            this.panel1.Controls.Add(addressLabel);
+            this.panel1.Controls.Add(contactLabel);
+            this.panel1.Controls.Add(designationLabel);
+            this.panel1.Controls.Add(employeeCodeLabel);
+            this.panel1.Controls.Add(employeeNameLabel);
+            this.panel1.Controls.Add(joiningDateLabel);
+            this.panel1.Controls.Add(nICLabel);
+            this.panel1.Controls.Add(this.addressTextBox);
+            this.panel1.Controls.Add(this.contactTextBox);
+            this.panel1.Controls.Add(this.employeeCodeTextBox);
+            this.panel1.Controls.Add(this.employeeNameTextBox);
+            this.panel1.Controls.Add(this.joiningDateDateTimePicker);
+            this.panel1.Controls.Add(this.nICTextBox);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 44);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(784, 123);
+            this.panel1.Size = new System.Drawing.Size(1008, 161);
             this.panel1.TabIndex = 45;
             // 
-            // ucPanel
+            // designationComboBox
             // 
-            this.ucPanel.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.ucPanel.Controls.Add(this.panel2);
-            this.ucPanel.Controls.Add(addressLabel);
-            this.ucPanel.Controls.Add(this.addressTextBox);
-            this.ucPanel.Controls.Add(contactLabel);
-            this.ucPanel.Controls.Add(this.contactTextBox);
-            this.ucPanel.Controls.Add(designationLabel);
-            this.ucPanel.Controls.Add(this.designationTextBox);
-            this.ucPanel.Controls.Add(employeeCodeLabel);
-            this.ucPanel.Controls.Add(this.employeeCodeTextBox);
-            this.ucPanel.Controls.Add(isHelperLabel);
-            this.ucPanel.Controls.Add(employeeNameLabel);
-            this.ucPanel.Controls.Add(this.employeeNameTextBox);
-            this.ucPanel.Controls.Add(joiningDateLabel);
-            this.ucPanel.Controls.Add(this.joiningDateDateTimePicker);
-            this.ucPanel.Controls.Add(nICLabel);
-            this.ucPanel.Controls.Add(this.nICTextBox);
-            this.ucPanel.Location = new System.Drawing.Point(76, 4);
-            this.ucPanel.Name = "ucPanel";
-            this.ucPanel.Size = new System.Drawing.Size(633, 115);
-            this.ucPanel.TabIndex = 23;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.rbtnYes);
-            this.panel2.Controls.Add(this.rbtnNo);
-            this.panel2.Location = new System.Drawing.Point(421, 3);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(200, 20);
-            this.panel2.TabIndex = 36;
-            // 
-            // rbtnYes
-            // 
-            this.rbtnYes.AutoSize = true;
-            this.rbtnYes.DataBindings.Add(new System.Windows.Forms.Binding("Checked", this.employeeBindingSource, "IsHelper", true));
-            this.rbtnYes.Location = new System.Drawing.Point(48, 2);
-            this.rbtnYes.Name = "rbtnYes";
-            this.rbtnYes.Size = new System.Drawing.Size(43, 17);
-            this.rbtnYes.TabIndex = 0;
-            this.rbtnYes.Text = "Yes";
-            this.rbtnYes.UseVisualStyleBackColor = true;
-            // 
-            // employeeBindingSource
-            // 
-            this.employeeBindingSource.DataSource = typeof(ChMME.BO.Employee);
-            // 
-            // rbtnNo
-            // 
-            this.rbtnNo.AutoSize = true;
-            this.rbtnNo.Location = new System.Drawing.Point(3, 2);
-            this.rbtnNo.Name = "rbtnNo";
-            this.rbtnNo.Size = new System.Drawing.Size(39, 17);
-            this.rbtnNo.TabIndex = 0;
-            this.rbtnNo.Text = "No";
-            this.rbtnNo.UseVisualStyleBackColor = true;
+            this.designationComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.designationComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.employeeBindingSource, "Designation", true));
+            this.designationComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.designationComboBox.FormattingEnabled = true;
+            this.designationComboBox.Items.AddRange(new object[] {
+            "Operator",
+            "Helper",
+            "Manager",
+            "Others"});
+            this.designationComboBox.Location = new System.Drawing.Point(623, 51);
+            this.designationComboBox.Name = "designationComboBox";
+            this.designationComboBox.Size = new System.Drawing.Size(200, 24);
+            this.designationComboBox.TabIndex = 29;
             // 
             // addressTextBox
             // 
+            this.addressTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.addressTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "Address", true));
-            this.addressTextBox.Location = new System.Drawing.Point(421, 89);
-            this.addressTextBox.MaxLength = 250;
+            this.addressTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.addressTextBox.Location = new System.Drawing.Point(623, 128);
             this.addressTextBox.Name = "addressTextBox";
-            this.addressTextBox.Size = new System.Drawing.Size(200, 20);
-            this.addressTextBox.TabIndex = 35;
+            this.addressTextBox.Size = new System.Drawing.Size(200, 22);
+            this.addressTextBox.TabIndex = 15;
             // 
             // contactTextBox
             // 
+            this.contactTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.contactTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "Contact", true));
-            this.contactTextBox.Location = new System.Drawing.Point(98, 89);
-            this.contactTextBox.MaxLength = 11;
+            this.contactTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.contactTextBox.Location = new System.Drawing.Point(279, 128);
             this.contactTextBox.Name = "contactTextBox";
-            this.contactTextBox.Size = new System.Drawing.Size(200, 20);
-            this.contactTextBox.TabIndex = 30;
-            // 
-            // designationTextBox
-            // 
-            this.designationTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "Designation", true));
-            this.designationTextBox.Location = new System.Drawing.Point(421, 32);
-            this.designationTextBox.MaxLength = 50;
-            this.designationTextBox.Name = "designationTextBox";
-            this.designationTextBox.Size = new System.Drawing.Size(200, 20);
-            this.designationTextBox.TabIndex = 15;
+            this.contactTextBox.Size = new System.Drawing.Size(200, 22);
+            this.contactTextBox.TabIndex = 16;
             // 
             // employeeCodeTextBox
             // 
+            this.employeeCodeTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.employeeCodeTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "EmployeeCode", true));
-            this.employeeCodeTextBox.Location = new System.Drawing.Point(98, 3);
-            this.employeeCodeTextBox.MaxLength = 8;
+            this.employeeCodeTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.employeeCodeTextBox.Location = new System.Drawing.Point(279, 14);
             this.employeeCodeTextBox.Name = "employeeCodeTextBox";
-            this.employeeCodeTextBox.Size = new System.Drawing.Size(200, 20);
-            this.employeeCodeTextBox.TabIndex = 5;
+            this.employeeCodeTextBox.Size = new System.Drawing.Size(200, 22);
+            this.employeeCodeTextBox.TabIndex = 18;
             // 
             // employeeNameTextBox
             // 
+            this.employeeNameTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.employeeNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "EmployeeName", true));
-            this.employeeNameTextBox.Location = new System.Drawing.Point(98, 31);
-            this.employeeNameTextBox.MaxLength = 50;
+            this.employeeNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.employeeNameTextBox.Location = new System.Drawing.Point(279, 52);
             this.employeeNameTextBox.Name = "employeeNameTextBox";
-            this.employeeNameTextBox.Size = new System.Drawing.Size(200, 20);
-            this.employeeNameTextBox.TabIndex = 10;
+            this.employeeNameTextBox.Size = new System.Drawing.Size(200, 22);
+            this.employeeNameTextBox.TabIndex = 19;
             // 
             // joiningDateDateTimePicker
             // 
-            this.joiningDateDateTimePicker.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "JoiningDate", true));
-            this.joiningDateDateTimePicker.Location = new System.Drawing.Point(98, 59);
+            this.joiningDateDateTimePicker.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.joiningDateDateTimePicker.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.employeeBindingSource, "JoiningDate", true));
+            this.joiningDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.joiningDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.joiningDateDateTimePicker.Location = new System.Drawing.Point(279, 90);
             this.joiningDateDateTimePicker.Name = "joiningDateDateTimePicker";
-            this.joiningDateDateTimePicker.Size = new System.Drawing.Size(200, 20);
+            this.joiningDateDateTimePicker.Size = new System.Drawing.Size(200, 22);
             this.joiningDateDateTimePicker.TabIndex = 20;
             // 
             // nICTextBox
             // 
+            this.nICTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.nICTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "NIC", true));
-            this.nICTextBox.Location = new System.Drawing.Point(421, 60);
-            this.nICTextBox.MaxLength = 13;
+            this.nICTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nICTextBox.Location = new System.Drawing.Point(623, 90);
             this.nICTextBox.Name = "nICTextBox";
-            this.nICTextBox.Size = new System.Drawing.Size(200, 20);
-            this.nICTextBox.TabIndex = 25;
+            this.nICTextBox.Size = new System.Drawing.Size(200, 22);
+            this.nICTextBox.TabIndex = 21;
             // 
             // gbSearchResult
             // 
             this.gbSearchResult.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.gbSearchResult.BackColor = System.Drawing.Color.Transparent;
             this.gbSearchResult.Controls.Add(this.grdSearch);
-            this.gbSearchResult.Location = new System.Drawing.Point(0, 173);
+            this.gbSearchResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.gbSearchResult.Location = new System.Drawing.Point(12, 211);
             this.gbSearchResult.Name = "gbSearchResult";
-            this.gbSearchResult.Size = new System.Drawing.Size(784, 384);
+            this.gbSearchResult.Size = new System.Drawing.Size(984, 479);
             this.gbSearchResult.TabIndex = 46;
             this.gbSearchResult.TabStop = false;
             this.gbSearchResult.Text = "Search Result";
@@ -308,19 +274,17 @@
             this.grdSearch.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.grdSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.grdSearch.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.employeeCodeDataGridViewTextBoxColumn,
-            this.employeeNameDataGridViewTextBoxColumn,
-            this.joiningDateDataGridViewTextBoxColumn,
-            this.addressDataGridViewTextBoxColumn,
-            this.IsHelper});
+            this.dataGridViewTextBoxColumn2,
+            this.dataGridViewTextBoxColumn1,
+            this.dataGridViewTextBoxColumn3});
             this.grdSearch.DataSource = this.employeeBindingSource;
             this.grdSearch.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grdSearch.Location = new System.Drawing.Point(3, 16);
+            this.grdSearch.Location = new System.Drawing.Point(3, 18);
             this.grdSearch.MultiSelect = false;
             this.grdSearch.Name = "grdSearch";
             this.grdSearch.ReadOnly = true;
             this.grdSearch.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.grdSearch.Size = new System.Drawing.Size(778, 365);
+            this.grdSearch.Size = new System.Drawing.Size(978, 458);
             this.grdSearch.TabIndex = 0;
             this.grdSearch.CellMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.grdSearch_CellMouseClick);
             // 
@@ -340,7 +304,7 @@
             this.tsbtnClear});
             this.tsStandardBar.Location = new System.Drawing.Point(0, 0);
             this.tsStandardBar.Name = "tsStandardBar";
-            this.tsStandardBar.Size = new System.Drawing.Size(784, 44);
+            this.tsStandardBar.Size = new System.Drawing.Size(1008, 44);
             this.tsStandardBar.TabIndex = 47;
             // 
             // tsbtnAdd
@@ -412,48 +376,37 @@
             this.tsbtnClear.Text = "&Clear";
             this.tsbtnClear.Click += new System.EventHandler(this.tsbtnClear_Click);
             // 
-            // employeeCodeDataGridViewTextBoxColumn
+            // employeeBindingSource
             // 
-            this.employeeCodeDataGridViewTextBoxColumn.DataPropertyName = "EmployeeCode";
-            this.employeeCodeDataGridViewTextBoxColumn.HeaderText = "EmployeeCode";
-            this.employeeCodeDataGridViewTextBoxColumn.Name = "employeeCodeDataGridViewTextBoxColumn";
-            this.employeeCodeDataGridViewTextBoxColumn.ReadOnly = true;
+            this.employeeBindingSource.DataSource = typeof(ChMME.BO.Employee);
             // 
-            // employeeNameDataGridViewTextBoxColumn
+            // dataGridViewTextBoxColumn2
             // 
-            this.employeeNameDataGridViewTextBoxColumn.DataPropertyName = "EmployeeName";
-            this.employeeNameDataGridViewTextBoxColumn.HeaderText = "EmployeeName";
-            this.employeeNameDataGridViewTextBoxColumn.Name = "employeeNameDataGridViewTextBoxColumn";
-            this.employeeNameDataGridViewTextBoxColumn.ReadOnly = true;
+            this.dataGridViewTextBoxColumn2.DataPropertyName = "EmployeeCode";
+            this.dataGridViewTextBoxColumn2.HeaderText = "EmployeeCode";
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            this.dataGridViewTextBoxColumn2.ReadOnly = true;
             // 
-            // joiningDateDataGridViewTextBoxColumn
+            // dataGridViewTextBoxColumn1
             // 
-            this.joiningDateDataGridViewTextBoxColumn.DataPropertyName = "JoiningDate";
-            this.joiningDateDataGridViewTextBoxColumn.HeaderText = "JoiningDate";
-            this.joiningDateDataGridViewTextBoxColumn.Name = "joiningDateDataGridViewTextBoxColumn";
-            this.joiningDateDataGridViewTextBoxColumn.ReadOnly = true;
+            this.dataGridViewTextBoxColumn1.DataPropertyName = "EmployeeName";
+            this.dataGridViewTextBoxColumn1.HeaderText = "EmployeeName";
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            this.dataGridViewTextBoxColumn1.ReadOnly = true;
             // 
-            // addressDataGridViewTextBoxColumn
+            // dataGridViewTextBoxColumn3
             // 
-            this.addressDataGridViewTextBoxColumn.DataPropertyName = "Address";
-            this.addressDataGridViewTextBoxColumn.HeaderText = "Address";
-            this.addressDataGridViewTextBoxColumn.Name = "addressDataGridViewTextBoxColumn";
-            this.addressDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // IsHelper
-            // 
-            this.IsHelper.DataPropertyName = "IsHelper";
-            this.IsHelper.HeaderText = "IsHelper";
-            this.IsHelper.Name = "IsHelper";
-            this.IsHelper.ReadOnly = true;
-            this.IsHelper.Visible = false;
+            this.dataGridViewTextBoxColumn3.DataPropertyName = "JoiningDate";
+            this.dataGridViewTextBoxColumn3.HeaderText = "JoiningDate";
+            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            this.dataGridViewTextBoxColumn3.ReadOnly = true;
             // 
             // frmEmployee
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(784, 562);
+            this.ClientSize = new System.Drawing.Size(1008, 702);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.gbSearchResult);
             this.Controls.Add(this.tsStandardBar);
@@ -464,15 +417,12 @@
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmEmployee_FormClosing);
             this.Load += new System.EventHandler(this.frmEmployee_Load);
             this.panel1.ResumeLayout(false);
-            this.ucPanel.ResumeLayout(false);
-            this.ucPanel.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.employeeBindingSource)).EndInit();
+            this.panel1.PerformLayout();
             this.gbSearchResult.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).EndInit();
             this.tsStandardBar.ResumeLayout(false);
             this.tsStandardBar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.employeeBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -481,14 +431,6 @@
         #endregion
 
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel ucPanel;
-        private System.Windows.Forms.TextBox addressTextBox;
-        private System.Windows.Forms.TextBox contactTextBox;
-        private System.Windows.Forms.TextBox designationTextBox;
-        private System.Windows.Forms.TextBox employeeCodeTextBox;
-        private System.Windows.Forms.TextBox employeeNameTextBox;
-        private System.Windows.Forms.DateTimePicker joiningDateDateTimePicker;
-        private System.Windows.Forms.TextBox nICTextBox;
         private System.Windows.Forms.GroupBox gbSearchResult;
         private System.Windows.Forms.ToolStrip tsStandardBar;
         private System.Windows.Forms.ToolStripButton tsbtnAdd;
@@ -498,16 +440,22 @@
         private System.Windows.Forms.ToolStripButton tsbtnSearch;
         private System.Windows.Forms.ToolStripLabel tslblFormName;
         private System.Windows.Forms.DataGridView grdSearch;
-        private System.Windows.Forms.BindingSource employeeBindingSource;
         private System.Windows.Forms.ToolStripButton tsbtnClear;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.RadioButton rbtnYes;
-        private System.Windows.Forms.RadioButton rbtnNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn employeeCodeDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn employeeNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn joiningDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn addressDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn IsHelper;
+        private System.Windows.Forms.BindingSource employeeBindingSource;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private System.Windows.Forms.TextBox addressTextBox;
+        private System.Windows.Forms.TextBox contactTextBox;
+        private System.Windows.Forms.TextBox employeeCodeTextBox;
+        private System.Windows.Forms.TextBox employeeNameTextBox;
+        private System.Windows.Forms.DateTimePicker joiningDateDateTimePicker;
+        private System.Windows.Forms.TextBox nICTextBox;
+        private System.Windows.Forms.ComboBox designationComboBox;
 
 
 

@@ -14,6 +14,18 @@ namespace ChMME
             InitializeComponent();
         }
 
+        private void FillCombo()
+        {
+            string[] items = { "Operator", "Helper", "Manager", "Others" };
+            ComboboxItem cbitem = new ComboboxItem();
+
+            foreach (var item in items)
+            {
+                cbitem.Value = cbitem.Text = item;
+                designationComboBox.Items.Add(cbitem);
+            }
+        }
+
         private void frmEmployee_Load(object sender, EventArgs e)
         {
             ClearFields(true);
@@ -21,6 +33,8 @@ namespace ChMME
             SetButtonsEnable(add: true, search: true);
             WindowState = FormWindowState.Maximized;
             grdSearch.DataSource = employeeBindingSource;
+
+            designationComboBox.SelectedIndex = 0;
         }
 
         private void tsbtnAdd_Click(object sender, EventArgs e)
@@ -72,15 +86,14 @@ namespace ChMME
                         employeeBindingSource.Position = grdSearch.SelectedRows[0].Index;
                         DataRowView row = (DataRowView)employeeBindingSource.Current;
 
-                        emp.PkEmployeeId = int.Parse(row["PkEmployeeId"].ToString());
+                        emp.PkEmployeeId = Convert.ToInt32(row["PkEmployeeId"]);
                         emp.Contact = row["Contact"].ToString();
-                        emp.Designation = row["Designation"].ToString();
+                        emp.Designation = designationComboBox.SelectedText;
                         emp.Address = row["Address"].ToString();
                         emp.EmployeeCode = row["EmployeeCode"].ToString();
                         emp.EmployeeName = row["EmployeeName"].ToString();
                         emp.JoiningDate = DateTime.Parse(row["JoiningDate"].ToString());
                         emp.NIC = row["NIC"].ToString();
-                        emp.IsHelper = bool.Parse(row["IsHelper"].ToString());
 
                         if (EmployeeBusiness.SaveEmployee(emp))
                             MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
@@ -91,13 +104,12 @@ namespace ChMME
                         emp.PkEmployeeId = -1;
 
                         emp.Contact = contactTextBox.Text;
-                        emp.Designation = designationTextBox.Text;
+                        emp.Designation = designationComboBox.SelectedText;
                         emp.Address = addressTextBox.Text;
                         emp.EmployeeCode = employeeCodeTextBox.Text;
                         emp.EmployeeName = employeeNameTextBox.Text;
                         emp.JoiningDate = DateTime.Parse(joiningDateDateTimePicker.Text);
                         emp.NIC = nICTextBox.Text;
-                        emp.IsHelper = rbtnYes.Checked;
 
                         if (EmployeeBusiness.SaveEmployee(emp))
                             MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
@@ -119,7 +131,7 @@ namespace ChMME
 
             ClearFields();
             SetButtonsEnable(search: true, add: true, save: true, remove: true);
-            DataTable table = EmployeeBusiness.GetEmployees(employeeCodeTextBox.Text, employeeNameTextBox.Text);
+            DataTable table = EmployeeBusiness.GetEmployees(-1, employeeCodeTextBox.Text, employeeNameTextBox.Text);
 
             if (table.Rows.Count > 0)
             {
@@ -149,11 +161,8 @@ namespace ChMME
             if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
             {
                 employeeBindingSource.Position = grdSearch.SelectedRows[0].Index;
-
-                if ((bool)grdSearch.SelectedRows[0].Cells["IsHelper"].Value)
-                    rbtnYes.Checked = true;
-                else
-                    rbtnNo.Checked = true;
+                designationComboBox.SelectedIndex =
+                    designationComboBox.Items.IndexOf(((DataRowView)employeeBindingSource.Current)["Designation"]);
 
                 employeeCodeTextBox.DataBindings.DefaultDataSourceUpdateMode = DataSourceUpdateMode.OnPropertyChanged;
                 SetFieldsEnable(false, true, true, true, true, true, true);
@@ -184,8 +193,6 @@ namespace ChMME
         {
             bool isProperlyValidate = true;
 
-
-
             return isProperlyValidate;
         }
 
@@ -200,7 +207,7 @@ namespace ChMME
         private void SetFieldsEnable(bool code = true, bool designation = false, bool contact = false, bool address = false, bool joining = false, bool nic = false, bool grid = false)
         {
             employeeCodeTextBox.Enabled = code;
-            designationTextBox.Enabled = designation;
+            designationComboBox.Enabled = designation;
             contactTextBox.Enabled = contact;
             addressTextBox.Enabled = address;
             joiningDateDateTimePicker.Enabled = joining;
@@ -216,11 +223,12 @@ namespace ChMME
                 employeeNameTextBox.Text = string.Empty;
             }
 
-            designationTextBox.Text =
             contactTextBox.Text =
             addressTextBox.Text =
             joiningDateDateTimePicker.Text =
             nICTextBox.Text = string.Empty;
+
+            designationComboBox.SelectedIndex = 1;
         }
 
         private string GenerateCode()

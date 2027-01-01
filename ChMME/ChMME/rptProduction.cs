@@ -14,13 +14,13 @@ namespace ChMME
         }
 
         private void rptProduction_Load(object sender, EventArgs e)
-        {
+        {/*
             // TODO: This line of code loads data into the 'dsProduction.vwProduction' table. You can move, or remove it, as needed.
             this.vwProductionTableAdapter.Fill(this.dsProduction.vwProduction);
             WindowState = FormWindowState.Maximized;
             dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
             dtpkrToDate.Text = DateTime.Now.ToString();
-
+            */
             FillEmployees();
         }
 
@@ -61,15 +61,14 @@ namespace ChMME
                 helperName = tscboHelper.SelectedItem.ToString();
 
 
-            DataTable table = ProductionBusiness.GetProductionPrint(dtpkrFromDate.Value, dtpkrToDate.Value, operatorName, helperName,
-                                                                    tstxtPartyName.Text, tstxtDesign.Text, tstxtFabric.Text);
+            DataTable table = ProductionBusiness.GetProductionPrint(dtpkrFromDate.Value, dtpkrToDate.Value, operatorName, helperName, tstxtPartyName.Text);
 
             return new ReportDataSource("dsProduction", table);
         }
 
         private void FillEmployees()
         {
-            DataTable table = EmployeeBusiness.GetEmployees();
+            DataTable table = EmployeeBusiness.GetEmployees(-2);
 
             tscboOperator.Items.Add("All");
             tscboHelper.Items.Add("[None]");

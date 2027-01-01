@@ -52,6 +52,11 @@ namespace ChMME
         {
             MdiInformer.OpenForm(new rptExpense(), MdiInformer.Windows.ExpenseReport, this);
         }
+
+        private void miCostCalculation_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new frmCostCalculation(), MdiInformer.Windows.CostCalculation, this);
+        }
         #endregion
     }
 }

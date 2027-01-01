@@ -28,11 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptBilling));
-            this.vwBillingBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.dsBilling = new ChMME.dsBilling();
             this.tsbtnPrint = new System.Windows.Forms.ToolStripButton();
             this.tslblReport = new System.Windows.Forms.ToolStripLabel();
             this.tslblBar = new System.Windows.Forms.ToolStrip();
@@ -48,26 +45,8 @@
             this.dtpkrToDate = new System.Windows.Forms.DateTimePicker();
             this.dtpkrFromDate = new System.Windows.Forms.DateTimePicker();
             this.rptvBilling = new Microsoft.Reporting.WinForms.ReportViewer();
-            this.vwBillingTableAdapter = new ChMME.dsBillingTableAdapters.vwBillingTableAdapter();
-            this.dsProduction = new ChMME.dsProduction();
-            this.vwProductionBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.vwProductionTableAdapter = new ChMME.dsProductionTableAdapters.vwProductionTableAdapter();
-            ((System.ComponentModel.ISupportInitialize)(this.vwBillingBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsBilling)).BeginInit();
             this.tslblBar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dsProduction)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.vwProductionBindingSource)).BeginInit();
             this.SuspendLayout();
-            // 
-            // vwBillingBindingSource
-            // 
-            this.vwBillingBindingSource.DataMember = "vwBilling";
-            this.vwBillingBindingSource.DataSource = this.dsBilling;
-            // 
-            // dsBilling
-            // 
-            this.dsBilling.DataSetName = "dsBilling";
-            this.dsBilling.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // tsbtnPrint
             // 
@@ -197,7 +176,7 @@
             // 
             this.rptvBilling.Dock = System.Windows.Forms.DockStyle.Fill;
             reportDataSource1.Name = "dsBilling";
-            reportDataSource1.Value = this.vwBillingBindingSource;
+            reportDataSource1.Value = null;
             this.rptvBilling.LocalReport.DataSources.Add(reportDataSource1);
             this.rptvBilling.LocalReport.ReportEmbeddedResource = "ChMME.rptBilling.rdlc";
             this.rptvBilling.Location = new System.Drawing.Point(0, 44);
@@ -210,24 +189,6 @@
             this.rptvBilling.ShowStopButton = false;
             this.rptvBilling.Size = new System.Drawing.Size(961, 518);
             this.rptvBilling.TabIndex = 46;
-            // 
-            // vwBillingTableAdapter
-            // 
-            this.vwBillingTableAdapter.ClearBeforeFill = true;
-            // 
-            // dsProduction
-            // 
-            this.dsProduction.DataSetName = "dsProduction";
-            this.dsProduction.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // vwProductionBindingSource
-            // 
-            this.vwProductionBindingSource.DataMember = "vwProduction";
-            this.vwProductionBindingSource.DataSource = this.dsProduction;
-            // 
-            // vwProductionTableAdapter
-            // 
-            this.vwProductionTableAdapter.ClearBeforeFill = true;
             // 
             // rptBilling
             // 
@@ -246,12 +207,8 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.rptBilling_FormClosing);
             this.Load += new System.EventHandler(this.rptBilling_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.vwBillingBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsBilling)).EndInit();
             this.tslblBar.ResumeLayout(false);
             this.tslblBar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dsProduction)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.vwProductionBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -273,12 +230,11 @@
         private System.Windows.Forms.ToolStripButton tsbtnSearch;
         private System.Windows.Forms.ToolStripLabel tsbtnBillCode;
         private System.Windows.Forms.ToolStripTextBox tstxtBillCode;
-        private Microsoft.Reporting.WinForms.ReportViewer rptvBilling;
-        private System.Windows.Forms.BindingSource vwBillingBindingSource;
+        private Microsoft.Reporting.WinForms.ReportViewer rptvBilling;/*
         private dsBilling dsBilling;
         private dsBillingTableAdapters.vwBillingTableAdapter vwBillingTableAdapter;
         private System.Windows.Forms.BindingSource vwProductionBindingSource;
         private dsProduction dsProduction;
-        private dsProductionTableAdapters.vwProductionTableAdapter vwProductionTableAdapter;
+        private dsProductionTableAdapters.vwProductionTableAdapter vwProductionTableAdapter;*/
     }
 }

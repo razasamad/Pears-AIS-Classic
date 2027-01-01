@@ -28,11 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptProduction));
-            this.vwProductionBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.dsProduction = new ChMME.dsProduction();
             this.tstxtBillCode = new System.Windows.Forms.ToolStripTextBox();
             this.tslblBar = new System.Windows.Forms.ToolStrip();
             this.tslblReport = new System.Windows.Forms.ToolStripLabel();
@@ -54,24 +51,11 @@
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
             this.tsbtnPrint = new System.Windows.Forms.ToolStripButton();
             this.rptvProduction = new Microsoft.Reporting.WinForms.ReportViewer();
-            this.vwProductionTableAdapter = new ChMME.dsProductionTableAdapters.vwProductionTableAdapter();
             this.dtpkrFromDate = new System.Windows.Forms.DateTimePicker();
             this.dtpkrToDate = new System.Windows.Forms.DateTimePicker();
-            ((System.ComponentModel.ISupportInitialize)(this.vwProductionBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsProduction)).BeginInit();
             this.tslblBar.SuspendLayout();
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // vwProductionBindingSource
-            // 
-            this.vwProductionBindingSource.DataMember = "vwProduction";
-            this.vwProductionBindingSource.DataSource = this.dsProduction;
-            // 
-            // dsProduction
-            // 
-            this.dsProduction.DataSetName = "dsProduction";
-            this.dsProduction.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // tstxtBillCode
             // 
@@ -255,7 +239,7 @@
             // 
             this.rptvProduction.Dock = System.Windows.Forms.DockStyle.Fill;
             reportDataSource1.Name = "dsProduction";
-            reportDataSource1.Value = this.vwProductionBindingSource;
+            reportDataSource1.Value = null;
             this.rptvProduction.LocalReport.DataSources.Add(reportDataSource1);
             this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.Report1.rdlc";
             this.rptvProduction.Location = new System.Drawing.Point(0, 80);
@@ -268,10 +252,6 @@
             this.rptvProduction.ShowStopButton = false;
             this.rptvProduction.Size = new System.Drawing.Size(1255, 482);
             this.rptvProduction.TabIndex = 44;
-            // 
-            // vwProductionTableAdapter
-            // 
-            this.vwProductionTableAdapter.ClearBeforeFill = true;
             // 
             // dtpkrFromDate
             // 
@@ -308,8 +288,6 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.rptProduction_FormClosing);
             this.Load += new System.EventHandler(this.rptProduction_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.vwProductionBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsProduction)).EndInit();
             this.tslblBar.ResumeLayout(false);
             this.tslblBar.PerformLayout();
             this.toolStrip1.ResumeLayout(false);
@@ -342,9 +320,8 @@
         private System.Windows.Forms.ToolStripButton tsbtnSearch;
         private System.Windows.Forms.ToolStripButton tsbtnPrint;
         private Microsoft.Reporting.WinForms.ReportViewer rptvProduction;
-        private System.Windows.Forms.BindingSource vwProductionBindingSource;
-        private dsProduction dsProduction;
-        private dsProductionTableAdapters.vwProductionTableAdapter vwProductionTableAdapter;
+        //private dsProduction dsProduction;
+        //private dsProductionTableAdapters.vwProductionTableAdapter vwProductionTableAdapter;
         private System.Windows.Forms.DateTimePicker dtpkrFromDate;
         private System.Windows.Forms.DateTimePicker dtpkrToDate;
 

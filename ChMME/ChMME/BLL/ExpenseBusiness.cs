@@ -16,7 +16,7 @@ namespace ChMME.BLL
                 while (reader.Read())
                 {
                     // set first day of that month
-                    expenses.Add(new Expense() { Date = Convert.ToDateTime(reader["ExpenseMonth"]), AccountOf = reader["ExpenseName"].ToString(), Money = Convert.ToDecimal(reader["ExpenseAmount"]) });
+                    expenses.Add(new Expense() { Date = Convert.ToDateTime(reader["ExpenseMonth"]), AccountOf = reader["ExpenseName"].ToString(), Money = Convert.ToDouble(reader["ExpenseAmount"]) });
                 }
             }
 
@@ -31,7 +31,7 @@ namespace ChMME.BLL
             {
                 while (reader.Read())
                 {
-                    expenses.Add(new Expense() { Date = Convert.ToDateTime(reader["SalaryMonth"]), AccountOf = reader["EmployeeName"].ToString(), Money = Convert.ToDecimal(reader["SalaryAmount"]) });
+                    expenses.Add(new Expense() { Date = Convert.ToDateTime(reader["SalaryMonth"]), AccountOf = reader["EmployeeName"].ToString(), Money = Convert.ToDouble(reader["SalaryAmount"]) });
                 }
             }
 

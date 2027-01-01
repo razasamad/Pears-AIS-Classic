@@ -46,9 +46,7 @@
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
             this.tsbtnPrint = new System.Windows.Forms.ToolStripButton();
             this.rptvExpense = new Microsoft.Reporting.WinForms.ReportViewer();
-            this.ExpenseBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tslblBar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ExpenseBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // rptvBilling
@@ -184,7 +182,6 @@
             // 
             this.rptvExpense.Dock = System.Windows.Forms.DockStyle.Fill;
             reportDataSource2.Name = "dsExpense";
-            reportDataSource2.Value = this.ExpenseBindingSource;
             this.rptvExpense.LocalReport.DataSources.Add(reportDataSource2);
             this.rptvExpense.LocalReport.ReportEmbeddedResource = "ChMME.rptExpense.rdlc";
             this.rptvExpense.Location = new System.Drawing.Point(0, 44);
@@ -197,10 +194,6 @@
             this.rptvExpense.ShowStopButton = false;
             this.rptvExpense.Size = new System.Drawing.Size(961, 518);
             this.rptvExpense.TabIndex = 53;
-            // 
-            // ExpenseBindingSource
-            // 
-            this.ExpenseBindingSource.DataSource = typeof(ChMME.BO.Expense);
             // 
             // rptExpense
             // 
@@ -220,7 +213,6 @@
             this.Load += new System.EventHandler(this.rptExpense_Load);
             this.tslblBar.ResumeLayout(false);
             this.tslblBar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ExpenseBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -242,6 +234,5 @@
         private System.Windows.Forms.ToolStripButton tsbtnPrint;
         private System.Windows.Forms.ToolStripLabel toolStripLabel8;
         private Microsoft.Reporting.WinForms.ReportViewer rptvExpense;
-        private System.Windows.Forms.BindingSource ExpenseBindingSource;
     }
 }

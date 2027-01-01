@@ -9,8 +9,14 @@ namespace ChMME.BLL
         public static bool SaveEmployee(Employee e)
         {
             int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_Employee,
-                e.PkEmployeeId, e.EmployeeName.Trim(), e.EmployeeCode.Trim(), e.JoiningDate, e.NIC.Trim(), e.Contact.Trim(), e.Address.Trim(), e.Designation.Trim(),
-                e.IsHelper);
+        e.PkEmployeeId,
+        e.EmployeeName,
+        e.EmployeeCode,
+        e.JoiningDate,
+        e.NIC,
+        e.Contact,
+        e.Address,
+        e.Designation);
 
             return affectedRows > 0;
         }
@@ -22,7 +28,7 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static DataTable GetEmployees(string employeeCode = "", string employeeName = "", int employeeType = -1)
+        public static DataTable GetEmployees(int employeeType, string employeeCode = "", string employeeName = "")
         {
             DataTable table =
                 ChocosDb.ExecuteDataSet(SPsName.Get_Employee, employeeCode.Trim(), employeeName.Trim(), employeeType).Tables[0];

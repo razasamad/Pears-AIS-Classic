@@ -9,8 +9,22 @@ namespace ChMME.BLL
         public static bool SaveBilling(Billing b)
         {
             int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_Billing,
-                b.PkBillingId, b.BillCode.Trim(), b.InvoiceTo.Trim(), b.DesignName, b.DesignColor.Trim(), b.DesignDescription.Trim(),
-                b.StitchQuantity, b.FabricLength, b.CostPerXYZstitches, b.XYZ, b.BillingDate, b.CostPerYard, b.CostPerRound, b.TotalAmount);
+                b.PkBillingId,
+        b.BillNumber,
+        b.PartyName,
+        b.DesignName,
+        b.DesignColor,
+        b.DesignDescription,
+        b.StitchQuantity,
+        b.FabricLength,
+        b.CostPerThousandStitches,
+        b.BillingDate,
+        b.CostPerYard,
+        b.CostPerRound,
+        b.TotalCost,
+        b.FabricName,
+        b.DesignNumber,
+        b.TotalRounds);
 
             return affectedRows > 0;
         }
@@ -22,18 +36,18 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static DataTable GetBilling(string billCode = "", string invoiceTo = "")
+        public static DataTable GetBilling(string billNumber = "", string partyName = "")
         {
             DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_Billing, billCode.Trim(), invoiceTo.Trim()).Tables[0];
+                ChocosDb.ExecuteDataSet(SPsName.Get_Billing, billNumber.Trim(), partyName.Trim()).Tables[0];
 
             return table;
         }
 
-        public static DataTable GetBillingPrint(DateTime fromDate, DateTime toDate, string billCode = "", string invoiceTo = "")
+        public static DataTable GetBillingPrint(DateTime fromDate, DateTime toDate, string billNumber = "", string partyName = "")
         {
             DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_BillingView, billCode.Trim(), invoiceTo.Trim(), fromDate, toDate).Tables[0];
+                ChocosDb.ExecuteDataSet(SPsName.Get_BillingView, billNumber.Trim(), partyName.Trim(), fromDate, toDate).Tables[0];
 
             return table;
         }

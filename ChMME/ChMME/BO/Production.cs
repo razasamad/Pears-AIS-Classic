@@ -1,164 +1,126 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace ChMME.BO
 {
     class Production
     {
-        private long _pkProductionId;
-        private int _fkOperatorId;
-        private int _fkHelperId;
-        private DateTime _Date;
-        private bool _Shift;
-        private int _FkBillingId;
-        private string _DesignName;
-        private string _FabricName;
-        private string _ColorCode;
-        private string _Description;
-        private string _Zari;
-        private string _Sequence;
-        private int _NumberOfRounds;
-        private long _DesignStitch;
-        private long _PreviousStitch;
-        private long _CurrentStitch;
-        private long _TotalStitch;
-        private string _HeadOff;
-        private int _Suits;
-        private decimal _TotalYard;
-        private decimal _StitchYard;
-        private decimal _TotalAmount;
-
+        private long _PkProductionId;
         public long PkProductionId
         {
-            get { return _pkProductionId; }
-            set { _pkProductionId = value; }
+            get { return _PkProductionId; }
+            set { _PkProductionId = value; }
         }
+
+        private int _FkOperatorId;
         public int FkOperatorId
         {
-            get { return _fkOperatorId; }
-            set { _fkOperatorId = value; }
+            get { return _FkOperatorId; }
+            set { _FkOperatorId = value; }
         }
 
+        private int _FkHelperId;
         public int FkHelperId
         {
-            get { return _fkHelperId; }
-            set { _fkHelperId = value; }
+            get { return _FkHelperId; }
+            set { _FkHelperId = value; }
         }
 
-        public DateTime Date
+        private DateTime _ProductionDate;
+        public DateTime ProductionDate
         {
-            get { return _Date; }
-            set { _Date = value; }
+            get { return _ProductionDate; }
+            set { _ProductionDate = value; }
         }
 
+        private bool _Shift;
         public bool Shift
         {
             get { return _Shift; }
             set { _Shift = value; }
         }
 
+        private int _FkBillingId;
         public int FkBillingId
         {
             get { return _FkBillingId; }
             set { _FkBillingId = value; }
         }
 
-        public string DesignName
-        {
-            get { return _DesignName; }
-            set { _DesignName = value; }
-        }
-
-        public string FabricName
-        {
-            get { return _FabricName; }
-            set { _FabricName = value; }
-        }
-
+        private string _ColorCode;
         public string ColorCode
         {
             get { return _ColorCode; }
             set { _ColorCode = value; }
         }
 
-        public string Description
-        {
-            get { return _Description; }
-            set { _Description = value; }
-        }
-
+        private string _Zari;
         public string Zari
         {
             get { return _Zari; }
             set { _Zari = value; }
         }
 
+        private string _Sequence;
         public string Sequence
         {
             get { return _Sequence; }
             set { _Sequence = value; }
         }
 
-        public int NumberOfRounds
+        private double _NumberOfRounds;
+        public double NumberOfRounds
         {
             get { return _NumberOfRounds; }
             set { _NumberOfRounds = value; }
         }
 
-        public long DesignStitch
-        {
-            get { return _DesignStitch; }
-            set { _DesignStitch = value; }
-        }
-
-        public long PreviousStitch
-        {
-            get { return _PreviousStitch; }
-            set { _PreviousStitch = value; }
-        }
-
+        private long _CurrentStitch;
         public long CurrentStitch
         {
             get { return _CurrentStitch; }
             set { _CurrentStitch = value; }
         }
 
-        public long TotalStitch
-        {
-            get { return _TotalStitch; }
-            set { _TotalStitch = value; }
-        }
-
+        private string _HeadOff;
         public string HeadOff
         {
             get { return _HeadOff; }
             set { _HeadOff = value; }
         }
 
-        public int Suits
+        private int _NumberOfSuits;
+        public int NumberOfSuits
         {
-            get { return _Suits; }
-            set { _Suits = value; }
+            get { return _NumberOfSuits; }
+            set { _NumberOfSuits = value; }
         }
 
-        public decimal TotalYard
+        private double _TotalYard;
+        public double TotalYard
         {
             get { return _TotalYard; }
             set { _TotalYard = value; }
         }
 
-        public decimal StitchYard
+        private long _StitchPerYard;
+        public long StitchPerYard
         {
-            get { return _StitchYard; }
-            set { _StitchYard = value; }
+            get { return _StitchPerYard; }
+            set { _StitchPerYard = value; }
         }
 
-        public decimal TotalAmount
+        private string _MachineNumber;
+        public string MachineNumber
         {
-            get { return _TotalAmount; }
-            set { _TotalAmount = value; }
+            get { return _MachineNumber; }
+            set { _MachineNumber = value; }
+        }
+
+        private string _DesignDescription;
+        public string DesignDescription
+        {
+            get { return _DesignDescription; }
+            set { _DesignDescription = value; }
         }
     }
 }

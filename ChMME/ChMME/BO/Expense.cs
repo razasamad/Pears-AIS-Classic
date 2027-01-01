@@ -7,9 +7,9 @@ namespace ChMME.BO
 {
     class Expense
     {
-        private decimal _Money;
+        private double _Money;
 
-        public decimal Money
+        public double Money
         {
             get { return _Money; }
             set { _Money = value; }

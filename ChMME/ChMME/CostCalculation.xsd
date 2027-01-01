@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="CostCalculation" targetNamespace="http://tempuri.org/CostCalculation.xsd" xmlns:mstns="http://tempuri.org/CostCalculation.xsd" xmlns="http://tempuri.org/CostCalculation.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="chMMEConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="chMMEConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.ChMME.Properties.Settings.GlobalReference.Default.chMMEConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_CostCalculationTableAdapter" GeneratorDataComponentClassName="vw_CostCalculationTableAdapter" Name="vw_CostCalculation" UserDataComponentName="vw_CostCalculationTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="chMMEConnectionString (Settings)" DbObjectName="dbo.vw_CostCalculation" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT PkCostCalculationId, MarkedStitches, CostPerCone, ConsumptionPerDesign, ConeConsumption, TotalConsumption, ProductionDate, MachineNumber, PartyName, DesignName, StitchQuantity, DesignNumber, FkProductionId, ProductionNumber FROM dbo.vw_CostCalculation</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="PkCostCalculationId" DataSetColumn="PkCostCalculationId" />
+              <Mapping SourceColumn="MarkedStitches" DataSetColumn="MarkedStitches" />
+              <Mapping SourceColumn="CostPerCone" DataSetColumn="CostPerCone" />
+              <Mapping SourceColumn="ConsumptionPerDesign" DataSetColumn="ConsumptionPerDesign" />
+              <Mapping SourceColumn="ConeConsumption" DataSetColumn="ConeConsumption" />
+              <Mapping SourceColumn="TotalConsumption" DataSetColumn="TotalConsumption" />
+              <Mapping SourceColumn="ProductionDate" DataSetColumn="ProductionDate" />
+              <Mapping SourceColumn="MachineNumber" DataSetColumn="MachineNumber" />
+              <Mapping SourceColumn="PartyName" DataSetColumn="PartyName" />
+              <Mapping SourceColumn="DesignName" DataSetColumn="DesignName" />
+              <Mapping SourceColumn="StitchQuantity" DataSetColumn="StitchQuantity" />
+              <Mapping SourceColumn="DesignNumber" DataSetColumn="DesignNumber" />
+              <Mapping SourceColumn="FkProductionId" DataSetColumn="FkProductionId" />
+              <Mapping SourceColumn="ProductionNumber" DataSetColumn="ProductionNumber" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="CostCalculation" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="CostCalculation" msprop:Generator_UserDSName="CostCalculation">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_CostCalculation" msprop:Generator_TableClassName="vw_CostCalculationDataTable" msprop:Generator_TableVarName="tablevw_CostCalculation" msprop:Generator_TablePropName="vw_CostCalculation" msprop:Generator_RowDeletingName="vw_CostCalculationRowDeleting" msprop:Generator_UserTableName="vw_CostCalculation" msprop:Generator_RowChangingName="vw_CostCalculationRowChanging" msprop:Generator_RowEvHandlerName="vw_CostCalculationRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_CostCalculationRowDeleted" msprop:Generator_RowEvArgName="vw_CostCalculationRowChangeEvent" msprop:Generator_RowChangedName="vw_CostCalculationRowChanged" msprop:Generator_RowClassName="vw_CostCalculationRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PkCostCalculationId" msprop:Generator_ColumnVarNameInTable="columnPkCostCalculationId" msprop:Generator_ColumnPropNameInRow="PkCostCalculationId" msprop:Generator_ColumnPropNameInTable="PkCostCalculationIdColumn" msprop:Generator_UserColumnName="PkCostCalculationId" type="xs:long" />
+              <xs:element name="MarkedStitches" msprop:Generator_ColumnVarNameInTable="columnMarkedStitches" msprop:Generator_ColumnPropNameInRow="MarkedStitches" msprop:Generator_ColumnPropNameInTable="MarkedStitchesColumn" msprop:Generator_UserColumnName="MarkedStitches" type="xs:long" minOccurs="0" />
+              <xs:element name="CostPerCone" msprop:Generator_ColumnVarNameInTable="columnCostPerCone" msprop:Generator_ColumnPropNameInRow="CostPerCone" msprop:Generator_ColumnPropNameInTable="CostPerConeColumn" msprop:Generator_UserColumnName="CostPerCone" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ConsumptionPerDesign" msprop:Generator_ColumnVarNameInTable="columnConsumptionPerDesign" msprop:Generator_ColumnPropNameInRow="ConsumptionPerDesign" msprop:Generator_ColumnPropNameInTable="ConsumptionPerDesignColumn" msprop:Generator_UserColumnName="ConsumptionPerDesign" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ConeConsumption" msprop:Generator_ColumnVarNameInTable="columnConeConsumption" msprop:Generator_ColumnPropNameInRow="ConeConsumption" msprop:Generator_ColumnPropNameInTable="ConeConsumptionColumn" msprop:Generator_UserColumnName="ConeConsumption" type="xs:int" minOccurs="0" />
+              <xs:element name="TotalConsumption" msprop:Generator_ColumnVarNameInTable="columnTotalConsumption" msprop:Generator_ColumnPropNameInRow="TotalConsumption" msprop:Generator_ColumnPropNameInTable="TotalConsumptionColumn" msprop:Generator_UserColumnName="TotalConsumption" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ProductionDate" msprop:Generator_ColumnVarNameInTable="columnProductionDate" msprop:Generator_ColumnPropNameInRow="ProductionDate" msprop:Generator_ColumnPropNameInTable="ProductionDateColumn" msprop:Generator_UserColumnName="ProductionDate" type="xs:dateTime" />
+              <xs:element name="MachineNumber" msprop:Generator_ColumnVarNameInTable="columnMachineNumber" msprop:Generator_ColumnPropNameInRow="MachineNumber" msprop:Generator_ColumnPropNameInTable="MachineNumberColumn" msprop:Generator_UserColumnName="MachineNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PartyName" msprop:Generator_ColumnVarNameInTable="columnPartyName" msprop:Generator_ColumnPropNameInRow="PartyName" msprop:Generator_ColumnPropNameInTable="PartyNameColumn" msprop:Generator_UserColumnName="PartyName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DesignName" msprop:Generator_ColumnVarNameInTable="columnDesignName" msprop:Generator_ColumnPropNameInRow="DesignName" msprop:Generator_ColumnPropNameInTable="DesignNameColumn" msprop:Generator_UserColumnName="DesignName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="StitchQuantity" msprop:Generator_ColumnVarNameInTable="columnStitchQuantity" msprop:Generator_ColumnPropNameInRow="StitchQuantity" msprop:Generator_ColumnPropNameInTable="StitchQuantityColumn" msprop:Generator_UserColumnName="StitchQuantity" type="xs:long" minOccurs="0" />
+              <xs:element name="DesignNumber" msprop:Generator_ColumnVarNameInTable="columnDesignNumber" msprop:Generator_ColumnPropNameInRow="DesignNumber" msprop:Generator_ColumnPropNameInTable="DesignNumberColumn" msprop:Generator_UserColumnName="DesignNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FkProductionId" msprop:Generator_ColumnVarNameInTable="columnFkProductionId" msprop:Generator_ColumnPropNameInRow="FkProductionId" msprop:Generator_ColumnPropNameInTable="FkProductionIdColumn" msprop:Generator_UserColumnName="FkProductionId" type="xs:long" />
+              <xs:element name="ProductionNumber" msprop:Generator_ColumnVarNameInTable="columnProductionNumber" msprop:Generator_ColumnPropNameInRow="ProductionNumber" msprop:Generator_ColumnPropNameInTable="ProductionNumberColumn" msprop:Generator_UserColumnName="ProductionNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:vw_CostCalculation" />
+      <xs:field xpath="mstns:PkCostCalculationId" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>
