@@ -81,16 +81,19 @@ namespace ChMME
                 // total cost (per fabric length) (cpr * fabric length)
                 double totalCost = cpr * totalRounds;
 
-                costPerRoundTextBox.Text = HelperFunction.GetUpto2Decimals(cpr).ToString();
-                costPerYardTextBox.Text = HelperFunction.GetUpto2Decimals(cpy).ToString();
-                orderCostTextBox.Text = HelperFunction.GetUpto2Decimals(totalCost).ToString();
+                cpr = HelperFunction.GetUpto2Decimals(cpr);
+                cpy = HelperFunction.GetUpto2Decimals(cpy);
+                totalCost = HelperFunction.GetUpto2Decimals(totalCost);
+
+                costPerRoundTextBox.Text = cpr.ToString();
+                costPerYardTextBox.Text = cpy.ToString();
+                orderCostTextBox.Text = totalCost.ToString();
                 totalRoundsTextBox.Text = totalRounds.ToString();
 
-                //order.PkOrderID = order.FkDesignID = order.FkPartyID = order.FkFabricID = -1;
-                order.CostPerMStitches = Convert.ToDouble(costPerMStitchesTextBox.Text);
+                // save value for DB
+                order.CostPerMStitches = HelperFunction.GetUpto2Decimals(Convert.ToDouble(costPerMStitchesTextBox.Text));
                 order.FabricColorQty = Convert.ToInt32(fabricColorQtyTextBox.Text);
                 order.FabricLength = Convert.ToDecimal(fabricLengthTextBox.Text);
-                order.OrderCost = Convert.ToDouble(orderCostTextBox.Text);
                 order.OrderDate = Convert.ToDateTime(orderDateDateTimePicker.Value);
                 order.OrderNumber = Convert.ToString(orderNumberTextBox.Text);
                 order.StitchQuantity = Convert.ToInt32(stitchQuantityTextBox.Text);
@@ -126,7 +129,7 @@ namespace ChMME
         private void tsbtnSearch_Click(object sender, EventArgs e)
         {
             orderBindingSource.EndEdit();
-            orderBindingSource.ResumeBinding();
+            //orderBindingSource.ResumeBinding();
 
             ClearFields();
             SetButtonsEnable(search: true, add: true, save: true, remove: true);
@@ -179,7 +182,7 @@ namespace ChMME
                 SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
                 SetButtonsEnable(true, true, false, true);
             }
-        } 
+        }
         #endregion
 
         #region Method

@@ -53,13 +53,13 @@ namespace ChMME
                 helperBindingSource.DataSource = helperTable;
                 operatorBindingSource.DataSource = operatorTable;
 
-                DataTable billingTable = OrderBusiness.GetOrder();
-                row = billingTable.NewRow();
+                DataTable orderTable = OrderBusiness.GetOrder();
+                row = orderTable.NewRow();
                 row["PkOrderID"] = -1;
                 row["OrderNumber"] = "[Select Order]";
-                billingTable.Rows.InsertAt(row, 0);
+                orderTable.Rows.InsertAt(row, 0);
 
-                orderBindingSource.DataSource = billingTable;
+                orderBindingSource.DataSource = orderTable;
             }
             catch (Exception exp)
             {
@@ -100,109 +100,47 @@ namespace ChMME
             {
                 BO.Production production = new BO.Production();
 
-                // update
-                if (productionBindingSource.Position > -1 && productionBindingSource.Current != null)
-                {
-                    productionBindingSource.EndEdit();
-                    productionBindingSource.Position = grdSearch.SelectedRows[0].Index;
-                    DataRowView row = (DataRowView)productionBindingSource.Current;
-                    SetPredefinedValues(true);
-                    /*
-                    @				int,
-                  @				int,
-                  @					int,
-                  @					int,
-                  @			datetime,
-                  @						bit,
-                  @rvcProductionNumber			varchar(50),
-                  @riFkExtensionOfProductionID	int,
-                  @rvcDesignDescription			varchar(50),
-                  @				int,
-                  @	int,
-                  @rdTotalYardsPrint			decimal(6,2),
-                  @riHeadOff					int,
-                  @rvcMachineNumber				varchar(50),
-                  @riNumberOfSuits				int,
-                  @riSequenceQty				int,
-                  @rdZariQty					decimal(6,2),
-                  @riTotalStitch				int,
-                  @riPreviousStitch				int,
-                    */
-                    //production.FkOperatorID = Convert.ToInt32(billNumberComboBox.SelectedValue);
-                    //production.ProductionNumber = row["ProductionNumber"].ToString();
-                    //production.FkHelperID = Convert.ToDouble(row["CostPerCone"]);
-                    //production.PkProductionID = Convert.ToInt32(row["PkProductionId"]);                    
-                    //production.CurrentStitch = Convert.ToInt64(row["CurrentStitch"]);
-                    //production.ProductionDate = Convert.ToDateTime(row["ProductionDate"]);
-                    //production.FkOrderID = Convert.ToInt32(row["FkHelperId"]);
-                    //production.Shift = Convert.ToInt32(row["FkOperatorId"]);
-                    //production.HeadOff = row["HeadOff"].ToString();
-                    //production.CompletedNumberOfRounds = Convert.ToDouble(row["NumberOfRounds"]);                    
-                    //production.Shift = (nightRadioButton.Checked == true) ? true : false;
-                    //production.StitchPerYard = Convert.ToInt64(spy);
-                    //production.NumberOfSuits = Convert.ToInt32(row["NumberOfSuits"]);
-                    //production.TotalYard = Convert.ToDouble(row["TotalYard"].ToString());
-                    //production.Zari = row["Zari"].ToString();
-                    //production.MachineNumber = machineNumberComboBox.SelectedItem.ToString();
-
-                    //production.SequenceQty = row["Sequence"].ToString();
-
-                    //production.ColorShades = row["ColorCode"].ToString();
-
-                    //production.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
-
-                    using (TransactionScope tran = new TransactionScope())
-                    {
-                        if (SaveCostCalculation(ProductionBusiness.SaveProduction(production)))
-                            MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
-
-                        tran.Complete();
-                    }
-                }
                 // insert
-                else
+                SetPredefinedValues(true);
+
+                production.PkProductionID = -1;
+
+                production.FkOrderID = Convert.ToInt32(orderNumberComboBox.SelectedValue);
+                production.FkHelperID = Convert.ToInt32(helperComboBox.SelectedValue);
+                production.FkOperatorID = Convert.ToInt32(operatorComboBox.SelectedValue);
+
+                production.CompletedNumberOfRounds = Convert.ToInt32(Math.Truncate(Convert.ToDouble(completedNumberOfRoundsTextBox.Text)));
+                production.TotalYardsPrint = Convert.ToDecimal(totalYardsPrintTextBox.Text);
+                production.TotalStitch = Convert.ToInt32(totalStitchTextBox.Text);
+
+                production.ZariQty = Convert.ToDecimal(zariQtyTextBox.Text);
+                production.SequenceQty = Convert.ToInt32(sequenceQtyTextBox.Text);
+                production.HeadOff = Convert.ToInt32(headOffTextBox.Text);
+                production.MachineNumber = machineNumberComboBox.Text;
+                production.NumberOfSuits = Convert.ToInt32(numberOfSuitsTextBox.Text);
+                production.ProductionDate = productionDateDateTimePicker.Value;
+                production.ProductionNumber = productionNumberTextBox.Text;
+                production.Shift = (nightRadioButton.Checked == true) ? true : false;
+
+                production.ColorShades = new ColorShade();
+                production.ColorShades = production.ColorShades.SetColorShades(grdColorShades);
+                production.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+
+                production.StitchPerYard = Convert.ToInt32(spy);
+
+                // calculate stitches from previous production
+                if (extensionOfProduction.Text.Trim().Length > 0)
+                    CalculateStitches(ref production);
+
+                using (TransactionScope tran = new TransactionScope())
                 {
-                    SetPredefinedValues(true);
+                    if (SaveCostCalculation(ProductionBusiness.SaveProduction(production)))
+                        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
 
-                    production.PkProductionID = -1;
-
-                    production.FkOrderID = Convert.ToInt32(orderNumberComboBox.SelectedValue);
-                    production.FkHelperID = Convert.ToInt32(helperComboBox.SelectedValue);
-                    production.FkOperatorID = Convert.ToInt32(operatorComboBox.SelectedValue);
-
-                    production.CompletedNumberOfRounds = Convert.ToInt32(Math.Truncate(Convert.ToDouble(completedNumberOfRoundsTextBox.Text)));
-                    production.TotalYardsPrint = Convert.ToDecimal(totalYardsPrintTextBox.Text);
-                    production.TotalStitch = Convert.ToInt32(totalStitchTextBox.Text);
-
-                    production.ZariQty = Convert.ToDecimal(zariQtyTextBox.Text);
-                    production.SequenceQty = Convert.ToInt32(sequenceQtyTextBox.Text);
-                    production.HeadOff = Convert.ToInt32(headOffTextBox.Text);
-                    production.MachineNumber = machineNumberComboBox.Text;
-                    production.NumberOfSuits = Convert.ToInt32(numberOfSuitsTextBox.Text);
-                    production.ProductionDate = productionDateDateTimePicker.Value;
-                    production.ProductionNumber = productionNumberTextBox.Text;
-                    production.Shift = (nightRadioButton.Checked == true) ? true : false;
-
-                    production.ColorShades = new ColorShade();
-                    production.ColorShades = production.ColorShades.SetColorShades(grdColorShades);
-                    production.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
-
-                    production.StitchPerYard = Convert.ToInt32(spy);
-
-                    // calculate stitches from previous production
-                    if (extensionOfProduction.Text.Trim().Length > 0)
-                        CalculateStitches(ref production);
-
-                    using (TransactionScope tran = new TransactionScope())
-                    {
-                        if (SaveCostCalculation(ProductionBusiness.SaveProduction(production)))
-                            MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
-
-                        tran.Complete();
-                    }
-
-                    SetButtonsEnable(add: true, search: true);
+                    tran.Complete();
                 }
+
+                SetButtonsEnable(add: true, search: true);
             }
             catch (Exception exp)
             {
@@ -276,8 +214,6 @@ namespace ChMME
         {
             if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
             {
-                //productionBindingSource.ResetBindings(false);
-                //
                 productionBindingSource.Position = grdSearch.SelectedRows[0].Index;
 
                 if (productionBindingSource.Position >= 0)
@@ -390,6 +326,9 @@ namespace ChMME
                 helperComboBox.SelectedIndex = 0;
             }
 
+            // Set Order combo
+            orderBindingSource.Position = orderBindingSource.Find("PkOrderID", selectedProduction["FkOrderID"]);
+
             // Set machine combo
             machineNumberComboBox.SelectedIndex = machineNumberComboBox.Items.IndexOf(selectedProduction["MachineNumber"]);
         }
@@ -432,29 +371,35 @@ namespace ChMME
             // ( thread% = 100% - zari% )
             double threadQty = 100 - markedZariQty;
 
-            double consumedConeQty = ts / spc;
+            // ( number of consumed cones = total stitch marked [zari + thread] )
+            double consumedConeQty = (ts / Convert.ToDouble(spc));
             consumedConeQty = consumedConeQty * workingHeads;
+            consumedConeQty = Math.Floor(consumedConeQty);
 
+            // ( consumed thread cost = total stitch - thread% )
             double consumedConeCost = ts * (threadQty / 100);
             consumedConeCost = consumedConeCost / spc * conePrice;
             consumedConeCost = consumedConeCost * workingHeads;
+            consumedConeCost = HelperFunction.GetUpto2Decimals(consumedConeCost);
 
+            // ( consumed zari cost = total stitch - zari% )
             double consumedZariCost = ts * (markedZariQty / 100);
             consumedZariCost = consumedZariCost / zpc * zariPrice;
             consumedZariCost = consumedZariCost * workingHeads;
+            consumedZariCost = HelperFunction.GetUpto2Decimals(consumedZariCost);
 
             double consumedSeqCost = seqPrice / spd;
             consumedSeqCost = consumedSeqCost * markedSeqQty;
             consumedSeqCost = consumedSeqCost * workingHeads;
-
+            consumedSeqCost = HelperFunction.GetUpto2Decimals(consumedSeqCost);
 
             cost.PkProductionID = pkProductionId;
 
-            cost.ConePurchasePrice = conePrice;
-            cost.SequncePurchasePrice = seqPrice;
-            cost.ZariPurchasePrice = zariPrice;
+            cost.ConePurchasePrice = HelperFunction.GetUpto2Decimals(conePrice);
+            cost.SequncePurchasePrice = HelperFunction.GetUpto2Decimals(seqPrice);
+            cost.ZariPurchasePrice = HelperFunction.GetUpto2Decimals(zariPrice);
 
-            cost.TotalConsumedCone = consumedConeQty;
+            cost.TotalConsumedCone = Convert.ToInt32(consumedConeQty);
             cost.ConeConsumptionCost = consumedConeCost;
             cost.SequenceConsumptionCost = consumedSeqCost;
             cost.ZariConsumptionCost = consumedZariCost;
@@ -487,7 +432,8 @@ namespace ChMME
                 totalRounds = totalYards / 7.5;
 
                 totalYards = HelperFunction.GetUpto2Decimals(totalYards);
-                totalRounds = HelperFunction.GetUpto2Decimals(totalRounds);
+                //totalRounds = HelperFunction.GetUpto2Decimals(totalRounds);
+                totalRounds = Math.Floor(totalRounds);
 
                 totalYardsPrintTextBox.Text = totalYards.ToString();
                 completedNumberOfRoundsTextBox.Text = totalRounds.ToString();

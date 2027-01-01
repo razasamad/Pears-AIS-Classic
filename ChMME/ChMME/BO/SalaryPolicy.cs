@@ -18,11 +18,18 @@ namespace ChMME.BO
             set { _PolicyNumber = value; }
         }
 
-        DateTime _PolicyImplementDate;
-        public DateTime PolicyImplementDate
+        DateTime _EffectiveFrom;
+        public DateTime EffectiveFrom
         {
-            get { return _PolicyImplementDate; }
-            set { _PolicyImplementDate = value; }
+            get { return _EffectiveFrom; }
+            set { _EffectiveFrom = value; }
+        }
+        
+        DateTime _EffectiveTo;
+        public DateTime EffectiveTo
+        {
+            get { return _EffectiveTo; }
+            set { _EffectiveTo = value; }
         }
 
         bool _IsImplemented;

@@ -7,6 +7,13 @@ namespace ChMME.BO
 {
     class Invoice
     {
+        int _PkInvoiceID;
+        public int PkInvoiceID
+        {
+            get { return _PkInvoiceID; }
+            set { _PkInvoiceID = value; }
+        }
+
         int _FkOrderID;
         public int FkOrderID
         {
@@ -33,6 +40,13 @@ namespace ChMME.BO
         {
             get { return _DeliveryInFabricLength; }
             set { _DeliveryInFabricLength = value; }
+        }
+
+        decimal _InvoiceBalance;
+        public decimal InvoiceBalance
+        {
+            get { return _InvoiceBalance; }
+            set { _InvoiceBalance = value; }
         }
 
         int _DeliveredSuits;

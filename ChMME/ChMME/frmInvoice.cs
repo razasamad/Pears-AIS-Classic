@@ -32,7 +32,7 @@ namespace ChMME
                 invoice.DeliveredSuits = Convert.ToInt32(deliveredSuitsTextBox.Text);
                 invoice.DeliveryInFabricLength = Convert.ToDecimal(deliveryInFabricLengthTextBox.Text);
                 invoice.FkOrderID = Convert.ToInt32(orderComboBox.SelectedValue);
-                invoice.InvoiceAmount = Convert.ToInt32(invoiceAmountTextBox.Text);
+                invoice.InvoiceAmount = Convert.ToDouble(invoiceAmountTextBox.Text);
                 invoice.InvoiceDate = invoiceDateDateTimePicker.Value;
                 invoice.InvoiceNumber = Convert.ToString(invoiceNumberTextBox.Text);
 
@@ -122,9 +122,9 @@ namespace ChMME
                     {
                         invoiceBindingSource.RemoveCurrent();
                         MessageBox.Show(HelperFunction.GetMessageById(101), HelperFunction.GetMessageById(991));
-                    }
 
-                    ClearFields(true);
+                        ClearFields(true);
+                    }
                 }
             }
             catch (Exception exp)
@@ -147,6 +147,24 @@ namespace ChMME
         private void tsbtnClear_Click(object sender, EventArgs e)
         {
             ClearFields(true);
+        }
+
+        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
+            {
+                invoiceBindingSource.Position = grdSearch.SelectedRows[0].Index;
+
+                if (invoiceBindingSource.Position >= 0)
+                {
+                    DataRowView selectedInvoice = invoiceBindingSource.Current as DataRowView;
+
+                    orderComboBox.SelectedIndex = orderBindingSource.Find("PkOrderID", selectedInvoice["FkOrderID"]);
+                }
+
+                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
+                    true, true, true, true, true, true, true, true, true);
+            }
         }
         #endregion
 
@@ -201,24 +219,6 @@ namespace ChMME
 
             orderComboBox.SelectedIndex = 0;
         }
-        #endregion
-
-        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
-            {
-                invoiceBindingSource.Position = grdSearch.SelectedRows[0].Index;
-
-                if (invoiceBindingSource.Position >= 0)
-                {
-                    DataRowView selectedInvoice = invoiceBindingSource.Current as DataRowView;
-
-                    orderComboBox.SelectedIndex = orderBindingSource.Find("PkOrderID", selectedInvoice["FkOrderID"]);
-                }
-
-                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
-                    true, true, true, true, true, true, true, true, true);
-            }
-        }
+        #endregion        
     }
 }

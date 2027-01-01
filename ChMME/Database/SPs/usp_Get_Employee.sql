@@ -27,6 +27,7 @@ CREATE PROCEDURE [dbo].[usp_Get_Employee]
 		@rbEmployeeType		int
 AS
 BEGIN
+
 	Select	*
 	From	[Employee]
 	Where	(@rvcEmployeeCode = '' Or [EmployeeCode] like '%' + @rvcEmployeeCode)
@@ -37,4 +38,7 @@ BEGIN
 				([Designation] = 'operator' And @rbEmployeeType = 1) Or
 				([Designation] <> 'operator' And @rbEmployeeType = 2) -- all except operator
 			)
+			
+	Order By EmployeeName
+	
 END

@@ -113,6 +113,7 @@
     <Compile Include="BLL\ProductionBusiness.cs" />
     <Compile Include="BLL\SystemInstallation.cs" />
     <Compile Include="BO\ColorShade.cs" />
+    <Compile Include="BO\PaidSalarySheetPrint.cs" />
     <Compile Include="BO\Order.cs" />
     <Compile Include="BO\CostCalculation.cs" />
     <Compile Include="BO\Employee.cs" />
@@ -185,6 +186,12 @@
     <Compile Include="frmInvoice.Designer.cs">
       <DependentUpon>frmInvoice.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmInvoiceBalanceSheet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInvoiceBalanceSheet.Designer.cs">
+      <DependentUpon>frmInvoiceBalanceSheet.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -202,6 +209,18 @@
     </Compile>
     <Compile Include="frmOrder.Designer.cs">
       <DependentUpon>frmOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmReceivingBalanceSheet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReceivingBalanceSheet.Designer.cs">
+      <DependentUpon>frmReceivingBalanceSheet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPaidSalaryBalanceSheet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPaidSalaryBalanceSheet.Designer.cs">
+      <DependentUpon>frmPaidSalaryBalanceSheet.cs</DependentUpon>
     </Compile>
     <Compile Include="frmSalaryPaymentPolicy.cs">
       <SubType>Form</SubType>
@@ -255,6 +274,12 @@
     <Compile Include="rptCostCal.Designer.cs">
       <DependentUpon>rptCostCal.cs</DependentUpon>
     </Compile>
+    <Compile Include="rptExpense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rptExpense.Designer.cs">
+      <DependentUpon>rptExpense.cs</DependentUpon>
+    </Compile>
     <Compile Include="rptInvoice.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -267,13 +292,38 @@
     <Compile Include="rptOrder.Designer.cs">
       <DependentUpon>rptOrder.cs</DependentUpon>
     </Compile>
+    <Compile Include="rptPaidSalaryBalanceSheet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rptPaidSalaryBalanceSheet.Designer.cs">
+      <DependentUpon>rptPaidSalaryBalanceSheet.cs</DependentUpon>
+    </Compile>
     <Compile Include="rptProduction.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="rptProduction.Designer.cs">
       <DependentUpon>rptProduction.cs</DependentUpon>
     </Compile>
+    <Compile Include="rptReceivingBalance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rptReceivingBalance.Designer.cs">
+      <DependentUpon>rptReceivingBalance.cs</DependentUpon>
+    </Compile>
     <Compile Include="SPsName.cs" />
+    <EmbeddedResource Include="rptExpense.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report1.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptReceivingBalance.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptExpense.resx">
+      <DependentUpon>rptExpense.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptMonthlySalarySheet.rdlc" />
     <EmbeddedResource Include="dlgAbout.resx">
       <DependentUpon>dlgAbout.cs</DependentUpon>
     </EmbeddedResource>
@@ -292,6 +342,9 @@
     <EmbeddedResource Include="frmInvoice.resx">
       <DependentUpon>frmInvoice.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInvoiceBalanceSheet.resx">
+      <DependentUpon>frmInvoiceBalanceSheet.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -301,6 +354,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmOrder.resx">
       <DependentUpon>frmOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReceivingBalanceSheet.resx">
+      <DependentUpon>frmReceivingBalanceSheet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPaidSalaryBalanceSheet.resx">
+      <DependentUpon>frmPaidSalaryBalanceSheet.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSalaryPaymentPolicy.resx">
       <DependentUpon>frmSalaryPaymentPolicy.cs</DependentUpon>
@@ -317,6 +376,7 @@
     <EmbeddedResource Include="mdiMain.resx">
       <DependentUpon>mdiMain.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="rptPaidSalaryBalanceSheet.rdlc" />
     <EmbeddedResource Include="rptInvoice.rdlc" />
     <EmbeddedResource Include="rptCostCalculation.rdlc" />
     <EmbeddedResource Include="rptCostCal.resx">
@@ -324,6 +384,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="rptInvoice.resx">
       <DependentUpon>rptInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptPaidSalaryBalanceSheet.resx">
+      <DependentUpon>rptPaidSalaryBalanceSheet.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="rptProduction.rdlc" />
     <EmbeddedResource Include="rptOrder.rdlc" />
@@ -342,6 +405,9 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptReceivingBalance.resx">
+      <DependentUpon>rptReceivingBalance.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="app.config" />
     <None Include="dsCostCalculationReport.xsc">
@@ -405,7 +471,9 @@
     <None Include="Properties\DataSources\ChMME.BO.ExpensePayment.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Invoice.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Order.datasource" />
+    <None Include="Properties\DataSources\ChMME.BO.PaidSalarySheetPrint.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Production.datasource" />
+    <None Include="Properties\DataSources\ChMME.BO.ReceivePayment.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.SalaryPayment.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.SalaryPolicy.datasource" />
     <None Include="Properties\Settings.settings">
@@ -465,6 +533,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ordering.ico" />
+    <None Include="Resources\sync.png" />
     <None Include="Resources\reload.png" />
     <None Include="Resources\clear.png" />
     <None Include="Resources\chMME_Bg.png" />
@@ -473,6 +542,8 @@
     <None Include="Resources\about.png" />
     <None Include="Resources\about1.png" />
     <None Include="Resources\about2.png" />
+    <None Include="Resources\balance.png" />
+    <None Include="Resources\Close.png" />
     <Content Include="Resources\report.png" />
     <None Include="Resources\print 3.png" />
     <None Include="Resources\reports.png" />

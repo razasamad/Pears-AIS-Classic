@@ -29,13 +29,18 @@ namespace ChMME.BLL
 
         public static DataTable GetReceivePayment(DateTime fromDate, DateTime toDate, string invoiceNumber = "")
         {
-            return ChocosDb.ExecuteDataSet(SPsName.Get_SalaryPayment, invoiceNumber, fromDate, toDate).Tables[0];
+            return ChocosDb.ExecuteDataSet(SPsName.Get_ReceivePayment, invoiceNumber, fromDate, toDate).Tables[0];
         }
 
-        public static bool SaveReceivePayment(DateTime receivingDate, int forInvoice, double receiveAmount, double balanceAmountForInovice)
+        public static DataTable GetReceivePaymentBalanceSheet(string invoiceNumber = "")
+        {
+            return ChocosDb.ExecuteDataSet(SPsName.Get_ReceivingBalanceSheet, invoiceNumber).Tables[0];
+        }
+
+        public static bool SaveReceivePayment(DateTime receivingDate, int forInvoice, double receiveAmount)
         {
             int result = -1;
-            result = ChocosDb.ExecuteNonQuery(SPsName.Save_ReceivePayment, forInvoice, balanceAmountForInovice, receiveAmount, receivingDate);
+            result = ChocosDb.ExecuteNonQuery(SPsName.Save_ReceivePayment, forInvoice, receiveAmount, receivingDate);
 
             return result > 0;
         }

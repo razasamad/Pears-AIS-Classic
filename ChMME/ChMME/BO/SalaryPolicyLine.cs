@@ -25,15 +25,15 @@ namespace ChMME.BO
             set { _EmployeeID = value; }
         }
 
-        string _EmployeeSalary;
-        public string EmployeeSalary
+        double _EmployeeSalary;
+        public double EmployeeSalary
         {
             get { return _EmployeeSalary; }
             set { _EmployeeSalary = value; }
         }
 
         List<string> _EmployeesName = new List<string>();
-        List<string> _EmployeesSalary = new List<string>();
+        List<double> _EmployeesSalary = new List<double>();
         #endregion
 
         #region Properties
@@ -43,7 +43,7 @@ namespace ChMME.BO
             set { _EmployeesName = value; }
         }
 
-        public List<string> EmployeesSalary
+        public List<double> EmployeesSalary
         {
             get { return _EmployeesSalary; }
             set { _EmployeesSalary = value; }
@@ -54,40 +54,32 @@ namespace ChMME.BO
         /// <summary>
         /// SetSalaryPolicy transforms Grid data into XML Format
         /// </summary>
-        /// <param name="grdEmployeeSalary"></param>
+        /// <param name="lines"></param>
         /// <returns></returns>
-        public static String SetSalaryPolicy(DataGridView grdEmployeeSalary)
+        public static String SetSalaryPolicy(IEnumerable<SalaryPolicyLine> lines)
         {
             XElement list = new XElement("policies");
 
-            foreach (DataGridViewRow row in grdEmployeeSalary.Rows)
+            foreach (SalaryPolicyLine record in lines)
             {
-                string empId = Convert.ToString(row.Cells["EmployeeNameColumn"].Value);
-                string sal = Convert.ToString(row.Cells["EmployeeSalaryColumn"].Value);
+                XElement policy = new XElement("policy",
+                                        new XAttribute("EmployeeID", record.EmployeeID),
+                                        new XAttribute("SalaryAmount", record.EmployeeSalary),
+                                        new XAttribute("PolicyID", string.Empty));
 
-                if (!string.IsNullOrEmpty(empId) && !string.IsNullOrEmpty(sal))
-                {
-                    XElement policy = new XElement("policy",
-                                            new XAttribute("EmployeeID", empId),
-                                            new XAttribute("SalaryAmount", sal),
-                                            new XAttribute("PolicyID", string.Empty),
-                                            new XAttribute("LastUpdatedDate", string.Empty));
-
-                    list.Add(policy);
-                }
+                list.Add(policy);
             }
 
             return list.ToString(SaveOptions.DisableFormatting);
         }
 
-        public DataTable GetSalaryPolicy(SalaryPolicyLine employeeSalary)
+        public DataTable GetSalaryPolicy(SalaryPolicyLine policyLine)
         {
             DataTable list = new DataTable();
-            int index = 0;
 
-            foreach (string record in employeeSalary.EmployeesName)
+            for (int index = 0; index < policyLine.EmployeesName.Count; index++)
             {
-                list.Rows.Add(record, employeeSalary.EmployeesSalary[index++]);
+                list.Rows.Add(policyLine.EmployeeID, policyLine.EmployeesName, policyLine.EmployeesSalary[index++]);
             }
 
             return list;

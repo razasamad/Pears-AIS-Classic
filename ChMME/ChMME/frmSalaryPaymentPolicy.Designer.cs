@@ -34,27 +34,29 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSalaryPaymentPolicy));
             this.gbSearchResult = new System.Windows.Forms.GroupBox();
             this.grdSearch = new System.Windows.Forms.DataGridView();
+            this.EffectiveFrom = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EffectiveTo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1 = new System.Windows.Forms.Panel();
             this.policyNumberTextBox = new System.Windows.Forms.TextBox();
             this.grdEmployeeSalary = new System.Windows.Forms.DataGridView();
             this.tsStandardBar = new System.Windows.Forms.ToolStrip();
+            this.tssep1 = new System.Windows.Forms.ToolStripSeparator();
+            this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
+            this.tsSep2 = new System.Windows.Forms.ToolStripSeparator();
+            this.salaryPolicyLineBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tsbtnAdd = new System.Windows.Forms.ToolStripButton();
             this.tsbtnDelete = new System.Windows.Forms.ToolStripButton();
             this.tsbtnSave = new System.Windows.Forms.ToolStripButton();
-            this.tssep1 = new System.Windows.Forms.ToolStripSeparator();
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
-            this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
             this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
-            this.salaryPolicyLineBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.tsbtnSync = new System.Windows.Forms.ToolStripButton();
             this.policyNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.policyImplementDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.isImplementedDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.salaryPolicyBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.employeeBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.EmployeeNameColumn = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.EmployeeSalaryColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.employeeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.employeeSalaryDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EmployeeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EmployeeNameColumnView = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EmployeeSalaryColumnView = new System.Windows.Forms.DataGridViewTextBoxColumn();
             policyNumberLabel = new System.Windows.Forms.Label();
             this.gbSearchResult.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).BeginInit();
@@ -101,7 +103,8 @@
             this.grdSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.grdSearch.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.policyNumberDataGridViewTextBoxColumn,
-            this.policyImplementDateDataGridViewTextBoxColumn,
+            this.EffectiveFrom,
+            this.EffectiveTo,
             this.isImplementedDataGridViewCheckBoxColumn});
             this.grdSearch.DataSource = this.salaryPolicyBindingSource;
             this.grdSearch.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -113,6 +116,20 @@
             this.grdSearch.Size = new System.Drawing.Size(984, 309);
             this.grdSearch.TabIndex = 0;
             this.grdSearch.CellMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.grdSearch_CellMouseClick);
+            // 
+            // EffectiveFrom
+            // 
+            this.EffectiveFrom.DataPropertyName = "EffectiveFrom";
+            this.EffectiveFrom.HeaderText = "EffectiveFrom";
+            this.EffectiveFrom.Name = "EffectiveFrom";
+            this.EffectiveFrom.ReadOnly = true;
+            // 
+            // EffectiveTo
+            // 
+            this.EffectiveTo.DataPropertyName = "EffectiveTo";
+            this.EffectiveTo.HeaderText = "EffectiveTo";
+            this.EffectiveTo.Name = "EffectiveTo";
+            this.EffectiveTo.ReadOnly = true;
             // 
             // panel1
             // 
@@ -137,6 +154,8 @@
             // 
             // grdEmployeeSalary
             // 
+            this.grdEmployeeSalary.AllowUserToAddRows = false;
+            this.grdEmployeeSalary.AllowUserToDeleteRows = false;
             this.grdEmployeeSalary.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.grdEmployeeSalary.AutoGenerateColumns = false;
             this.grdEmployeeSalary.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -152,10 +171,9 @@
             this.grdEmployeeSalary.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.grdEmployeeSalary.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.grdEmployeeSalary.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.EmployeeNameColumn,
-            this.EmployeeSalaryColumn,
-            this.employeeNameDataGridViewTextBoxColumn,
-            this.employeeSalaryDataGridViewTextBoxColumn});
+            this.EmployeeID,
+            this.EmployeeNameColumnView,
+            this.EmployeeSalaryColumnView});
             this.grdEmployeeSalary.DataSource = this.salaryPolicyLineBindingSource;
             this.grdEmployeeSalary.EnableHeadersVisualStyles = false;
             this.grdEmployeeSalary.Location = new System.Drawing.Point(222, 63);
@@ -180,12 +198,38 @@
             this.tssep1,
             this.tsbtnSearch,
             this.tslblFormName,
-            this.tsbtnClear});
+            this.tsbtnClear,
+            this.tsSep2,
+            this.tsbtnSync});
             this.tsStandardBar.Location = new System.Drawing.Point(0, 0);
             this.tsStandardBar.Name = "tsStandardBar";
             this.tsStandardBar.Size = new System.Drawing.Size(1008, 44);
             this.tsStandardBar.TabIndex = 48;
             this.tsStandardBar.Text = "toolStrip1";
+            // 
+            // tssep1
+            // 
+            this.tssep1.Name = "tssep1";
+            this.tssep1.Size = new System.Drawing.Size(6, 44);
+            // 
+            // tslblFormName
+            // 
+            this.tslblFormName.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.tslblFormName.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tslblFormName.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.tslblFormName.Name = "tslblFormName";
+            this.tslblFormName.Size = new System.Drawing.Size(221, 41);
+            this.tslblFormName.Text = "Salary Payment Policy";
+            // 
+            // tsSep2
+            // 
+            this.tsSep2.Name = "tsSep2";
+            this.tsSep2.Size = new System.Drawing.Size(6, 44);
+            // 
+            // salaryPolicyLineBindingSource
+            // 
+            this.salaryPolicyLineBindingSource.DataMember = "SalaryPolicyLine";
+            this.salaryPolicyLineBindingSource.DataSource = this.salaryPolicyBindingSource;
             // 
             // tsbtnAdd
             // 
@@ -220,11 +264,6 @@
             this.tsbtnSave.Text = "&Save Record";
             this.tsbtnSave.Click += new System.EventHandler(this.tsbtnSave_Click);
             // 
-            // tssep1
-            // 
-            this.tssep1.Name = "tssep1";
-            this.tssep1.Size = new System.Drawing.Size(6, 44);
-            // 
             // tsbtnSearch
             // 
             this.tsbtnSearch.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
@@ -235,15 +274,6 @@
             this.tsbtnSearch.Size = new System.Drawing.Size(56, 41);
             this.tsbtnSearch.Text = "&Search Record";
             this.tsbtnSearch.Click += new System.EventHandler(this.tsbtnSearch_Click);
-            // 
-            // tslblFormName
-            // 
-            this.tslblFormName.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
-            this.tslblFormName.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tslblFormName.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.tslblFormName.Name = "tslblFormName";
-            this.tslblFormName.Size = new System.Drawing.Size(221, 41);
-            this.tslblFormName.Text = "Salary Payment Policy";
             // 
             // tsbtnClear
             // 
@@ -256,10 +286,16 @@
             this.tsbtnClear.Text = "&Clear";
             this.tsbtnClear.Click += new System.EventHandler(this.tsbtnClear_Click);
             // 
-            // salaryPolicyLineBindingSource
+            // tsbtnSync
             // 
-            this.salaryPolicyLineBindingSource.DataMember = "SalaryPolicyLine";
-            this.salaryPolicyLineBindingSource.DataSource = this.salaryPolicyBindingSource;
+            this.tsbtnSync.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.tsbtnSync.Image = global::ChMME.Properties.Resources.sync;
+            this.tsbtnSync.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.tsbtnSync.Name = "tsbtnSync";
+            this.tsbtnSync.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
+            this.tsbtnSync.Size = new System.Drawing.Size(56, 41);
+            this.tsbtnSync.Text = "&Sync";
+            this.tsbtnSync.Click += new System.EventHandler(this.tsbtnSync_Click);
             // 
             // policyNumberDataGridViewTextBoxColumn
             // 
@@ -267,13 +303,6 @@
             this.policyNumberDataGridViewTextBoxColumn.HeaderText = "PolicyNumber";
             this.policyNumberDataGridViewTextBoxColumn.Name = "policyNumberDataGridViewTextBoxColumn";
             this.policyNumberDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // policyImplementDateDataGridViewTextBoxColumn
-            // 
-            this.policyImplementDateDataGridViewTextBoxColumn.DataPropertyName = "PolicyImplementDate";
-            this.policyImplementDateDataGridViewTextBoxColumn.HeaderText = "PolicyImplementDate";
-            this.policyImplementDateDataGridViewTextBoxColumn.Name = "policyImplementDateDataGridViewTextBoxColumn";
-            this.policyImplementDateDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // isImplementedDataGridViewCheckBoxColumn
             // 
@@ -290,33 +319,25 @@
             // 
             this.employeeBindingSource.DataSource = typeof(ChMME.BO.Employee);
             // 
-            // EmployeeNameColumn
+            // EmployeeID
             // 
-            this.EmployeeNameColumn.DataSource = this.employeeBindingSource;
-            this.EmployeeNameColumn.DisplayMember = "EmployeeName";
-            this.EmployeeNameColumn.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            this.EmployeeNameColumn.HeaderText = "Employee Name";
-            this.EmployeeNameColumn.Name = "EmployeeNameColumn";
-            this.EmployeeNameColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.EmployeeNameColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.EmployeeNameColumn.ValueMember = "PkEmployeeId";
+            this.EmployeeID.DataPropertyName = "EmployeeID";
+            this.EmployeeID.HeaderText = "EmployeeID";
+            this.EmployeeID.Name = "EmployeeID";
+            this.EmployeeID.Visible = false;
             // 
-            // EmployeeSalaryColumn
+            // EmployeeNameColumnView
             // 
-            this.EmployeeSalaryColumn.HeaderText = "Employee Salary";
-            this.EmployeeSalaryColumn.Name = "EmployeeSalaryColumn";
+            this.EmployeeNameColumnView.DataPropertyName = "EmployeeName";
+            this.EmployeeNameColumnView.HeaderText = "EmployeeName";
+            this.EmployeeNameColumnView.Name = "EmployeeNameColumnView";
+            this.EmployeeNameColumnView.ReadOnly = true;
             // 
-            // employeeNameDataGridViewTextBoxColumn
+            // EmployeeSalaryColumnView
             // 
-            this.employeeNameDataGridViewTextBoxColumn.DataPropertyName = "EmployeeName";
-            this.employeeNameDataGridViewTextBoxColumn.HeaderText = "EmployeeName";
-            this.employeeNameDataGridViewTextBoxColumn.Name = "employeeNameDataGridViewTextBoxColumn";
-            // 
-            // employeeSalaryDataGridViewTextBoxColumn
-            // 
-            this.employeeSalaryDataGridViewTextBoxColumn.DataPropertyName = "EmployeeSalary";
-            this.employeeSalaryDataGridViewTextBoxColumn.HeaderText = "EmployeeSalary";
-            this.employeeSalaryDataGridViewTextBoxColumn.Name = "employeeSalaryDataGridViewTextBoxColumn";
+            this.EmployeeSalaryColumnView.DataPropertyName = "EmployeeSalary";
+            this.EmployeeSalaryColumnView.HeaderText = "EmployeeSalary";
+            this.EmployeeSalaryColumnView.Name = "EmployeeSalaryColumnView";
             // 
             // frmSalaryPaymentPolicy
             // 
@@ -365,13 +386,15 @@
         private System.Windows.Forms.BindingSource salaryPolicyBindingSource;
         private System.Windows.Forms.TextBox policyNumberTextBox;
         private System.Windows.Forms.BindingSource employeeBindingSource;
-        private System.Windows.Forms.DataGridViewTextBoxColumn policyNumberDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn policyImplementDateDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn isImplementedDataGridViewCheckBoxColumn;
         private System.Windows.Forms.BindingSource salaryPolicyLineBindingSource;
-        private System.Windows.Forms.DataGridViewComboBoxColumn EmployeeNameColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn EmployeeSalaryColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn employeeNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn employeeSalaryDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn policyNumberDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn EffectiveFrom;
+        private System.Windows.Forms.DataGridViewTextBoxColumn EffectiveTo;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn isImplementedDataGridViewCheckBoxColumn;
+        private System.Windows.Forms.ToolStripSeparator tsSep2;
+        private System.Windows.Forms.ToolStripButton tsbtnSync;
+        private System.Windows.Forms.DataGridViewTextBoxColumn EmployeeID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn EmployeeNameColumnView;
+        private System.Windows.Forms.DataGridViewTextBoxColumn EmployeeSalaryColumnView;
     }
 }

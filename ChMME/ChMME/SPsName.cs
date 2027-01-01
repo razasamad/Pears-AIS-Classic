@@ -56,7 +56,9 @@ namespace ChMME
         /// <summary>
         /// SalaryPayment
         /// </summary>
-        public const string Get_SalaryPayment = "usp_Get_EmployeeSalaryHistory";
+        public const string Get_SalaryPayment = "usp_Get_SalaryPayment";
+        public const string Get_PaidSalaryBalanceSheet = "usp_Get_PaidSalaryBalanceSheet";
+        public const string Get_MonthlySalarySheet = "usp_Get_MonthlySalarySheet";        
         public const string Save_SalaryPayment = "usp_Save_SalaryPayment";
         public const string Del_SalaryPayment = "usp_Del_SalaryPayment";
 
@@ -72,6 +74,7 @@ namespace ChMME
         /// </summary>
         public const string Get_SalaryPolicy = "usp_Get_SalaryPolicy";
         public const string Get_SalaryPolicyLine = "usp_Get_SalaryPolicyLine";
+        public const string Get_PolicyUsageBySalaryMonth = "usp_Get_PolicyUsageBySalaryMonth";
         public const string Save_SalaryPolicy = "usp_Save_SalaryPolicy";
         public const string Del_SalaryPolicy = "usp_Del_SalaryPolicy";
 
@@ -81,7 +84,14 @@ namespace ChMME
         public const string Get_Invoice = "usp_Get_Invoice";
         public const string Get_InvoicePrint = "usp_Get_InvoicePrint";
         public const string Save_Invoice = "usp_Save_Invoice";
-        public const string Del_Invoice = "usp_Del_Invoice";        
+        public const string Del_Invoice = "usp_Del_Invoice";
+
+        /// <summary>
+        /// Sheets
+        /// </summary>
+        public const string Get_InvoiceBalanceSheet = "usp_Get_InvoiceBalanceSheet";
+        public const string Get_SalaryBalanceSheet = "usp_Get_SalaryBalanceSheet";
+        public const string Get_ReceivingBalanceSheet = "usp_Get_ReceivingBalanceSheet";
 
         /// <summary>
         /// Generic

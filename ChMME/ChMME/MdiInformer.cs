@@ -10,8 +10,12 @@ namespace ChMME
         public static bool IsLogin = false;
         public enum Windows
         {
-            None = -1, Employee = 0, Production, Order, ProductionReport, OrderReport, ExpenseReport,
-            CostCalculation, CostCalculationReport, SalaryReport, SalaryPayment, ExpensePayment, ReceivePayment, Policy, Invoice, InvoiceReport
+            None = -1,
+            Employee = 0, Production, Order, CostCalculation, Policy, Invoice,
+            SalaryPayment, ExpensePayment, ReceivePayment,
+            MonthlySalarySheet, PaidSalaryBalanceSheet, InvoiceBalanceSheet, ReceivePaymentBalanceSheet,
+            OrderReport, ProductionReport, CostCalculationReport, InvoiceReport, ExpenseReport,
+            PaidSalaryBalanceReport, MonthlySalaryReport, ReceivingBalanceReport
         };
         private static Dictionary<Windows, Form> _openWindows = new Dictionary<Windows, Form>();
 
@@ -44,6 +48,22 @@ namespace ChMME
                 _openWindows.Add(windowName, formToOpen);
                 isOpen = false;
             }
+
+            return isOpen;
+        }
+
+        /// <summary>
+        /// This window is currently opened or not
+        /// </summary>
+        /// <param name="windowName"></param>
+        /// <returns></returns>
+        public static bool IsOpen(Windows windowName)
+        {
+            bool isOpen = false;
+
+            // if window is not open
+            if (_openWindows.ContainsKey(windowName))
+                isOpen = true;
 
             return isOpen;
         }

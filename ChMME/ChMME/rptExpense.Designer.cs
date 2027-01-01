@@ -32,7 +32,7 @@
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource2 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptExpense));
-            this.ExpenseBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.ExpensePaymentBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.rptvBilling = new Microsoft.Reporting.WinForms.ReportViewer();
             this.dtpkrFromDate = new System.Windows.Forms.DateTimePicker();
             this.dtpkrToDate = new System.Windows.Forms.DateTimePicker();
@@ -45,13 +45,13 @@
             this.toolStripLabel10 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripLabel8 = new System.Windows.Forms.ToolStripLabel();
             this.rptvExpense = new Microsoft.Reporting.WinForms.ReportViewer();
-            ((System.ComponentModel.ISupportInitialize)(this.ExpenseBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ExpensePaymentBindingSource)).BeginInit();
             this.tslblBar.SuspendLayout();
             this.SuspendLayout();
             // 
-            // ExpenseBindingSource
+            // ExpensePaymentBindingSource
             // 
-            this.ExpenseBindingSource.DataSource = typeof(ChMME.BO.ExpensePayment);
+            this.ExpensePaymentBindingSource.DataSource = typeof(ChMME.BO.ExpensePayment);
             // 
             // rptvBilling
             // 
@@ -168,8 +168,8 @@
             // rptvExpense
             // 
             this.rptvExpense.Dock = System.Windows.Forms.DockStyle.Fill;
-            reportDataSource2.Name = "dsExpense";
-            reportDataSource2.Value = this.ExpenseBindingSource;
+            reportDataSource2.Name = "objExpensePayment";
+            reportDataSource2.Value = this.ExpensePaymentBindingSource;
             this.rptvExpense.LocalReport.DataSources.Add(reportDataSource2);
             this.rptvExpense.LocalReport.ReportEmbeddedResource = "ChMME.rptExpense.rdlc";
             this.rptvExpense.Location = new System.Drawing.Point(0, 44);
@@ -199,7 +199,7 @@
             this.Text = "Expense Sheet";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.rptExpense_FormClosing);
             this.Load += new System.EventHandler(this.rptExpense_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.ExpenseBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ExpensePaymentBindingSource)).EndInit();
             this.tslblBar.ResumeLayout(false);
             this.tslblBar.PerformLayout();
             this.ResumeLayout(false);
@@ -221,6 +221,6 @@
         private System.Windows.Forms.ToolStripButton tsbtnPrint;
         private System.Windows.Forms.ToolStripLabel toolStripLabel8;
         private Microsoft.Reporting.WinForms.ReportViewer rptvExpense;
-        private System.Windows.Forms.BindingSource ExpenseBindingSource;
+        private System.Windows.Forms.BindingSource ExpensePaymentBindingSource;
     }
 }

@@ -50,7 +50,8 @@ BEGIN
 	
 		Select	I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],I.[PkInvoiceID],I.[DeliveredSuits],I.[DeliveryInFabricLength],I.[InvoiceDate],
 				I.[FkOrderID],
-				Cast(I.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
+				Cast(I.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount,
+				Cast(I.[InvoiceBalance] as decimal(12,2)) as InvoiceBalance
 		From	[Invoice] I
 		Inner Join	[Order] O	On O.[PkOrderID] = I.[FkOrderID]
 		Inner Join	[Party] P	On P.[PkPartyID] = O.[FkPartyID]
@@ -65,7 +66,8 @@ BEGIN
 	
 		Select	I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],I.[PkInvoiceID],I.[DeliveredSuits],I.[DeliveryInFabricLength],I.[InvoiceDate],
 				I.[FkOrderID],
-				Cast(I.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
+				Cast(I.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount,
+				Cast(I.[InvoiceBalance] as decimal(12,2)) as InvoiceBalance
 		From	[Invoice] I
 		Inner Join	[Order] O	On O.[PkOrderID] = I.[FkOrderID]
 		Inner Join	[Party] P	On P.[PkPartyID] = O.[FkPartyID]

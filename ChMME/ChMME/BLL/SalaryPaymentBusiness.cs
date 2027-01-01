@@ -32,12 +32,21 @@ namespace ChMME.BLL
             return ChocosDb.ExecuteDataSet(SPsName.Get_SalaryPayment, empId, fromDate, toDate).Tables[0];
         }
 
-        public static bool SaveSalaryPayment
-            (DateTime salaryPaymentDate, int toEmployeeID, double paidSalaryAmount, int underSalaryPaymentPolicyID, DateTime salaryOfMonth)
+        public static DataTable GetMonthlySalarySheet(DateTime forMonth)
+        {
+            return ChocosDb.ExecuteDataSet(SPsName.Get_MonthlySalarySheet, forMonth).Tables[0];
+        }
+
+        public static DataTable GetPaidSalaryBalanceSheet(DateTime forMonth)
+        {
+            return ChocosDb.ExecuteDataSet(SPsName.Get_PaidSalaryBalanceSheet, forMonth).Tables[0];
+        }
+
+        public static bool SaveSalaryPayment(SalaryPayment payment)
         {
             int result = -1;
-            result = ChocosDb.ExecuteNonQuery(SPsName.Save_SalaryPayment, toEmployeeID, paidSalaryAmount, underSalaryPaymentPolicyID,
-                salaryOfMonth, salaryPaymentDate);
+            result = ChocosDb.ExecuteNonQuery(SPsName.Save_SalaryPayment, payment.FkEmployeeID, payment.PaidSalaryAmount, payment.FkSalaryPaymentPolicyID,
+                payment.SalaryOfMonth, payment.SalaryPaymentDate);
 
             return result > 0;
         }

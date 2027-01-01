@@ -7,6 +7,13 @@ namespace ChMME.BO
 {
     class ReceivePayment
     {
+        string _InvoiceNumber;
+        public string InvoiceNumber
+        {
+            get { return _InvoiceNumber; }
+            set { _InvoiceNumber = value; }
+        }
+
         int _PkReceivePaymentID;
         public int PkReceivePaymentID
         {
@@ -14,18 +21,11 @@ namespace ChMME.BO
             set { _PkReceivePaymentID = value; }
         }
 
-        int _FkInvoiceID;
-        public int FkInvoiceID
+        double _ReceivingBalance;
+        public double ReceivingBalance
         {
-            get { return _FkInvoiceID; }
-            set { _FkInvoiceID = value; }
-        }
-
-        double _InvoiceBalance;
-        public double InvoiceBalance
-        {
-            get { return _InvoiceBalance; }
-            set { _InvoiceBalance = value; }
+            get { return _ReceivingBalance; }
+            set { _ReceivingBalance = value; }
         }
 
         double _ReceivedAmount;

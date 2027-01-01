@@ -10,19 +10,23 @@
     </DataSource>
   </DataSources>
   <DataSets>
-    <DataSet Name="dsExpense">
+    <DataSet Name="objExpensePayment">
       <Fields>
-        <Field Name="AccountOf">
-          <DataField>AccountOf</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="Date">
-          <DataField>Date</DataField>
+        <Field Name="ExpenseMonth">
+          <DataField>ExpenseMonth</DataField>
           <rd:TypeName>System.DateTime</rd:TypeName>
         </Field>
-        <Field Name="Money">
-          <DataField>Money</DataField>
-          <rd:TypeName>System.Decimal</rd:TypeName>
+        <Field Name="ExpensePaidAmount">
+          <DataField>ExpensePaidAmount</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="ExpensePaymentName">
+          <DataField>ExpensePaymentName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PkExpensePaymentID">
+          <DataField>PkExpensePaymentID</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
       </Fields>
       <Query>
@@ -31,8 +35,8 @@
       </Query>
       <rd:DataSetInfo>
         <rd:DataSetName>ChMME.BO</rd:DataSetName>
-        <rd:TableName>Expense</rd:TableName>
-        <rd:ObjectDataSourceType>ChMME.BO.Expense, ChMME, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+        <rd:TableName>ExpensePayment</rd:TableName>
+        <rd:ObjectDataSourceType>ChMME.BO.ExpensePayment, ChMME, Version=2.0.1.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
       </rd:DataSetInfo>
     </DataSet>
   </DataSets>
@@ -183,7 +187,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=FormatDateTime(Fields!Date.Value, DateFormat.ShortDate)</Value>
+                              <Value>=FormatDateTime(Fields!ExpenseMonth.Value, DateFormat.ShortDate)</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>8pt</FontSize>
@@ -212,14 +216,14 @@
                 </TablixCell>
                 <TablixCell>
                   <CellContents>
-                    <Textbox Name="AccountOf">
+                    <Textbox Name="ExpensePaymentName">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
                       <Paragraphs>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!AccountOf.Value</Value>
+                              <Value>=Fields!ExpensePaymentName.Value</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>8pt</FontSize>
@@ -232,7 +236,7 @@
                           </Style>
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>AccountOf</rd:DefaultName>
+                      <rd:DefaultName>ExpensePaymentName</rd:DefaultName>
                       <Style>
                         <Border>
                           <Color>#e5e5e5</Color>
@@ -248,14 +252,14 @@
                 </TablixCell>
                 <TablixCell>
                   <CellContents>
-                    <Textbox Name="Money1">
+                    <Textbox Name="ExpensePaidAmount">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
                       <Paragraphs>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=FormatNumber(Fields!Money.Value, 2)</Value>
+                              <Value>=Fields!ExpensePaidAmount.Value</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>8pt</FontSize>
@@ -268,7 +272,7 @@
                           </Style>
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Money1</rd:DefaultName>
+                      <rd:DefaultName>ExpensePaidAmount</rd:DefaultName>
                       <Style>
                         <Border>
                           <Color>#e5e5e5</Color>
@@ -296,7 +300,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>="Grand Total :        " + FormatNumber(Sum(Fields!Money.Value), 2)</Value>
+                              <Value>="Grand Total :        " + FormatNumber(Sum(Fields!ExpensePaidAmount.Value), 2)</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>9pt</FontSize>
@@ -351,8 +355,8 @@
             </TablixMember>
           </TablixMembers>
         </TablixRowHierarchy>
-        <DataSetName>dsExpense</DataSetName>
-        <Left>1.63146in</Left>
+        <DataSetName>objExpensePayment</DataSetName>
+        <Left>1.63145in</Left>
         <Height>0.75in</Height>
         <Width>8.42709in</Width>
         <Style>

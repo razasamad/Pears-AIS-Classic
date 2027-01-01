@@ -3,7 +3,8 @@ using System.Data;
 using System.Text;
 using System.Windows.Forms;
 using ChMME.BLL;
-using BO = ChMME.BO;
+using ChMME.BO;
+using System.Transactions;
 
 namespace ChMME
 {
@@ -20,9 +21,23 @@ namespace ChMME
         {
             try
             {
-                SalaryPaymentBusiness.SaveSalaryPayment(salaryPaymentDateDateTimePicker.Value, Convert.ToInt32(employeeNameComboBox.SelectedValue),
-                    Convert.ToDouble(paidSalaryAmountTextBox.Text), Convert.ToInt32(policyNumberComboBox.SelectedValue), salaryOfMonthDateTimePicker.Value);
-                MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+                SalaryPayment payment = new SalaryPayment()
+                {
+                    FkEmployeeID = Convert.ToInt32(employeeNameComboBox.SelectedValue),
+                    FkSalaryPaymentPolicyID = Convert.ToInt32((salaryPolicyBindingSource.Current as DataRowView)["PkSalaryPaymentPolicyID"]),
+                    PaidSalaryAmount = HelperFunction.GetUpto2Decimals(Convert.ToDouble(paidSalaryAmountTextBox.Text)),
+                    SalaryOfMonth = salaryOfMonthDateTimePicker.Value,
+                    SalaryPaymentDate = salaryPaymentDateDateTimePicker.Value
+                };
+
+                using (TransactionScope tran = new TransactionScope())
+                {
+                    if (SalaryPaymentBusiness.SaveSalaryPayment(payment))
+                    {
+                        tran.Complete();
+                        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+                    }
+                }
             }
             catch (Exception exp)
             {
@@ -34,17 +49,17 @@ namespace ChMME
         {
             SetFieldsEnable();
             SetButtonsEnable(add: true, search: true);
-            WindowState = FormWindowState.Maximized;
 
             try
             {
-                DataTable salariedEmployeeTable = EmployeeBusiness.GetEmployees(-1);
-                DataRow row = salariedEmployeeTable.NewRow();
-                row["PkEmployeeID"] = 0;
+                DataTable employees = EmployeeBusiness.GetEmployees(employeeType: -1);
+                DataRow row = employees.NewRow();
+                row["PkEmployeeID"] = -1;
                 row["EmployeeName"] = "[Select Employee]";
-                salariedEmployeeTable.Rows.InsertAt(row, 0);
+                employees.Rows.InsertAt(row, 0);
 
-                employeeBindingSource.DataSource = salariedEmployeeTable;
+                employeeBindingSource.DataSource = employees;
+
                 salaryPolicyBindingSource.DataSource = SalaryPaymentPolicyBusiness.GetSalaryPaymentPolicy(onlyActive: true);
             }
             catch (Exception exp)
@@ -54,60 +69,18 @@ namespace ChMME
 
             ClearFields(true);
             salaryPaymentDateDateTimePicker.Focus();
+            WindowState = FormWindowState.Maximized;
         }
 
         private void ClearFields(bool isClearAll = false)
-        {/*
+        {
             if (isClearAll)
             {
-                designNameTextBox.Text =
-                fabricNameTextBox.Text = string.Empty;
-                operatorComboBox.SelectedIndex =
-                helperComboBox.SelectedIndex = 0;
-
-                if (billNumberComboBox.Items.Count > 0)
-                    billNumberComboBox.SelectedIndex = 0;
             }
-
-            colorCodeTextBox.Text =
-            headOffTextBox.Text =
-            numberOfRoundsTextBox.Text =
-            sequenceTextBox.Text =
-            zariTextBox.Text =
-            stitchPerYardTextBox.Text =
-            numberOfSuitsTextBox.Text =
-            totalYardTextBox.Text =
-            currentStitchTextBox.Text = string.Empty;
-
-            if (operatorComboBox.Items.Count > 0)
-                operatorComboBox.SelectedIndex = 0;
-            if (helperComboBox.Items.Count > 0)
-                helperComboBox.SelectedIndex = 0;*/
         }
 
-        private void SetFieldsEnable(bool partyName = true, bool designName = true, bool fabricName = true, bool operatorCombo = true,
-            bool helperCombo = true, bool designStitch = false, bool colorCode = false, bool description = false, bool previousStitch = false,
-            bool headOff = false, bool numberOfRounds = false, bool sequence = false, bool zari = false, bool stitchYard = false,
-            bool suits = false, bool totalYard = false, bool totalStitch = false, bool currentStitch = false, bool grid = false)
-        {/*
-            partyNameCombobox.Enabled = partyName;
-            designNameTextBox.Enabled = designName;
-            fabricNameTextBox.Enabled = fabricName;
-            cboOperator.Enabled = operatorCombo;
-            cboHelper.Enabled = helperCombo;
-            designStitchTextBox.Enabled = designStitch;
-            colorCodeTextBox.Enabled = colorCode;
-            descriptionTextBox.Enabled = description;
-            headOffTextBox.Enabled = headOff;
-            numberOfRoundsTextBox.Enabled = numberOfRounds;
-            sequenceTextBox.Enabled = sequence;
-            zariTextBox.Enabled = zari;
-            stitchYardTextBox.Enabled = stitchYard;
-            suitsTextBox.Enabled = suits;
-            totalYardTextBox.Enabled = totalYard;
-            totalStitchTextBox.Enabled = totalStitch;
-            currentStitchTextBox.Enabled = currentStitch;*/
-
+        private void SetFieldsEnable(bool grid = false)
+        {
             gbSearchResult.Visible = grid;
         }
 
@@ -170,8 +143,7 @@ namespace ChMME
                 salaryPaymentBindingSource.Position = grdSearch.SelectedRows[0].Index;
                 selectedValue = Convert.ToInt32((salaryPaymentBindingSource.Current as DataRowView).Row["PkSalaryPaymentID"]);
 
-                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
-                    true, true, true, true, true, true, true, true, true);
+                SetFieldsEnable(grid: true);
 
                 SetButtonsEnable(add: true, remove: true, save: false, search: true);
             }
@@ -180,8 +152,7 @@ namespace ChMME
         private void tsbtnAdd_Click(object sender, EventArgs e)
         {
             ClearFields(true);
-            SetFieldsEnable(true, true, true, true, true, true, true, true,
-                true, true, true, true, true, true, true, true, true, true, true);
+            SetFieldsEnable(grid: true);
             SetButtonsEnable(save: true, search: true);
         }
     }

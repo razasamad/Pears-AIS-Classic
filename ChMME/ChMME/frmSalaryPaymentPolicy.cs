@@ -1,11 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
-using System.Text;
 using System.Transactions;
 using System.Windows.Forms;
 using ChMME.BLL;
 using ChMME.BO;
-using System.Linq;
 
 namespace ChMME
 {
@@ -14,18 +13,27 @@ namespace ChMME
         public frmSalaryPaymentPolicy()
         {
             InitializeComponent();
+
+            FormClosing += new FormClosingEventHandler(frmSalaryPaymentPolicy_FormClosing);
+        }
+
+        void frmSalaryPaymentPolicy_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            MdiInformer.CloseWindow(MdiInformer.Windows.Policy);
         }
 
         #region Events
         private void tsbtnSave_Click(object sender, EventArgs e)
         {
-            grdEmployeeSalary.EndEdit();
+            salaryPolicyLineBindingSource.EndEdit();
 
             try
             {
                 using (TransactionScope tran = new TransactionScope())
                 {
-                    if (SalaryPaymentPolicyBusiness.SaveSalaryPaymentPolicy(policyNumberTextBox.Text, SalaryPolicyLine.SetSalaryPolicy(grdEmployeeSalary)))
+                    IEnumerable<SalaryPolicyLine> lines = salaryPolicyLineBindingSource.List as IEnumerable<SalaryPolicyLine>;
+
+                    if (SalaryPaymentPolicyBusiness.SaveSalaryPaymentPolicy(policyNumberTextBox.Text, -1, SalaryPolicyLine.SetSalaryPolicy(lines)))
                         MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
 
                     tran.Complete();
@@ -46,18 +54,28 @@ namespace ChMME
             SetButtonsEnable(add: true, search: true);
             WindowState = FormWindowState.Maximized;
 
-            employeeBindingSource.DataSource = EmployeeBusiness.GetEmployees(-1);
+            employeeBindingSource.DataSource = EmployeeBusiness.GetEmployees(2);
         }
 
         private void tsbtnAdd_Click(object sender, EventArgs e)
         {
-            salaryPolicyBindingSource.SuspendBinding();
-            ClearFields(true);
-            SetFieldsEnable(true, true, true, true, true, true, true, true,
-                true, true, true, true, true, true, true, true, true, true, false);
-            SetButtonsEnable(save: true, search: true);
+            int? policyId = SalaryPaymentPolicyBusiness.GetPolicyUsageBySalaryMonth(DateTime.Now);
 
-            policyNumberTextBox.Text = BaseBusiness.GenerateCode("PLN", "SalaryPaymentPolicy");
+            // if some policy already in use
+            if (policyId.HasValue)
+            {
+                MessageBox.Show("Cannot Allow to create new policy");
+            }
+            else
+            {
+                AddAllEmployeesForPolicy();
+
+                ClearFields(true);
+                SetFieldsEnable(isReadonly: false, policyGrid: true);
+                SetButtonsEnable(save: true, search: true);
+
+                policyNumberTextBox.Text = BaseBusiness.GenerateCode("PLN", "SalaryPaymentPolicy");
+            }
         }
 
         private void tsbtnDelete_Click(object sender, EventArgs e)
@@ -91,6 +109,7 @@ namespace ChMME
 
             ClearFields();
             SetButtonsEnable(search: true, add: true, save: true, remove: true);
+            SetFieldsEnable();
 
             try
             {
@@ -105,7 +124,7 @@ namespace ChMME
 
                     salaryPolicyBindingSource.DataSource = table;
 
-                    SetFieldsEnable(grid: true);
+                    SetFieldsEnable(searchGrid: true);
                 }
                 else
                 {
@@ -121,6 +140,11 @@ namespace ChMME
             ClearFields(true);
         }
 
+        private void tsbtnSync_Click(object sender, EventArgs e)
+        {
+            AddNewEmployeesForPolicy();
+        }
+
         private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
             if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
@@ -131,11 +155,10 @@ namespace ChMME
                 {
                     salaryPolicyLineBindingSource.DataSource =
                         SalaryPaymentPolicyBusiness.GetSalaryPaymentPolicyLine(Convert.ToInt32((salaryPolicyBindingSource.Current as DataRowView)["PkSalaryPaymentPolicyID"]));
+
+                    SetFieldsEnable(policyGrid: true, searchGrid: true);
                 }
                 catch { }
-
-                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
-                    true, true, true, true, true, true, true, true, true);
             }
         }
         #endregion
@@ -156,30 +179,70 @@ namespace ChMME
             tsbtnSearch.Enabled = search;
         }
 
-        private void SetFieldsEnable(bool partyName = true, bool designName = true, bool fabricName = true, bool operatorCombo = true,
-            bool helperCombo = true, bool designStitch = false, bool colorCode = false, bool description = false, bool previousStitch = false,
-            bool headOff = false, bool numberOfRounds = false, bool sequence = false, bool zari = false, bool stitchYard = false,
-            bool suits = false, bool totalYard = false, bool totalStitch = false, bool currentStitch = false, bool grid = false)
-        {/*
-            partyNameCombobox.Enabled = partyName;
-            designNameTextBox.Enabled = designName;
-            fabricNameTextBox.Enabled = fabricName;
-            cboOperator.Enabled = operatorCombo;
-            cboHelper.Enabled = helperCombo;
-            designStitchTextBox.Enabled = designStitch;
-            colorCodeTextBox.Enabled = colorCode;
-            descriptionTextBox.Enabled = description;
-            headOffTextBox.Enabled = headOff;
-            numberOfRoundsTextBox.Enabled = numberOfRounds;
-            sequenceTextBox.Enabled = sequence;
-            zariTextBox.Enabled = zari;
-            stitchYardTextBox.Enabled = stitchYard;
-            suitsTextBox.Enabled = suits;
-            totalYardTextBox.Enabled = totalYard;
-            totalStitchTextBox.Enabled = totalStitch;
-            currentStitchTextBox.Enabled = currentStitch;*/
+        private void AddAllEmployeesForPolicy()
+        {
+            salaryPolicyLineBindingSource.Clear();
 
-            gbSearchResult.Visible = grid;
+            DataTable employee = EmployeeBusiness.GetEmployees(2);
+
+            foreach (DataRow record in employee.Rows)
+            {
+                salaryPolicyLineBindingSource.Add(
+                    new SalaryPolicyLine()
+                    {
+                        EmployeeID = Convert.ToInt32(record["PkEmployeeID"]),
+                        EmployeeName = Convert.ToString(record["EmployeeName"]),
+                        EmployeeSalary = 0
+                    });
+            }
+        }
+
+        private void AddNewEmployeesForPolicy()
+        {
+            DataTable employee = EmployeeBusiness.GetEmployees(2);
+            string empName;
+            int empID;
+
+            foreach (DataRow emp in employee.Rows)
+            {
+                // add this employee
+                empID = Convert.ToInt32(emp["PkEmployeeID"]);
+                empName = Convert.ToString(emp["EmployeeName"]);
+
+                BindingSource policy = salaryPolicyLineBindingSource;
+
+                salaryPolicyLineBindingSource.Filter = "EmployeeName = '" + empName + "'";
+
+
+                if (grdEmployeeSalary.Rows.Count == 0)
+                {
+                    salaryPolicyLineBindingSource.List.Add(
+                        new SalaryPolicyLine() { EmployeeID = empID, EmployeeName = empName });
+                }
+
+                // find in the list
+                //object policyLine = policy[policy.IndexOf(policy.Find("EmployeeID", empID))];
+
+                // if not exists in the list then add
+                //if (policyLine == null)
+                //{
+                //    salaryPolicyLineBindingSource.List.Add(
+                //        new SalaryPolicyLine() { EmployeeID = empID, EmployeeName = empName });
+                //}
+            }
+        }
+
+        private void SetFieldsEnable(
+            bool isReadonly = true,
+            bool policyGrid = false,
+            bool searchGrid = false)
+        {
+            gbSearchResult.Visible = searchGrid;
+            grdEmployeeSalary.Visible = policyGrid;
+
+            // if in Add Mode, means Non-Readonly Grid
+            // if in View Mode, means Readonly Grid
+            grdEmployeeSalary.ReadOnly = isReadonly;
         }
 
         private void ClearFields(bool isClearAll = false)

@@ -43,9 +43,9 @@
             this.gbSearchResult = new System.Windows.Forms.GroupBox();
             this.grdSearch = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.expensePaidAmountTextBox = new System.Windows.Forms.TextBox();
             this.expensePaymentNameTextBox = new System.Windows.Forms.TextBox();
             this.expensePaymentDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
+            this.expensePaidAmountTextBox = new System.Windows.Forms.TextBox();
             expensePaidAmountLabel = new System.Windows.Forms.Label();
             expensePaymentNameLabel = new System.Windows.Forms.Label();
             expensePaymentDateLabel = new System.Windows.Forms.Label();
@@ -59,7 +59,7 @@
             // 
             expensePaidAmountLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             expensePaidAmountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            expensePaidAmountLabel.Location = new System.Drawing.Point(328, 52);
+            expensePaidAmountLabel.Location = new System.Drawing.Point(327, 88);
             expensePaidAmountLabel.Name = "expensePaidAmountLabel";
             expensePaidAmountLabel.Size = new System.Drawing.Size(160, 22);
             expensePaidAmountLabel.TabIndex = 7;
@@ -70,7 +70,7 @@
             // 
             expensePaymentNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             expensePaymentNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            expensePaymentNameLabel.Location = new System.Drawing.Point(317, 90);
+            expensePaymentNameLabel.Location = new System.Drawing.Point(316, 52);
             expensePaymentNameLabel.Name = "expensePaymentNameLabel";
             expensePaymentNameLabel.Size = new System.Drawing.Size(171, 22);
             expensePaymentNameLabel.TabIndex = 11;
@@ -81,7 +81,7 @@
             // 
             expensePaymentDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             expensePaymentDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            expensePaymentDateLabel.Location = new System.Drawing.Point(314, 14);
+            expensePaymentDateLabel.Location = new System.Drawing.Point(313, 16);
             expensePaymentDateLabel.Name = "expensePaymentDateLabel";
             expensePaymentDateLabel.Size = new System.Drawing.Size(174, 22);
             expensePaymentDateLabel.TabIndex = 9;
@@ -211,30 +211,22 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.Transparent;
-            this.panel1.Controls.Add(expensePaidAmountLabel);
+            this.panel1.Controls.Add(this.expensePaymentNameTextBox);
+            this.panel1.Controls.Add(this.expensePaymentDateDateTimePicker);
             this.panel1.Controls.Add(this.expensePaidAmountTextBox);
             this.panel1.Controls.Add(expensePaymentNameLabel);
-            this.panel1.Controls.Add(this.expensePaymentNameTextBox);
             this.panel1.Controls.Add(expensePaymentDateLabel);
-            this.panel1.Controls.Add(this.expensePaymentDateDateTimePicker);
+            this.panel1.Controls.Add(expensePaidAmountLabel);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 44);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1008, 126);
             this.panel1.TabIndex = 44;
             // 
-            // expensePaidAmountTextBox
-            // 
-            this.expensePaidAmountTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.expensePaidAmountTextBox.Location = new System.Drawing.Point(494, 52);
-            this.expensePaidAmountTextBox.Name = "expensePaidAmountTextBox";
-            this.expensePaidAmountTextBox.Size = new System.Drawing.Size(200, 22);
-            this.expensePaidAmountTextBox.TabIndex = 8;
-            // 
             // expensePaymentNameTextBox
             // 
             this.expensePaymentNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.expensePaymentNameTextBox.Location = new System.Drawing.Point(494, 90);
+            this.expensePaymentNameTextBox.Location = new System.Drawing.Point(495, 52);
             this.expensePaymentNameTextBox.Name = "expensePaymentNameTextBox";
             this.expensePaymentNameTextBox.Size = new System.Drawing.Size(200, 22);
             this.expensePaymentNameTextBox.TabIndex = 12;
@@ -243,10 +235,18 @@
             // 
             this.expensePaymentDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.expensePaymentDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.expensePaymentDateDateTimePicker.Location = new System.Drawing.Point(494, 14);
+            this.expensePaymentDateDateTimePicker.Location = new System.Drawing.Point(495, 16);
             this.expensePaymentDateDateTimePicker.Name = "expensePaymentDateDateTimePicker";
             this.expensePaymentDateDateTimePicker.Size = new System.Drawing.Size(200, 22);
             this.expensePaymentDateDateTimePicker.TabIndex = 10;
+            // 
+            // expensePaidAmountTextBox
+            // 
+            this.expensePaidAmountTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.expensePaidAmountTextBox.Location = new System.Drawing.Point(495, 88);
+            this.expensePaidAmountTextBox.Name = "expensePaidAmountTextBox";
+            this.expensePaidAmountTextBox.Size = new System.Drawing.Size(200, 22);
+            this.expensePaidAmountTextBox.TabIndex = 8;
             // 
             // frmExpensePmt
             // 

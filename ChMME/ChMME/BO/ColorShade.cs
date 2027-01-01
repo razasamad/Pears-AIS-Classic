@@ -59,7 +59,8 @@ namespace ChMME.BO
 
             foreach (DataGridViewRow row in grdShades.Rows)
             {
-                list.ShadeName[index] = Convert.ToString(row.Cells["ShadeNameColumn"].Value);
+                string name = Convert.ToString(row.Cells["ShadeNameColumn"].Value);
+                list.ShadeName[index] = string.IsNullOrEmpty(name) ? "-" : name;
 
                 if (!String.IsNullOrEmpty(row.Cells["ShadeQtyColumn"].Value.ToString()))
                     list.ShadeNameQty[index] = Convert.ToDecimal(row.Cells["ShadeQtyColumn"].Value);

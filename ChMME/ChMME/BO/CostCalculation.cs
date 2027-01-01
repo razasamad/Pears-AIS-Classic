@@ -56,8 +56,8 @@ namespace ChMME.BO
             set { _SequncePurchasePrice = value; }
         }
 
-        double _TotalConsumedCone;
-        public double TotalConsumedCone
+        int _TotalConsumedCone;
+        public int TotalConsumedCone
         {
             get { return _TotalConsumedCone; }
             set { _TotalConsumedCone = value; }

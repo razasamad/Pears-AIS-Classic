@@ -55,18 +55,21 @@ namespace ChMME
         public static string SetDesignDescription(params CheckBox[] designDescList)
         {
             StringBuilder strb = new StringBuilder();
-            int count = 0;
 
             foreach (CheckBox item in designDescList)
             {
-                count++;
                 if (item.Checked)
                 {
                     strb.Append(item.Text);
 
-                    if (count != designDescList.Length)
-                        strb.Append("|");
+                    //if (count != designDescList.Length)
+                    strb.Append("|");
                 }
+            }
+
+            if (!string.IsNullOrEmpty(strb.ToString()))
+            {
+                strb = strb.Remove(strb.Length - 1, 1);
             }
 
             return strb.ToString();
@@ -74,20 +77,21 @@ namespace ChMME
 
         public static void GetDesignDescription(string fromDB_DescList, params CheckBox[] designDescList)
         {
-            int index = 0;
+            //int index = 0;
             string[] checkList = fromDB_DescList.Split('|');
 
-            foreach (CheckBox item in designDescList)
+            foreach (CheckBox checkBx in designDescList)
             {
-                if (checkList[index] == item.Text)
-                {
-                    item.Checked = true;
+                checkBx.Checked = false;
 
-                    if (++index >= checkList.Length)
+                foreach (string mark in checkList)
+                {
+                    if (checkBx.Text == mark)
+                    {
+                        checkBx.Checked = true;
                         break;
+                    }
                 }
-                else
-                    item.Checked = false;
             }
         }
 

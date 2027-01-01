@@ -1,17 +1,13 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Data;
 using System.Windows.Forms;
 using ChMME.BLL;
-using ChMME.BO;
+using Microsoft.Reporting.WinForms;
 
 namespace ChMME
 {
     public partial class rptExpense : Form
     {
-        private ArrayList employeeList = new ArrayList();
-
         public rptExpense()
         {
             InitializeComponent();
@@ -29,8 +25,8 @@ namespace ChMME
         private void rptExpense_Load(object sender, EventArgs e)
         {
             WindowState = FormWindowState.Maximized;
-            //dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
-            dtpkrToDate.Text = dtpkrFromDate.Text = DateTime.Now.ToString();
+            dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
+            dtpkrToDate.Text = DateTime.Now.ToString();
         }
 
         private void rptExpense_FormClosing(object sender, FormClosingEventArgs e)
@@ -46,27 +42,24 @@ namespace ChMME
 
         private void tsbtnSearch_Click(object sender, EventArgs e)
         {
-            ExpenseBindingSource.DataSource = ReportSource();
+            //reset the report viewer
+            rptvExpense.Reset();
+
+            //set processing to local mode
+            rptvExpense.ProcessingMode = ProcessingMode.Local;
+            rptvExpense.LocalReport.DataSources.Clear();
+            rptvExpense.LocalReport.ReportPath = null;
+            rptvExpense.LocalReport.ReportEmbeddedResource = "ChMME.rptExpense.rdlc";
+
+            rptvExpense.LocalReport.DataSources.Add(ReportSource());
             rptvExpense.RefreshReport();
         }
 
-        private List<ExpensePayment> ReportSource()
+        private ReportDataSource ReportSource()
         {
-            List<ExpensePayment> list = null;
+            DataTable table = ExpensePaymentBusiness.GetExpense(dtpkrFromDate.Value, dtpkrToDate.Value);
 
-            DateTime fromDate = dtpkrFromDate.Value;
-            DateTime toDate = dtpkrToDate.Value;
-
-            // from day of From-Month
-            fromDate = fromDate.AddDays(-fromDate.Day + 1);
-
-            // to last day of To-Month
-            toDate = toDate.AddMonths(1).AddDays(-toDate.Day);
-
-
-            list = ExpensePaymentBusiness.GetAllExpensePrint(fromDate, toDate);
-
-            return list;
+            return new ReportDataSource("objExpensePayment", table);
         }
     }
 }
