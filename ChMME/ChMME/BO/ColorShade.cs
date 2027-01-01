@@ -9,6 +9,34 @@ namespace ChMME.BO
 {
     class ColorShade
     {
+        //DataColumn _ShadeNameColumn = new DataColumn("ShadeNameColumn");
+        //public DataColumn ShadeNameColumn
+        //{
+        //    get { return _ShadeNameColumn; }
+        //    set { _ShadeNameColumn = value; }
+        //}
+
+        //DataColumn _ShadeNameQtyColumn = new DataColumn("ShadeNameQtyColumn");
+        //public DataColumn ShadeNameQtyColumn
+        //{
+        //    get { return _ShadeNameQtyColumn; }
+        //    set { _ShadeNameQtyColumn = value; }
+        //}
+
+        string _ShadeNameColumn;
+        public string ShadeNameColumn
+        {
+            get { return _ShadeNameColumn; }
+            set { _ShadeNameColumn = value; }
+        }
+
+        string _ShadeNameQtyColumn;
+        public string ShadeNameQtyColumn
+        {
+            get { return _ShadeNameQtyColumn; }
+            set { _ShadeNameQtyColumn = value; }
+        }
+
         String[] _ShadeName = new String[5];
         public String[] ShadeName
         {
@@ -16,8 +44,8 @@ namespace ChMME.BO
             set { _ShadeName = value; }
         }
 
-        String[] _ShadeNameQty = new String[5];
-        public String[] ShadeNameQty
+        Decimal[] _ShadeNameQty = new Decimal[5];
+        public Decimal[] ShadeNameQty
         {
             get { return _ShadeNameQty; }
             set { _ShadeNameQty = value; }
@@ -32,7 +60,9 @@ namespace ChMME.BO
             foreach (DataGridViewRow row in grdShades.Rows)
             {
                 list.ShadeName[index] = Convert.ToString(row.Cells["ShadeNameColumn"].Value);
-                list.ShadeNameQty[index] = Convert.ToString(row.Cells["ShadeQtyColumn"].Value);
+
+                if (!String.IsNullOrEmpty(row.Cells["ShadeQtyColumn"].Value.ToString()))
+                    list.ShadeNameQty[index] = Convert.ToDecimal(row.Cells["ShadeQtyColumn"].Value);
 
                 index++;
             }
@@ -48,6 +78,33 @@ namespace ChMME.BO
             foreach (string record in shades.ShadeName)
             {
                 list.Rows.Add(record, shades.ShadeNameQty[index++]);
+            }
+
+            return list;
+        }
+
+        public static DataTable GetColorShades(DataRowView fromProduction)
+        {
+            DataTable list = new DataTable();
+            list.Columns.AddRange(new DataColumn[] {
+                                        new DataColumn() { ColumnName = "ShadeNameColumn" },
+                                        new DataColumn() { ColumnName = "ShadeNameQtyColumn" }});
+
+            int index = 0;
+            List<string> shadeName = new List<string>(), shadeQty = new List<string>();
+
+            foreach (DataColumn col in fromProduction.DataView.Table.Columns)
+            {
+                if (col.ColumnName.StartsWith("Color"))
+                    shadeName.Add(fromProduction[col.ColumnName].ToString());
+
+                else if (col.ColumnName.StartsWith("Shade"))
+                    shadeQty.Add(fromProduction[col.ColumnName].ToString());
+            }
+
+            foreach (string shade in shadeName)
+            {
+                list.Rows.Add(shade, shadeQty[index++]);
             }
 
             return list;

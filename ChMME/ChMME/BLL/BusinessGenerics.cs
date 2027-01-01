@@ -12,11 +12,13 @@ namespace ChMME.BLL
         /// Queries
         /// </summary>
         const string Get_AllDesignNumbers = "Select D.[DesignNumber] as Item From Design D";
+        const string Get_AllDesignName = "Select D.[DesignName] as Item From Design D";
         const string Get_AllProductionNumbers = "Select P.[ProductionNumber] as Item From Production P";
         const string Get_AllOrderNumbers = "Select O.[OrderNumber] as Item From Order O";
         const string Get_AllPartyNames = "Select P.[PartyName] as Item From Party P";
+        const string Get_AllFabricNames = "Select F.[FabricName] as Item From Fabric F";
 
-        public enum AutoCompleteList { ProductionNumber, OrderNumber, PartyName, DesignNumber };
+        public enum AutoCompleteList { ProductionNumber, OrderNumber, PartyName, DesignNumber, FabricName, DesignName };
 
         public static string[] GetAutoComleteList(AutoCompleteList listType)
         {
@@ -35,6 +37,12 @@ namespace ChMME.BLL
                     break;
                 case AutoCompleteList.DesignNumber:
                     param = Get_AllDesignNumbers;
+                    break;
+                case AutoCompleteList.FabricName:
+                    param = Get_AllFabricNames;
+                    break;
+                case AutoCompleteList.DesignName:
+                    param = Get_AllDesignName;
                     break;
             }
 

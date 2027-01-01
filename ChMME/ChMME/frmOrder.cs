@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Text;
+using System.Transactions;
 using System.Windows.Forms;
 using ChMME.BLL;
 using ChMME.BO;
@@ -12,32 +13,20 @@ namespace ChMME
         public frmOrder()
         {
             InitializeComponent();
+            FormClosing += new FormClosingEventHandler(frmOrder_FormClosing);
         }
 
-        private void FormatBinding()
+        #region Events
+        private void frmOrder_FormClosing(object sender, FormClosingEventArgs e)
         {
-
-            //lblTotalCost.DataBindings[0].FormatString =
-            //lblCostPerYard.DataBindings[0].FormatString =
-            //lblCostPerRound.DataBindings[0].FormatString = "N2";
-
-            //costPerRoundTextBox.DataBindings[0].FormatString =
-            //costPerYardTextBox.DataBindings[0].FormatString =
-            //orderCostTextBox.DataBindings[0].FormatString = "N2";
-        }
-
-        private void AutoCompleteBindings()
-        {
-            designNumberTextBox.AutoCompleteSource = AutoCompleteSource.CustomSource;
-            designNumberTextBox.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-            designNumberTextBox.AutoCompleteCustomSource.AddRange(BusinessGenerics.GetAutoComleteList(BusinessGenerics.AutoCompleteList.DesignNumber));
+            MdiInformer.CloseWindow(MdiInformer.Windows.Order);
         }
 
         private void tsbtnAdd_Click(object sender, EventArgs e)
         {
             orderBindingSource.SuspendBinding();
             ClearFields(true);
-            SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
+            SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, false);
             SetButtonsEnable(save: true, search: true);
             orderNumberTextBox.Text = BaseBusiness.GenerateCode("00", "Order");
 
@@ -69,21 +58,6 @@ namespace ChMME
             }
         }
 
-        private void TrimAllTextboxes()
-        {
-            costPerMStitchesTextBox.Text = costPerMStitchesTextBox.Text.Trim();
-            fabricColorQtyTextBox.Text = fabricColorQtyTextBox.Text.Trim();
-            fabricLengthTextBox.Text = fabricLengthTextBox.Text.Trim();
-            orderCostTextBox.Text = orderCostTextBox.Text.Trim();
-            orderNumberTextBox.Text = orderNumberTextBox.Text.Trim();
-            stitchQuantityTextBox.Text = stitchQuantityTextBox.Text.Trim();
-
-            fabricNameTextBox.Text = fabricNameTextBox.Text.Trim();
-            designNumberTextBox.Text = designNumberTextBox.Text.Trim();
-            partyNameTextBox.Text = partyNameTextBox.Text.Trim();
-            designNameTextBox.Text = designNameTextBox.Text.Trim();
-        }
-
         private void tsbtnSave_Click(object sender, EventArgs e)
         {
             try
@@ -95,11 +69,9 @@ namespace ChMME
                 int qty = int.Parse(stitchQuantityTextBox.Text);
                 double rate = double.Parse(costPerMStitchesTextBox.Text);
                 double cpy = Convert.ToDouble((qty / 1000) * rate) * 2.77;
-                //cpy = Math.Round(cpy, 2);
 
                 // cost per round (1 round = 7.5 yards)                
                 double cpr = cpy * 7.5;
-                //cpr = Math.Round(cpr, 2);
 
                 // total rounds (fabric length / 7.5 yards)
                 double fabLen = 0;
@@ -108,18 +80,13 @@ namespace ChMME
 
                 // total cost (per fabric length) (cpr * fabric length)
                 double totalCost = cpr * totalRounds;
-                //totalCost = Math.Round(totalCost, 2);
-
-                //cpr = Math.Round(cpr, MidpointRounding.ToEven);
-                //cpy = Math.Round(cpy, MidpointRounding.ToEven);
-                //totalCost = Math.Round(totalCost, MidpointRounding.ToEven);
 
                 costPerRoundTextBox.Text = HelperFunction.GetUpto2Decimals(cpr).ToString();
                 costPerYardTextBox.Text = HelperFunction.GetUpto2Decimals(cpy).ToString();
                 orderCostTextBox.Text = HelperFunction.GetUpto2Decimals(totalCost).ToString();
                 totalRoundsTextBox.Text = totalRounds.ToString();
 
-                order.PkOrderID = order.FkDesignID = order.FkPartyID = order.FkFabricID = -1;
+                //order.PkOrderID = order.FkDesignID = order.FkPartyID = order.FkFabricID = -1;
                 order.CostPerMStitches = Convert.ToDouble(costPerMStitchesTextBox.Text);
                 order.FabricColorQty = Convert.ToInt32(fabricColorQtyTextBox.Text);
                 order.FabricLength = Convert.ToDecimal(fabricLengthTextBox.Text);
@@ -140,8 +107,13 @@ namespace ChMME
 
                 order.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
 
-                if (OrderBusiness.SaveOrder(order))
-                    MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+                using (TransactionScope tran = new TransactionScope())
+                {
+                    if (OrderBusiness.SaveOrder(order))
+                        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+
+                    tran.Complete();
+                }
 
                 SetButtonsEnable(add: true, search: true);
             }
@@ -172,11 +144,6 @@ namespace ChMME
                 { }
 
                 orderBindingSource.DataSource = table;
-
-
-
-                grdSearch.DataSource = orderBindingSource;
-                grdSearch.Columns[0].Visible = false;
                 SetFieldsEnable(grid: true);
             }
             else
@@ -185,16 +152,13 @@ namespace ChMME
             }
         }
 
-        private void frmBilling_Load(object sender, EventArgs e)
+        private void frmOrder_Load(object sender, EventArgs e)
         {
             ClearFields(true);
-            FormatBinding();
             AutoCompleteBindings();
             SetFieldsEnable();
             SetButtonsEnable(add: true, search: true);
             WindowState = FormWindowState.Maximized;
-            grdSearch.DataSource = orderBindingSource;
-            orderNumberTextBox.Focus();
         }
 
         private void tsbtnClear_Click(object sender, EventArgs e)
@@ -202,7 +166,59 @@ namespace ChMME
             ClearFields(true);
         }
 
+        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
+            {
+                orderBindingSource.Position = grdSearch.SelectedRows[0].Index;
+
+                // set design description boxes
+                HelperFunction.GetDesignDescription((orderBindingSource.Current as DataRowView).Row["DesignDescription"].ToString(),
+                    frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+
+                SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
+                SetButtonsEnable(true, true, false, true);
+            }
+        } 
+        #endregion
+
         #region Method
+        private void TrimAllTextboxes()
+        {
+            costPerMStitchesTextBox.Text = costPerMStitchesTextBox.Text.Trim();
+            fabricColorQtyTextBox.Text = fabricColorQtyTextBox.Text.Trim();
+            fabricLengthTextBox.Text = fabricLengthTextBox.Text.Trim();
+            orderCostTextBox.Text = orderCostTextBox.Text.Trim();
+            orderNumberTextBox.Text = orderNumberTextBox.Text.Trim();
+            stitchQuantityTextBox.Text = stitchQuantityTextBox.Text.Trim();
+
+            fabricNameTextBox.Text = fabricNameTextBox.Text.Trim();
+            designNumberTextBox.Text = designNumberTextBox.Text.Trim();
+            partyNameTextBox.Text = partyNameTextBox.Text.Trim();
+            designNameTextBox.Text = designNameTextBox.Text.Trim();
+        }
+
+        private void AutoCompleteBindings()
+        {
+            partyNameTextBox.AutoCompleteSource =
+            fabricNameTextBox.AutoCompleteSource =
+            designNameTextBox.AutoCompleteSource =
+            designNumberTextBox.AutoCompleteSource = AutoCompleteSource.CustomSource;
+
+            partyNameTextBox.AutoCompleteMode =
+            fabricNameTextBox.AutoCompleteMode =
+            designNameTextBox.AutoCompleteMode =
+            designNumberTextBox.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+
+            designNumberTextBox.AutoCompleteCustomSource.AddRange(BusinessGenerics.GetAutoComleteList(BusinessGenerics.AutoCompleteList.DesignNumber));
+
+            fabricNameTextBox.AutoCompleteCustomSource.AddRange(BusinessGenerics.GetAutoComleteList(BusinessGenerics.AutoCompleteList.FabricName));
+
+            partyNameTextBox.AutoCompleteCustomSource.AddRange(BusinessGenerics.GetAutoComleteList(BusinessGenerics.AutoCompleteList.PartyName));
+
+            designNameTextBox.AutoCompleteCustomSource.AddRange(BusinessGenerics.GetAutoComleteList(BusinessGenerics.AutoCompleteList.DesignName));
+        }
+
         private string SetFilter()
         {
             StringBuilder filter = new StringBuilder();
@@ -251,6 +267,7 @@ namespace ChMME
 
         private void ClearFields(bool isClearAll = false)
         {
+            // search fields
             if (isClearAll)
             {
                 orderNumberTextBox.Text =
@@ -258,33 +275,27 @@ namespace ChMME
             }
 
             orderDateDateTimePicker.Text =
+            fabricNameTextBox.Text =
+            fabricLengthTextBox.Text =
+            fabricColorQtyTextBox.Text =
+            stitchQuantityTextBox.Text =
             costPerMStitchesTextBox.Text =
             designNameTextBox.Text =
-            fabricLengthTextBox.Text =
-            stitchQuantityTextBox.Text = string.Empty;
+            designNumberTextBox.Text =
+            costPerRoundTextBox.Text =
+            costPerYardTextBox.Text =
+            totalRoundsTextBox.Text =
+            orderCostTextBox.Text =
+            string.Empty;
+
+            // unchecked
+            frontCheckBox.Checked =
+            backCheckBox.Checked =
+            damanCheckBox.Checked =
+            galaCheckBox.Checked =
+            dopattaCheckBox.Checked =
+            false;
         }
         #endregion
-
-        private void frmBilling_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            MdiInformer.CloseWindow(MdiInformer.Windows.Order);
-        }
-
-        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
-            {
-                orderBindingSource.Position = grdSearch.SelectedRows[0].Index;
-                //billNumberTextBox.DataBindings.DefaultDataSourceUpdateMode = DataSourceUpdateMode.OnPropertyChanged;
-
-                // set design description boxes
-                HelperFunction.GetDesignDescription((orderBindingSource.Current as DataRowView).Row["DesignDescription"].ToString(),
-                    frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
-
-                SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
-                SetButtonsEnable(true, true, false, true);
-            }
-        }
-
     }
 }

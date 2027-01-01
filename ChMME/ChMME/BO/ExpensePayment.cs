@@ -28,11 +28,11 @@ namespace ChMME.BO
             set { _ExpensePaidAmount = value; }
         }
 
-        DateTime _ExpensePaymentDate;
-        public DateTime ExpensePaymentDate
+        DateTime _ExpenseMonth;
+        public DateTime ExpenseMonth
         {
-            get { return _ExpensePaymentDate; }
-            set { _ExpensePaymentDate = value; }
+            get { return _ExpenseMonth; }
+            set { _ExpenseMonth = value; }
         }
     }
 }

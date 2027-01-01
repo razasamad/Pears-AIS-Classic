@@ -60,6 +60,13 @@ namespace ChMME.BO
             set { _FkExtensionOfProductionID = value; }
         }
 
+        int _ExtensionOfProductionNumber;
+        public int ExtensionOfProductionNumber
+        {
+            get { return _ExtensionOfProductionNumber; }
+            set { _ExtensionOfProductionNumber = value; }
+        }
+
         string _DesignDescription;
         public string DesignDescription
         {

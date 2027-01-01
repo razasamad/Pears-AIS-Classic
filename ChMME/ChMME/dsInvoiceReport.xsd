@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsInvoiceReport" targetNamespace="http://tempuri.org/dsInvoiceReport.xsd" xmlns:mstns="http://tempuri.org/dsInvoiceReport.xsd" xmlns="http://tempuri.org/dsInvoiceReport.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="chMMEConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="chMMEConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.ChMME.Properties.Settings.GlobalReference.Default.chMMEConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vwInvoicePrintTableAdapter" GeneratorDataComponentClassName="vwInvoicePrintTableAdapter" Name="vwInvoicePrint" UserDataComponentName="vwInvoicePrintTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="chMMEConnectionString (Settings)" DbObjectName="dbo.vwInvoicePrint" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT InvoiceDate, InvoiceNumber, OrderNumber, PartyName, DesignNumber, DesignName, DeliveredSuits, DeliveryInFabricLength, OrderCost, InvoiceAmount FROM dbo.vwInvoicePrint</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="InvoiceDate" DataSetColumn="InvoiceDate" />
+              <Mapping SourceColumn="InvoiceNumber" DataSetColumn="InvoiceNumber" />
+              <Mapping SourceColumn="OrderNumber" DataSetColumn="OrderNumber" />
+              <Mapping SourceColumn="PartyName" DataSetColumn="PartyName" />
+              <Mapping SourceColumn="DesignNumber" DataSetColumn="DesignNumber" />
+              <Mapping SourceColumn="DesignName" DataSetColumn="DesignName" />
+              <Mapping SourceColumn="DeliveredSuits" DataSetColumn="DeliveredSuits" />
+              <Mapping SourceColumn="DeliveryInFabricLength" DataSetColumn="DeliveryInFabricLength" />
+              <Mapping SourceColumn="OrderCost" DataSetColumn="OrderCost" />
+              <Mapping SourceColumn="InvoiceAmount" DataSetColumn="InvoiceAmount" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsInvoiceReport" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="dsInvoiceReport" msprop:Generator_UserDSName="dsInvoiceReport">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vwInvoicePrint" msprop:Generator_TableClassName="vwInvoicePrintDataTable" msprop:Generator_TableVarName="tablevwInvoicePrint" msprop:Generator_TablePropName="vwInvoicePrint" msprop:Generator_RowDeletingName="vwInvoicePrintRowDeleting" msprop:Generator_UserTableName="vwInvoicePrint" msprop:Generator_RowChangingName="vwInvoicePrintRowChanging" msprop:Generator_RowEvHandlerName="vwInvoicePrintRowChangeEventHandler" msprop:Generator_RowDeletedName="vwInvoicePrintRowDeleted" msprop:Generator_RowEvArgName="vwInvoicePrintRowChangeEvent" msprop:Generator_RowChangedName="vwInvoicePrintRowChanged" msprop:Generator_RowClassName="vwInvoicePrintRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="InvoiceDate" msprop:Generator_ColumnVarNameInTable="columnInvoiceDate" msprop:Generator_ColumnPropNameInRow="InvoiceDate" msprop:Generator_ColumnPropNameInTable="InvoiceDateColumn" msprop:Generator_UserColumnName="InvoiceDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="InvoiceNumber" msprop:Generator_ColumnVarNameInTable="columnInvoiceNumber" msprop:Generator_ColumnPropNameInRow="InvoiceNumber" msprop:Generator_ColumnPropNameInTable="InvoiceNumberColumn" msprop:Generator_UserColumnName="InvoiceNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="OrderNumber" msprop:Generator_ColumnVarNameInTable="columnOrderNumber" msprop:Generator_ColumnPropNameInRow="OrderNumber" msprop:Generator_ColumnPropNameInTable="OrderNumberColumn" msprop:Generator_UserColumnName="OrderNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PartyName" msprop:Generator_ColumnVarNameInTable="columnPartyName" msprop:Generator_ColumnPropNameInRow="PartyName" msprop:Generator_ColumnPropNameInTable="PartyNameColumn" msprop:Generator_UserColumnName="PartyName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DesignNumber" msprop:Generator_ColumnVarNameInTable="columnDesignNumber" msprop:Generator_ColumnPropNameInRow="DesignNumber" msprop:Generator_ColumnPropNameInTable="DesignNumberColumn" msprop:Generator_UserColumnName="DesignNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DesignName" msprop:Generator_ColumnVarNameInTable="columnDesignName" msprop:Generator_ColumnPropNameInRow="DesignName" msprop:Generator_ColumnPropNameInTable="DesignNameColumn" msprop:Generator_UserColumnName="DesignName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DeliveredSuits" msprop:Generator_ColumnVarNameInTable="columnDeliveredSuits" msprop:Generator_ColumnPropNameInRow="DeliveredSuits" msprop:Generator_ColumnPropNameInTable="DeliveredSuitsColumn" msprop:Generator_UserColumnName="DeliveredSuits" type="xs:int" minOccurs="0" />
+              <xs:element name="DeliveryInFabricLength" msprop:Generator_ColumnVarNameInTable="columnDeliveryInFabricLength" msprop:Generator_ColumnPropNameInRow="DeliveryInFabricLength" msprop:Generator_ColumnPropNameInTable="DeliveryInFabricLengthColumn" msprop:Generator_UserColumnName="DeliveryInFabricLength" type="xs:int" minOccurs="0" />
+              <xs:element name="OrderCost" msprop:Generator_ColumnVarNameInTable="columnOrderCost" msprop:Generator_ColumnPropNameInRow="OrderCost" msprop:Generator_ColumnPropNameInTable="OrderCostColumn" msprop:Generator_UserColumnName="OrderCost" type="xs:decimal" minOccurs="0" />
+              <xs:element name="InvoiceAmount" msprop:Generator_ColumnVarNameInTable="columnInvoiceAmount" msprop:Generator_ColumnPropNameInRow="InvoiceAmount" msprop:Generator_ColumnPropNameInTable="InvoiceAmountColumn" msprop:Generator_UserColumnName="InvoiceAmount" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

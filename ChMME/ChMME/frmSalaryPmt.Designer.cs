@@ -45,12 +45,17 @@
             this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
             this.gbSearchResult = new System.Windows.Forms.GroupBox();
             this.grdSearch = new System.Windows.Forms.DataGridView();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.employeeBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.salaryPolicyBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.policyNumberComboBox = new System.Windows.Forms.ComboBox();
+            this.employeeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.salaryPaymentDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.salaryOfMonthDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.paidSalaryAmountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.totalBalanceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.salaryPaymentBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.policyNumberComboBox = new System.Windows.Forms.ComboBox();
+            this.salaryPolicyBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.employeeNameComboBox = new System.Windows.Forms.ComboBox();
+            this.employeeBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.paidSalaryAmountTextBox = new System.Windows.Forms.TextBox();
             this.salaryOfMonthDateTimePicker = new System.Windows.Forms.DateTimePicker();
             this.salaryPaymentDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
@@ -62,11 +67,66 @@
             this.tsStandardBar.SuspendLayout();
             this.gbSearchResult.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).BeginInit();
-            this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.employeeBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.salaryPolicyBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.salaryPaymentBindingSource)).BeginInit();
+            this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.salaryPolicyBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.employeeBindingSource)).BeginInit();
             this.SuspendLayout();
+            // 
+            // policyNumberLabel
+            // 
+            policyNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            policyNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            policyNumberLabel.Location = new System.Drawing.Point(354, 16);
+            policyNumberLabel.Name = "policyNumberLabel";
+            policyNumberLabel.Size = new System.Drawing.Size(130, 22);
+            policyNumberLabel.TabIndex = 26;
+            policyNumberLabel.Text = "Policy Number:";
+            policyNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // employeeNameLabel
+            // 
+            employeeNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            employeeNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            employeeNameLabel.Location = new System.Drawing.Point(354, 91);
+            employeeNameLabel.Name = "employeeNameLabel";
+            employeeNameLabel.Size = new System.Drawing.Size(130, 22);
+            employeeNameLabel.TabIndex = 19;
+            employeeNameLabel.Text = "Employee Name:";
+            employeeNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // paidSalaryAmountLabel
+            // 
+            paidSalaryAmountLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            paidSalaryAmountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            paidSalaryAmountLabel.Location = new System.Drawing.Point(354, 131);
+            paidSalaryAmountLabel.Name = "paidSalaryAmountLabel";
+            paidSalaryAmountLabel.Size = new System.Drawing.Size(130, 22);
+            paidSalaryAmountLabel.TabIndex = 20;
+            paidSalaryAmountLabel.Text = "Paid Salary Amount:";
+            paidSalaryAmountLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // salaryOfMonthLabel
+            // 
+            salaryOfMonthLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            salaryOfMonthLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            salaryOfMonthLabel.Location = new System.Drawing.Point(354, 169);
+            salaryOfMonthLabel.Name = "salaryOfMonthLabel";
+            salaryOfMonthLabel.Size = new System.Drawing.Size(130, 22);
+            salaryOfMonthLabel.TabIndex = 22;
+            salaryOfMonthLabel.Text = "Salary Of Month:";
+            salaryOfMonthLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // salaryPaymentDateLabel
+            // 
+            salaryPaymentDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            salaryPaymentDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            salaryPaymentDateLabel.Location = new System.Drawing.Point(318, 53);
+            salaryPaymentDateLabel.Name = "salaryPaymentDateLabel";
+            salaryPaymentDateLabel.Size = new System.Drawing.Size(166, 22);
+            salaryPaymentDateLabel.TabIndex = 24;
+            salaryPaymentDateLabel.Text = "Salary Payment Date:";
+            salaryPaymentDateLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // tsStandardBar
             // 
@@ -143,8 +203,8 @@
             this.tslblFormName.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tslblFormName.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.tslblFormName.Name = "tslblFormName";
-            this.tslblFormName.Size = new System.Drawing.Size(69, 41);
-            this.tslblFormName.Text = "Salary";
+            this.tslblFormName.Size = new System.Drawing.Size(158, 41);
+            this.tslblFormName.Text = "Salary Payment";
             // 
             // tsbtnClear
             // 
@@ -175,8 +235,16 @@
             // 
             this.grdSearch.AllowUserToAddRows = false;
             this.grdSearch.AllowUserToDeleteRows = false;
+            this.grdSearch.AutoGenerateColumns = false;
             this.grdSearch.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.grdSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.grdSearch.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.employeeNameDataGridViewTextBoxColumn,
+            this.salaryPaymentDateDataGridViewTextBoxColumn,
+            this.salaryOfMonthDataGridViewTextBoxColumn,
+            this.paidSalaryAmountDataGridViewTextBoxColumn,
+            this.totalBalanceDataGridViewTextBoxColumn});
+            this.grdSearch.DataSource = this.salaryPaymentBindingSource;
             this.grdSearch.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grdSearch.Location = new System.Drawing.Point(12, 27);
             this.grdSearch.MultiSelect = false;
@@ -186,6 +254,45 @@
             this.grdSearch.Size = new System.Drawing.Size(984, 414);
             this.grdSearch.TabIndex = 110;
             this.grdSearch.CellMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.grdSearch_CellMouseClick);
+            // 
+            // employeeNameDataGridViewTextBoxColumn
+            // 
+            this.employeeNameDataGridViewTextBoxColumn.DataPropertyName = "EmployeeName";
+            this.employeeNameDataGridViewTextBoxColumn.HeaderText = "EmployeeName";
+            this.employeeNameDataGridViewTextBoxColumn.Name = "employeeNameDataGridViewTextBoxColumn";
+            this.employeeNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // salaryPaymentDateDataGridViewTextBoxColumn
+            // 
+            this.salaryPaymentDateDataGridViewTextBoxColumn.DataPropertyName = "SalaryPaymentDate";
+            this.salaryPaymentDateDataGridViewTextBoxColumn.HeaderText = "SalaryPaymentDate";
+            this.salaryPaymentDateDataGridViewTextBoxColumn.Name = "salaryPaymentDateDataGridViewTextBoxColumn";
+            this.salaryPaymentDateDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // salaryOfMonthDataGridViewTextBoxColumn
+            // 
+            this.salaryOfMonthDataGridViewTextBoxColumn.DataPropertyName = "SalaryOfMonth";
+            this.salaryOfMonthDataGridViewTextBoxColumn.HeaderText = "SalaryOfMonth";
+            this.salaryOfMonthDataGridViewTextBoxColumn.Name = "salaryOfMonthDataGridViewTextBoxColumn";
+            this.salaryOfMonthDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // paidSalaryAmountDataGridViewTextBoxColumn
+            // 
+            this.paidSalaryAmountDataGridViewTextBoxColumn.DataPropertyName = "PaidSalaryAmount";
+            this.paidSalaryAmountDataGridViewTextBoxColumn.HeaderText = "PaidSalaryAmount";
+            this.paidSalaryAmountDataGridViewTextBoxColumn.Name = "paidSalaryAmountDataGridViewTextBoxColumn";
+            this.paidSalaryAmountDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // totalBalanceDataGridViewTextBoxColumn
+            // 
+            this.totalBalanceDataGridViewTextBoxColumn.DataPropertyName = "TotalBalance";
+            this.totalBalanceDataGridViewTextBoxColumn.HeaderText = "TotalBalance";
+            this.totalBalanceDataGridViewTextBoxColumn.Name = "totalBalanceDataGridViewTextBoxColumn";
+            this.totalBalanceDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // salaryPaymentBindingSource
+            // 
+            this.salaryPaymentBindingSource.DataSource = typeof(ChMME.BO.SalaryPayment);
             // 
             // panel1
             // 
@@ -206,25 +313,6 @@
             this.panel1.Size = new System.Drawing.Size(1008, 205);
             this.panel1.TabIndex = 46;
             // 
-            // employeeBindingSource
-            // 
-            this.employeeBindingSource.DataSource = typeof(ChMME.BO.Employee);
-            // 
-            // salaryPolicyBindingSource
-            // 
-            this.salaryPolicyBindingSource.DataSource = typeof(ChMME.BO.SalaryPolicy);
-            // 
-            // policyNumberLabel
-            // 
-            policyNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            policyNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            policyNumberLabel.Location = new System.Drawing.Point(354, 16);
-            policyNumberLabel.Name = "policyNumberLabel";
-            policyNumberLabel.Size = new System.Drawing.Size(130, 22);
-            policyNumberLabel.TabIndex = 26;
-            policyNumberLabel.Text = "Policy Number:";
-            policyNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // policyNumberComboBox
             // 
             this.policyNumberComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
@@ -237,16 +325,15 @@
             this.policyNumberComboBox.Size = new System.Drawing.Size(200, 24);
             this.policyNumberComboBox.TabIndex = 28;
             // 
-            // salaryPaymentBindingSource
+            // salaryPolicyBindingSource
             // 
-            this.salaryPaymentBindingSource.DataSource = typeof(ChMME.BO.SalaryPayment);
+            this.salaryPolicyBindingSource.DataSource = typeof(ChMME.BO.SalaryPolicy);
             // 
             // employeeNameComboBox
             // 
             this.employeeNameComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.employeeNameComboBox.BackColor = System.Drawing.Color.Khaki;
             this.employeeNameComboBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.employeeBindingSource, "EmployeeName", true));
-            this.employeeNameComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.salaryPaymentBindingSource, "FkEmployeeID", true));
             this.employeeNameComboBox.DataSource = this.employeeBindingSource;
             this.employeeNameComboBox.DisplayMember = "EmployeeName";
             this.employeeNameComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -257,27 +344,9 @@
             this.employeeNameComboBox.TabIndex = 27;
             this.employeeNameComboBox.ValueMember = "PkEmployeeId";
             // 
-            // employeeNameLabel
+            // employeeBindingSource
             // 
-            employeeNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            employeeNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            employeeNameLabel.Location = new System.Drawing.Point(354, 91);
-            employeeNameLabel.Name = "employeeNameLabel";
-            employeeNameLabel.Size = new System.Drawing.Size(130, 22);
-            employeeNameLabel.TabIndex = 19;
-            employeeNameLabel.Text = "Employee Name:";
-            employeeNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // paidSalaryAmountLabel
-            // 
-            paidSalaryAmountLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            paidSalaryAmountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            paidSalaryAmountLabel.Location = new System.Drawing.Point(354, 131);
-            paidSalaryAmountLabel.Name = "paidSalaryAmountLabel";
-            paidSalaryAmountLabel.Size = new System.Drawing.Size(130, 22);
-            paidSalaryAmountLabel.TabIndex = 20;
-            paidSalaryAmountLabel.Text = "Paid Salary Amount:";
-            paidSalaryAmountLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.employeeBindingSource.DataSource = typeof(ChMME.BO.Employee);
             // 
             // paidSalaryAmountTextBox
             // 
@@ -288,17 +357,6 @@
             this.paidSalaryAmountTextBox.Name = "paidSalaryAmountTextBox";
             this.paidSalaryAmountTextBox.Size = new System.Drawing.Size(200, 22);
             this.paidSalaryAmountTextBox.TabIndex = 21;
-            // 
-            // salaryOfMonthLabel
-            // 
-            salaryOfMonthLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            salaryOfMonthLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            salaryOfMonthLabel.Location = new System.Drawing.Point(354, 169);
-            salaryOfMonthLabel.Name = "salaryOfMonthLabel";
-            salaryOfMonthLabel.Size = new System.Drawing.Size(130, 22);
-            salaryOfMonthLabel.TabIndex = 22;
-            salaryOfMonthLabel.Text = "Salary Of Month:";
-            salaryOfMonthLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // salaryOfMonthDateTimePicker
             // 
@@ -311,17 +369,6 @@
             this.salaryOfMonthDateTimePicker.Name = "salaryOfMonthDateTimePicker";
             this.salaryOfMonthDateTimePicker.Size = new System.Drawing.Size(200, 22);
             this.salaryOfMonthDateTimePicker.TabIndex = 23;
-            // 
-            // salaryPaymentDateLabel
-            // 
-            salaryPaymentDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            salaryPaymentDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            salaryPaymentDateLabel.Location = new System.Drawing.Point(318, 53);
-            salaryPaymentDateLabel.Name = "salaryPaymentDateLabel";
-            salaryPaymentDateLabel.Size = new System.Drawing.Size(166, 22);
-            salaryPaymentDateLabel.TabIndex = 24;
-            salaryPaymentDateLabel.Text = "Salary Payment Date:";
-            salaryPaymentDateLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // salaryPaymentDateDateTimePicker
             // 
@@ -353,11 +400,11 @@
             this.tsStandardBar.PerformLayout();
             this.gbSearchResult.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.salaryPaymentBindingSource)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.employeeBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.salaryPolicyBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.salaryPaymentBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.employeeBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -384,5 +431,10 @@
         private System.Windows.Forms.TextBox paidSalaryAmountTextBox;
         private System.Windows.Forms.DateTimePicker salaryOfMonthDateTimePicker;
         private System.Windows.Forms.DateTimePicker salaryPaymentDateDateTimePicker;
+        private System.Windows.Forms.DataGridViewTextBoxColumn employeeNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn salaryPaymentDateDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn salaryOfMonthDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn paidSalaryAmountDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn totalBalanceDataGridViewTextBoxColumn;
     }
 }

@@ -28,8 +28,12 @@ AS
 BEGIN
 
 	Select	[PkOrderID],[OrderNumber],[OrderDate],[FkPartyID],P.[PartyName],[FkFabricID],F.[FabricName],[FabricLength],
-			[FkDesignID],D.[DesignNumber],D.[DesignName],[FabricColorQty],[DesignDescription],[StitchQuantity],[CostPerMStitches],
-			[CostPerYard],[CostPerRound],[OrderCost],[TotalRounds]
+			[FkDesignID],D.[DesignNumber],D.[DesignName],[FabricColorQty],[DesignDescription],[StitchQuantity],
+			Cast(O.[CostPerMStitches] as decimal(12,2)) as CostPerMStitches,
+			Cast(O.[CostPerYard] as decimal(12,2)) as CostPerYard,
+			Cast(O.[CostPerRound] as decimal(12,2)) as CostPerRound,
+			Cast(O.[OrderCost] as decimal(12,2)) as OrderCost,
+			[TotalRounds]
 			
 	From	[Order] O
 	Inner Join	[Party]		P	On P.[PkPartyID] = O.[FkPartyID]

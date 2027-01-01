@@ -11,7 +11,7 @@ Go
 Set QUOTED_IDENTIFIER On
 Go
 /***************************************************************
-Module      : usp_Get_EmployeeSalary
+Module      : usp_Get_Invoice
 Created By  : Raza us Samad (raza)
 Created On  : Jan 09, 2011
 Description : get Member info against LoginId
@@ -32,36 +32,48 @@ BEGIN
 	
 	Declare @dtFromDate datetime,
 			@dtToDate datetime
+	
+	If(@rdtFromDate is Null Or @rdtToDate is Null)
+	Begin
+		Set		@dtFromDate = ISNULL(@rdtFromDate, '')
+		Set		@dtToDate = ISNULL(@rdtToDate, '')
+	End
+	Else
+	Begin
+		Set		@dtFromDate = Convert(datetime, cast(@rdtFromDate as char(11)))
+		Set		@dtToDate = Convert(datetime, cast(@rdtToDate as char(11)))
+	End
 
-	Set		@dtFromDate = Convert(datetime, cast(@rdtFromDate as char(11)))
-	Set		@dtToDate = Convert(datetime, cast(@rdtToDate as char(11)))
-
-	-- get all employee expense
+	-- get all invoices
 	If @riInvoiceNumber = ''
 	Begin
 	
-		Select	I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],I.[PkInvoiceID],I.[DeliveredSuits],I.[DeliveryInFabricLength],I.[InvoiceDate]
+		Select	I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],I.[PkInvoiceID],I.[DeliveredSuits],I.[DeliveryInFabricLength],I.[InvoiceDate],
+				I.[FkOrderID],
+				Cast(I.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
 		From	[Invoice] I
-		Inner Join	[Order] O	On O.[FkPartyID] = I.[FkOrderID]
+		Inner Join	[Order] O	On O.[PkOrderID] = I.[FkOrderID]
 		Inner Join	[Party] P	On P.[PkPartyID] = O.[FkPartyID]
-		Where	(Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
-		And		(Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) <= @dtToDate)
+		Where	(@dtFromDate = '' Or Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
+		And		(@dtToDate = '' Or Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) <= @dtToDate)
 		Order By I.[InvoiceDate] Desc
 		
 	End
-	-- get this employee salary only
+	-- get this invoice only
 	Else
 	Begin
 	
-		Select	I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],I.[PkInvoiceID],I.[DeliveredSuits],I.[DeliveryInFabricLength],I.[InvoiceDate]
+		Select	I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],I.[PkInvoiceID],I.[DeliveredSuits],I.[DeliveryInFabricLength],I.[InvoiceDate],
+				I.[FkOrderID],
+				Cast(I.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
 		From	[Invoice] I
-		Inner Join	[Order] O	On O.[FkPartyID] = I.[FkOrderID]
+		Inner Join	[Order] O	On O.[PkOrderID] = I.[FkOrderID]
 		Inner Join	[Party] P	On P.[PkPartyID] = O.[FkPartyID]
-		Where	(Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
-		And		(Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) <= @dtToDate)
-		And		I.[InvoiceNumber] = @riInvoiceNumber
+		Where	(@dtFromDate = '' Or Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
+		And		(@dtToDate = '' Or Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) <= @dtToDate)
+		And		I.[InvoiceNumber] like @riInvoiceNumber + '%'
 		Order By I.[InvoiceDate] Desc
 		
 	End
-		
+
 END

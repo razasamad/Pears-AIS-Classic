@@ -18,7 +18,7 @@ namespace ChMME.BLL
                     // set first day of that month
                     expenses.Add(new ExpensePayment()
                         {
-                            ExpensePaymentDate = Convert.ToDateTime(reader["ExpenseMonth"]),
+                            ExpenseMonth = Convert.ToDateTime(reader["ExpenseMonth"]),
                             ExpensePaymentName = reader["ExpenseName"].ToString(),
                             ExpensePaidAmount = Convert.ToDouble(reader["ExpenseAmount"])
                         });

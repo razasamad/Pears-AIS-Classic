@@ -38,6 +38,10 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmInvoice));
             this.gbSearchResult = new System.Windows.Forms.GroupBox();
             this.grdSearch = new System.Windows.Forms.DataGridView();
+            this.invoiceDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.invoiceNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.invoiceAmountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.invoiceBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tsStandardBar = new System.Windows.Forms.ToolStrip();
             this.tsbtnAdd = new System.Windows.Forms.ToolStripButton();
             this.tsbtnDelete = new System.Windows.Forms.ToolStripButton();
@@ -47,8 +51,7 @@
             this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
             this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.pkOrderIDComboBox = new System.Windows.Forms.ComboBox();
-            this.invoiceBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.orderComboBox = new System.Windows.Forms.ComboBox();
             this.orderBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.deliveredSuitsTextBox = new System.Windows.Forms.TextBox();
             this.deliveryInFabricLengthTextBox = new System.Windows.Forms.TextBox();
@@ -63,19 +66,19 @@
             invoiceNumberLabel = new System.Windows.Forms.Label();
             this.gbSearchResult.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.invoiceBindingSource)).BeginInit();
             this.tsStandardBar.SuspendLayout();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.invoiceBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // orderNumberLabel
             // 
             orderNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            orderNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            orderNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             orderNumberLabel.Location = new System.Drawing.Point(356, 100);
             orderNumberLabel.Name = "orderNumberLabel";
-            orderNumberLabel.Size = new System.Drawing.Size(130, 22);
+            orderNumberLabel.Size = new System.Drawing.Size(130, 24);
             orderNumberLabel.TabIndex = 133;
             orderNumberLabel.Text = "Order Number:";
             orderNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -155,8 +158,14 @@
             // 
             this.grdSearch.AllowUserToAddRows = false;
             this.grdSearch.AllowUserToDeleteRows = false;
+            this.grdSearch.AutoGenerateColumns = false;
             this.grdSearch.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.grdSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.grdSearch.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.invoiceDateDataGridViewTextBoxColumn,
+            this.invoiceNumberDataGridViewTextBoxColumn,
+            this.invoiceAmountDataGridViewTextBoxColumn});
+            this.grdSearch.DataSource = this.invoiceBindingSource;
             this.grdSearch.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grdSearch.Location = new System.Drawing.Point(12, 27);
             this.grdSearch.MultiSelect = false;
@@ -165,6 +174,32 @@
             this.grdSearch.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.grdSearch.Size = new System.Drawing.Size(984, 357);
             this.grdSearch.TabIndex = 0;
+            this.grdSearch.CellMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.grdSearch_CellMouseClick);
+            // 
+            // invoiceDateDataGridViewTextBoxColumn
+            // 
+            this.invoiceDateDataGridViewTextBoxColumn.DataPropertyName = "InvoiceDate";
+            this.invoiceDateDataGridViewTextBoxColumn.HeaderText = "InvoiceDate";
+            this.invoiceDateDataGridViewTextBoxColumn.Name = "invoiceDateDataGridViewTextBoxColumn";
+            this.invoiceDateDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // invoiceNumberDataGridViewTextBoxColumn
+            // 
+            this.invoiceNumberDataGridViewTextBoxColumn.DataPropertyName = "InvoiceNumber";
+            this.invoiceNumberDataGridViewTextBoxColumn.HeaderText = "InvoiceNumber";
+            this.invoiceNumberDataGridViewTextBoxColumn.Name = "invoiceNumberDataGridViewTextBoxColumn";
+            this.invoiceNumberDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // invoiceAmountDataGridViewTextBoxColumn
+            // 
+            this.invoiceAmountDataGridViewTextBoxColumn.DataPropertyName = "InvoiceAmount";
+            this.invoiceAmountDataGridViewTextBoxColumn.HeaderText = "InvoiceAmount";
+            this.invoiceAmountDataGridViewTextBoxColumn.Name = "invoiceAmountDataGridViewTextBoxColumn";
+            this.invoiceAmountDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // invoiceBindingSource
+            // 
+            this.invoiceBindingSource.DataSource = typeof(ChMME.BO.Invoice);
             // 
             // tsStandardBar
             // 
@@ -195,6 +230,7 @@
             this.tsbtnAdd.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
             this.tsbtnAdd.Size = new System.Drawing.Size(56, 41);
             this.tsbtnAdd.Text = "&Add New Record";
+            this.tsbtnAdd.Click += new System.EventHandler(this.tsbtnAdd_Click);
             // 
             // tsbtnDelete
             // 
@@ -205,6 +241,7 @@
             this.tsbtnDelete.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
             this.tsbtnDelete.Size = new System.Drawing.Size(56, 41);
             this.tsbtnDelete.Text = "&Delete Selected Record";
+            this.tsbtnDelete.Click += new System.EventHandler(this.tsbtnDelete_Click);
             // 
             // tsbtnSave
             // 
@@ -231,6 +268,7 @@
             this.tsbtnSearch.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
             this.tsbtnSearch.Size = new System.Drawing.Size(56, 41);
             this.tsbtnSearch.Text = "&Search Record";
+            this.tsbtnSearch.Click += new System.EventHandler(this.tsbtnSearch_Click);
             // 
             // tslblFormName
             // 
@@ -238,8 +276,8 @@
             this.tslblFormName.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tslblFormName.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.tslblFormName.Name = "tslblFormName";
-            this.tslblFormName.Size = new System.Drawing.Size(81, 41);
-            this.tslblFormName.Text = "Invoice";
+            this.tslblFormName.Size = new System.Drawing.Size(173, 41);
+            this.tslblFormName.Text = "Generate Invoice";
             // 
             // tsbtnClear
             // 
@@ -250,11 +288,12 @@
             this.tsbtnClear.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
             this.tsbtnClear.Size = new System.Drawing.Size(56, 41);
             this.tsbtnClear.Text = "&Clear";
+            this.tsbtnClear.Click += new System.EventHandler(this.tsbtnClear_Click);
             // 
             // panel1
             // 
             this.panel1.Controls.Add(orderNumberLabel);
-            this.panel1.Controls.Add(this.pkOrderIDComboBox);
+            this.panel1.Controls.Add(this.orderComboBox);
             this.panel1.Controls.Add(deliveredSuitsLabel);
             this.panel1.Controls.Add(this.deliveredSuitsTextBox);
             this.panel1.Controls.Add(deliveryInFabricLengthLabel);
@@ -269,26 +308,21 @@
             this.panel1.Location = new System.Drawing.Point(0, 44);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1008, 262);
-            this.panel1.TabIndex = 43;
+            this.panel1.TabIndex = 0;
             // 
-            // pkOrderIDComboBox
+            // orderComboBox
             // 
-            this.pkOrderIDComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.pkOrderIDComboBox.BackColor = System.Drawing.Color.Khaki;
-            this.pkOrderIDComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.invoiceBindingSource, "FkOrderID", true));
-            this.pkOrderIDComboBox.DataSource = this.orderBindingSource;
-            this.pkOrderIDComboBox.DisplayMember = "OrderNumber";
-            this.pkOrderIDComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pkOrderIDComboBox.FormattingEnabled = true;
-            this.pkOrderIDComboBox.Location = new System.Drawing.Point(492, 100);
-            this.pkOrderIDComboBox.Name = "pkOrderIDComboBox";
-            this.pkOrderIDComboBox.Size = new System.Drawing.Size(160, 24);
-            this.pkOrderIDComboBox.TabIndex = 134;
-            this.pkOrderIDComboBox.ValueMember = "PkOrderID";
-            // 
-            // invoiceBindingSource
-            // 
-            this.invoiceBindingSource.DataSource = typeof(ChMME.BO.Invoice);
+            this.orderComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.orderComboBox.BackColor = System.Drawing.Color.White;
+            this.orderComboBox.DataSource = this.orderBindingSource;
+            this.orderComboBox.DisplayMember = "OrderNumber";
+            this.orderComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.orderComboBox.FormattingEnabled = true;
+            this.orderComboBox.Location = new System.Drawing.Point(492, 100);
+            this.orderComboBox.Name = "orderComboBox";
+            this.orderComboBox.Size = new System.Drawing.Size(160, 24);
+            this.orderComboBox.TabIndex = 6;
+            this.orderComboBox.ValueMember = "PkOrderID";
             // 
             // orderBindingSource
             // 
@@ -302,7 +336,7 @@
             this.deliveredSuitsTextBox.Location = new System.Drawing.Point(492, 140);
             this.deliveredSuitsTextBox.Name = "deliveredSuitsTextBox";
             this.deliveredSuitsTextBox.Size = new System.Drawing.Size(160, 22);
-            this.deliveredSuitsTextBox.TabIndex = 122;
+            this.deliveredSuitsTextBox.TabIndex = 7;
             // 
             // deliveryInFabricLengthTextBox
             // 
@@ -312,7 +346,7 @@
             this.deliveryInFabricLengthTextBox.Location = new System.Drawing.Point(492, 178);
             this.deliveryInFabricLengthTextBox.Name = "deliveryInFabricLengthTextBox";
             this.deliveryInFabricLengthTextBox.Size = new System.Drawing.Size(160, 22);
-            this.deliveryInFabricLengthTextBox.TabIndex = 124;
+            this.deliveryInFabricLengthTextBox.TabIndex = 8;
             // 
             // invoiceAmountTextBox
             // 
@@ -322,7 +356,7 @@
             this.invoiceAmountTextBox.Location = new System.Drawing.Point(492, 216);
             this.invoiceAmountTextBox.Name = "invoiceAmountTextBox";
             this.invoiceAmountTextBox.Size = new System.Drawing.Size(160, 22);
-            this.invoiceAmountTextBox.TabIndex = 128;
+            this.invoiceAmountTextBox.TabIndex = 9;
             // 
             // invoiceDateDateTimePicker
             // 
@@ -333,7 +367,7 @@
             this.invoiceDateDateTimePicker.Location = new System.Drawing.Point(492, 62);
             this.invoiceDateDateTimePicker.Name = "invoiceDateDateTimePicker";
             this.invoiceDateDateTimePicker.Size = new System.Drawing.Size(160, 22);
-            this.invoiceDateDateTimePicker.TabIndex = 130;
+            this.invoiceDateDateTimePicker.TabIndex = 5;
             // 
             // invoiceNumberTextBox
             // 
@@ -344,7 +378,7 @@
             this.invoiceNumberTextBox.Location = new System.Drawing.Point(492, 24);
             this.invoiceNumberTextBox.Name = "invoiceNumberTextBox";
             this.invoiceNumberTextBox.Size = new System.Drawing.Size(160, 22);
-            this.invoiceNumberTextBox.TabIndex = 132;
+            this.invoiceNumberTextBox.TabIndex = 4;
             // 
             // frmInvoice
             // 
@@ -357,15 +391,16 @@
             this.Controls.Add(this.tsStandardBar);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmInvoice";
-            this.Text = "Invoice";
+            this.Text = "Generate Invoice";
             this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
+            this.Load += new System.EventHandler(this.frmInvoice_Load);
             this.gbSearchResult.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.invoiceBindingSource)).EndInit();
             this.tsStandardBar.ResumeLayout(false);
             this.tsStandardBar.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.invoiceBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -385,7 +420,7 @@
         private System.Windows.Forms.ToolStripLabel tslblFormName;
         private System.Windows.Forms.ToolStripButton tsbtnClear;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.ComboBox pkOrderIDComboBox;
+        private System.Windows.Forms.ComboBox orderComboBox;
         private System.Windows.Forms.TextBox deliveredSuitsTextBox;
         private System.Windows.Forms.TextBox deliveryInFabricLengthTextBox;
         private System.Windows.Forms.TextBox invoiceAmountTextBox;
@@ -393,5 +428,8 @@
         private System.Windows.Forms.TextBox invoiceNumberTextBox;
         private System.Windows.Forms.BindingSource invoiceBindingSource;
         private System.Windows.Forms.BindingSource orderBindingSource;
+        private System.Windows.Forms.DataGridViewTextBoxColumn invoiceDateDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn invoiceNumberDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn invoiceAmountDataGridViewTextBoxColumn;
     }
 }

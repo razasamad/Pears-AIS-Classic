@@ -1,5 +1,5 @@
-﻿using System.Data;
-using System;
+﻿using System;
+using System.Data;
 using ChMME.BO;
 
 namespace ChMME.BLL
@@ -8,7 +8,7 @@ namespace ChMME.BLL
     {
         public static bool SaveInvoice(Invoice i)
         {
-            int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_Order,
+            int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_Invoice,
                 i.FkOrderID,
                 i.InvoiceNumber,
                 i.InvoiceDate,
@@ -26,12 +26,14 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static DataTable GetInvoice(DateTime fromDate, DateTime toDate, string invoiceNumber = "")
+        public static DataTable GetInvoice(Nullable<DateTime> fromDate, Nullable<DateTime> toDate, string invoiceNumber = "")
         {
-            DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_Invoice, invoiceNumber.Trim(), fromDate, toDate).Tables[0];
+            return ChocosDb.ExecuteDataSet(SPsName.Get_Invoice, invoiceNumber.Trim(), fromDate, toDate).Tables[0];
+        }
 
-            return table;
+        public static DataTable GetInvoicePrint(Nullable<DateTime> fromDate, Nullable<DateTime> toDate, string orderNum = "", string partyName = "", string invoiceNumber = "")
+        {
+            return ChocosDb.ExecuteDataSet(SPsName.Get_InvoicePrint, orderNum, partyName, invoiceNumber, fromDate, toDate).Tables[0];
         }
     }
 }

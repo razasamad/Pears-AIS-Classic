@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Data;
 using System.Text;
+using System.Transactions;
 using System.Windows.Forms;
 using ChMME.BLL;
-using BO = ChMME.BO;
+using ChMME.BO;
 
 namespace ChMME
 {
@@ -20,8 +21,13 @@ namespace ChMME
         {
             try
             {
-                ExpensePaymentBusiness.SaveExpense(expenseDateDateTimePicker.Value, inAccountOfTextBox.Text, Convert.ToDouble(expenseAmountTextBox.Text));
-                MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+                using (TransactionScope tran = new TransactionScope())
+                {
+                    if (ExpensePaymentBusiness.SaveExpense(expensePaymentDateDateTimePicker.Value, expensePaymentNameTextBox.Text, Convert.ToDouble(expensePaidAmountTextBox.Text)))
+                        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+
+                    tran.Complete();
+                }
             }
             catch (Exception exp)
             {
@@ -36,7 +42,7 @@ namespace ChMME
             WindowState = FormWindowState.Maximized;
 
             ClearFields(true);
-            expenseDateDateTimePicker.Focus();
+            expensePaymentDateDateTimePicker.Focus();
         }
 
         private void ClearFields(bool isClearAll = false)
@@ -128,16 +134,18 @@ namespace ChMME
         {
             try
             {
-                DateTime baseDate = expenseDateDateTimePicker.Value;
+                DateTime baseDate = expensePaymentDateDateTimePicker.Value;
 
                 DateTime fromDate = baseDate.AddDays(-baseDate.Day + 1);
                 DateTime toDate = baseDate.AddMonths(1).AddDays(-baseDate.Day);
 
-                grdSearch.DataSource = ExpensePaymentBusiness.GetExpense(fromDate, toDate);
+                expensePaymentBindingSource.DataSource = ExpensePaymentBusiness.GetExpense(fromDate, toDate);
+
+                //grdSearch.DataSource = ;
 
                 if (grdSearch.Rows.Count > 0)
                 {
-                    grdSearch.Columns["PkExpenseId"].Visible = false;
+                    //grdSearch.Columns["PkExpenseID"].Visible = false;
                     SetFieldsEnable(grid: true);
                 }
             }
@@ -151,7 +159,9 @@ namespace ChMME
         {
             if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
             {
-                selectedValue = Convert.ToInt32(grdSearch["PkExpenseId", e.RowIndex].Value);
+                //selectedValue = Convert.ToInt32(grdSearch["PkExpenseId", e.RowIndex].Value);
+                expensePaymentBindingSource.Position = grdSearch.SelectedRows[0].Index;
+                selectedValue = Convert.ToInt32((expensePaymentBindingSource.Current as DataRowView).Row["PkExpensePaymentID"]);
 
                 SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
                     true, true, true, true, true, true, true, true, true);

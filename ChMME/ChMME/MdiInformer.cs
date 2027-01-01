@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
-using System;
 
 namespace ChMME
 {
@@ -8,8 +8,11 @@ namespace ChMME
     {
         public static DateTime LastLoginDate;
         public static bool IsLogin = false;
-        public enum Windows { None = -1, Employee = 0, Production, Order, ProductionReport, BillingReport, ExpenseReport, 
-            CostCalculation, SalaryReport, SalaryPayment, ExpensePayment, ReceivePayment, Policy, Invoice };
+        public enum Windows
+        {
+            None = -1, Employee = 0, Production, Order, ProductionReport, OrderReport, ExpenseReport,
+            CostCalculation, CostCalculationReport, SalaryReport, SalaryPayment, ExpensePayment, ReceivePayment, Policy, Invoice, InvoiceReport
+        };
         private static Dictionary<Windows, Form> _openWindows = new Dictionary<Windows, Form>();
 
         public static void OpenForm(Form childForm, Windows windowName, Form parentForm)

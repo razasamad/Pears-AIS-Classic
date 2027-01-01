@@ -82,7 +82,9 @@ namespace ChMME
                 if (checkList[index] == item.Text)
                 {
                     item.Checked = true;
-                    index++;
+
+                    if (++index >= checkList.Length)
+                        break;
                 }
                 else
                     item.Checked = false;

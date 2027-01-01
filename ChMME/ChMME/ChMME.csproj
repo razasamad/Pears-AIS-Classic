@@ -129,10 +129,30 @@
     <Compile Include="dlgAbout.Designer.cs">
       <DependentUpon>dlgAbout.cs</DependentUpon>
     </Compile>
+    <Compile Include="dsCostCalculationReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsCostCalculationReport.xsd</DependentUpon>
+    </Compile>
     <Compile Include="dsCostCalculationScreen.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>dsCostCalculationScreen.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="dsInvoiceReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsInvoiceReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="dsOrderReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsOrderReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="dsProductionReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsProductionReport.xsd</DependentUpon>
     </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
@@ -228,6 +248,30 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="rptCostCal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rptCostCal.Designer.cs">
+      <DependentUpon>rptCostCal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="rptInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rptInvoice.Designer.cs">
+      <DependentUpon>rptInvoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="rptOrder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rptOrder.Designer.cs">
+      <DependentUpon>rptOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="rptProduction.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rptProduction.Designer.cs">
+      <DependentUpon>rptProduction.cs</DependentUpon>
+    </Compile>
     <Compile Include="SPsName.cs" />
     <EmbeddedResource Include="dlgAbout.resx">
       <DependentUpon>dlgAbout.cs</DependentUpon>
@@ -272,8 +316,23 @@
     <EmbeddedResource Include="mdiMain.resx">
       <DependentUpon>mdiMain.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="rptInvoice.rdlc" />
+    <EmbeddedResource Include="rptCostCalculation.rdlc" />
+    <EmbeddedResource Include="rptCostCal.resx">
+      <DependentUpon>rptCostCal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptInvoice.resx">
+      <DependentUpon>rptInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptProduction.rdlc" />
+    <EmbeddedResource Include="rptOrder.rdlc" />
+    <EmbeddedResource Include="rptOrder.resx">
+      <DependentUpon>rptOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptProduction.resx">
+      <DependentUpon>rptProduction.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="rptSalary.rdlc" />
-    <EmbeddedResource Include="rptBilling.rdlc" />
     <EmbeddedResource Include="Messages.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Messages.Designer.cs</LastGenOutput>
@@ -284,9 +343,18 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptExpense.rdlc" />
-    <EmbeddedResource Include="rptProduction.rdlc" />
     <None Include="app.config" />
+    <None Include="dsCostCalculationReport.xsc">
+      <DependentUpon>dsCostCalculationReport.xsd</DependentUpon>
+    </None>
+    <None Include="dsCostCalculationReport.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsCostCalculationReport.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsCostCalculationReport.xss">
+      <DependentUpon>dsCostCalculationReport.xsd</DependentUpon>
+    </None>
     <None Include="dsCostCalculationScreen.xsc">
       <DependentUpon>dsCostCalculationScreen.xsd</DependentUpon>
     </None>
@@ -298,8 +366,43 @@
     <None Include="dsCostCalculationScreen.xss">
       <DependentUpon>dsCostCalculationScreen.xsd</DependentUpon>
     </None>
+    <None Include="dsInvoiceReport.xsc">
+      <DependentUpon>dsInvoiceReport.xsd</DependentUpon>
+    </None>
+    <None Include="dsInvoiceReport.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsInvoiceReport.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsInvoiceReport.xss">
+      <DependentUpon>dsInvoiceReport.xsd</DependentUpon>
+    </None>
+    <None Include="dsOrderReport.xsc">
+      <DependentUpon>dsOrderReport.xsd</DependentUpon>
+    </None>
+    <None Include="dsOrderReport.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsOrderReport.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsOrderReport.xss">
+      <DependentUpon>dsOrderReport.xsd</DependentUpon>
+    </None>
+    <None Include="dsProductionReport.xsc">
+      <DependentUpon>dsProductionReport.xsd</DependentUpon>
+    </None>
+    <None Include="dsProductionReport.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsProductionReport.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsProductionReport.xss">
+      <DependentUpon>dsProductionReport.xsd</DependentUpon>
+    </None>
+    <None Include="Properties\DataSources\ChMME.BO.ColorShade.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.CostCalculation.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Employee.datasource" />
+    <None Include="Properties\DataSources\ChMME.BO.ExpensePayment.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Invoice.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Order.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.Production.datasource" />

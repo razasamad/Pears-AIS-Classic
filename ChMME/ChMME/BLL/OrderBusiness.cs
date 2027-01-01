@@ -50,7 +50,7 @@ namespace ChMME.BLL
         public static DataTable GetOrderPrint(DateTime fromDate, DateTime toDate, string orderNumber = "", string partyName = "")
         {
             DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_OrderView, orderNumber.Trim(), partyName.Trim(), fromDate, toDate).Tables[0];
+                ChocosDb.ExecuteDataSet(SPsName.Get_OrderReport, orderNumber.Trim(), partyName.Trim(), fromDate, toDate).Tables[0];
 
             return table;
         }

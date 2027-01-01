@@ -12,28 +12,28 @@ namespace ChMME
         {
             InitializeComponent();
 
-            toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            tslblBar2.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             toolStripLabel7,
             new System.Windows.Forms.ToolStripControlHost(dtpkrFromDate),
             toolStripLabel9,
             new System.Windows.Forms.ToolStripControlHost(dtpkrToDate),
             tsbtnSearch,
             tsbtnPrint});
-        }
 
-        private void rptProduction_Load(object sender, EventArgs e)
-        {
-            vwProductionTableAdapter.Fill(this.dsProductionView.vwProduction);
-            WindowState = FormWindowState.Maximized;
-            dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
-            dtpkrToDate.Text = DateTime.Now.ToString();
-
-            FillEmployees();
+            FormClosing += new FormClosingEventHandler(rptProduction_FormClosing);
         }
 
         private void rptProduction_FormClosing(object sender, FormClosingEventArgs e)
         {
             MdiInformer.CloseWindow(MdiInformer.Windows.ProductionReport);
+        }
+
+        private void rptProduction_Load(object sender, EventArgs e)
+        {
+            vwProductionPrintTableAdapter.Fill(dsProductionReport.vwProductionPrint);
+            WindowState = FormWindowState.Maximized;
+            dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
+            dtpkrToDate.Text = DateTime.Now.ToString();
         }
 
         private void tsbtnPrint_Click(object sender, EventArgs e)
@@ -59,43 +59,14 @@ namespace ChMME
 
         private ReportDataSource ReportSource()
         {
-            string operatorName = string.Empty;
-            string helperName = string.Empty;
+            string shift = string.Empty;
 
-            if (tscboOperator.SelectedIndex > 0)
-                operatorName = tscboOperator.SelectedItem.ToString();
-            if (tscboHelper.SelectedIndex > 0)
-                helperName = tscboHelper.SelectedItem.ToString();
+            if (tscboShift.SelectedIndex > 0)
+                shift = tscboShift.SelectedItem.ToString();
 
+            DataTable table = ProductionBusiness.GetProductionPrint(dtpkrFromDate.Value, dtpkrToDate.Value, tstxtMachineNum.Text, tstxtDesignNum.Text, shift);
 
-            DataTable table = ProductionBusiness.GetProductionPrint(dtpkrFromDate.Value, dtpkrToDate.Value, operatorName, helperName, tstxtPartyName.Text);
-
-            return new ReportDataSource("dsProductionView", table);
-        }
-
-        private void FillEmployees()
-        {
-            DataTable table = EmployeeBusiness.GetEmployees(0);
-
-            tscboOperator.Items.Add("All");
-            tscboHelper.Items.Add("[None]");
-
-            // fill helper
-            foreach (DataRow row in table.Rows)
-            {
-                tscboHelper.Items.Add(row["EmployeeName"].ToString());
-            }
-
-            table.Rows.Clear();
-            table = EmployeeBusiness.GetEmployees(1);
-
-            // fill operator
-            foreach (DataRow row in table.Rows)
-            {
-                tscboOperator.Items.Add(row["EmployeeName"].ToString());
-            }
-
-            tscboOperator.SelectedIndex = tscboHelper.SelectedIndex = 0;
+            return new ReportDataSource("dsProductionReport", table);
         }
     }
 }

@@ -50,20 +50,14 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static DataTable GetProduction(int operatorID = -1, int helperID = -1, int forOrderID = -1)
+        public static DataTable GetProduction(int operatorID = -1, int helperID = -1, int forOrderID = -1, string productionNumber = "")
         {
-            DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_Production, operatorID, helperID, forOrderID).Tables[0];
-
-            return table;
+            return ChocosDb.ExecuteDataSet(SPsName.Get_Production, operatorID, helperID, forOrderID, productionNumber).Tables[0];
         }
 
-        public static DataTable GetProductionPrint(DateTime fromDate, DateTime toDate, string operatorName = "", string helperName = "", string partyName = "")
+        public static DataTable GetProductionPrint(DateTime fromDate, DateTime toDate, string machineNum = "", string designNum = "", string shift = "")
         {
-            DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_ProductionView, operatorName, helperName, partyName, fromDate, toDate).Tables[0];
-
-            return table;
+            return ChocosDb.ExecuteDataSet(SPsName.Get_ProductionReport, machineNum, designNum, shift, fromDate, toDate).Tables[0];
         }
 
         public static bool SaveCostCalculation(BO.CostCalculation cc)
@@ -83,10 +77,12 @@ namespace ChMME.BLL
 
         public static DataTable GetCostCalculation(string productionNumber = "")
         {
-            DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_CostCalculation, productionNumber).Tables[0];
+            return ChocosDb.ExecuteDataSet(SPsName.Get_CostCalculation, productionNumber).Tables[0];
+        }
 
-            return table;
+        public static DataTable GetCostCalculationPrint(DateTime fromDate, DateTime toDate, string machineNum = "", string designNum = "", string shift = "")
+        {
+            return ChocosDb.ExecuteDataSet(SPsName.Get_CostCalculationReport, machineNum, designNum, shift, fromDate, toDate).Tables[0];
         }
     }
 }

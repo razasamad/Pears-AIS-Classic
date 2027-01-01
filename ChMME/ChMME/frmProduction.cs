@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Data;
 using System.Text;
-using System.Windows.Forms;
-using System.Data.SqlClient;
 using System.Transactions;
+using System.Windows.Forms;
 using ChMME.BLL;
 using ChMME.BO;
 
@@ -11,35 +10,23 @@ namespace ChMME
 {
     public partial class frmProduction : Form
     {
+        #region Member Variable
         private int spy = 0;
         private double totalYards = 0;
         private double totalRounds = 0;
         private int Max_Colors_Allowed = 5;
-        private int extProductionID = 0;
-
-        private void AutoCompleteBindings()
-        {
-            extensionOfProduction.AutoCompleteSource = AutoCompleteSource.CustomSource;
-            extensionOfProduction.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-            extensionOfProduction.AutoCompleteCustomSource.AddRange(BusinessGenerics.GetAutoComleteList(BusinessGenerics.AutoCompleteList.ProductionNumber));
-        }
+        #endregion
 
         public frmProduction()
         {
             InitializeComponent();
+            FormClosing += new FormClosingEventHandler(frmProduction_FormClosing);
         }
 
+        #region Events
         private void frmProduction_FormClosing(object sender, FormClosingEventArgs e)
         {
             MdiInformer.CloseWindow(MdiInformer.Windows.Production);
-        }
-
-        private void FillColorShades()
-        {
-            for (int i = 0; i < Max_Colors_Allowed; i++)
-            {
-                grdColorShades.Rows.Add();
-            }
         }
 
         private void frmProduction_Load(object sender, EventArgs e)
@@ -47,7 +34,7 @@ namespace ChMME
             SetFieldsEnable();
             SetButtonsEnable(add: true, search: true);
             WindowState = FormWindowState.Maximized;
-            FillColorShades();
+            colorShadeBindingSource.DataSource = AddEmptyColorShades();
 
             try
             {
@@ -80,7 +67,6 @@ namespace ChMME
             }
 
             ClearFields(true);
-            productionDateDateTimePicker.Focus();
         }
 
         private void tsbtnDelete_Click(object sender, EventArgs e)
@@ -93,7 +79,7 @@ namespace ChMME
                     DataRowView row = (DataRowView)productionBindingSource.Current;
 
                     if (MessageBox.Show(HelperFunction.GetMessageById(103), HelperFunction.GetMessageById(993), MessageBoxButtons.YesNo) == System.Windows.Forms.DialogResult.Yes &&
-                        ProductionBusiness.DeleteProduction(int.Parse(row["PkProductionId"].ToString())))
+                        ProductionBusiness.DeleteProduction(int.Parse(row["PkProductionID"].ToString())))
                     {
                         productionBindingSource.RemoveCurrent();
                         MessageBox.Show(HelperFunction.GetMessageById(101), HelperFunction.GetMessageById(991));
@@ -183,7 +169,6 @@ namespace ChMME
                     production.FkOrderID = Convert.ToInt32(orderNumberComboBox.SelectedValue);
                     production.FkHelperID = Convert.ToInt32(helperComboBox.SelectedValue);
                     production.FkOperatorID = Convert.ToInt32(operatorComboBox.SelectedValue);
-                    production.FkExtensionOfProductionID = extProductionID;
 
                     production.CompletedNumberOfRounds = Convert.ToInt32(Math.Truncate(Convert.ToDouble(completedNumberOfRoundsTextBox.Text)));
                     production.TotalYardsPrint = Convert.ToDecimal(totalYardsPrintTextBox.Text);
@@ -204,28 +189,10 @@ namespace ChMME
 
                     production.StitchPerYard = Convert.ToInt32(spy);
 
-                    /*
-                    production.FkOrderID = Convert.ToInt32(row["FkOrderID"]);
+                    // calculate stitches from previous production
+                    if (extensionOfProduction.Text.Trim().Length > 0)
+                        CalculateStitches(ref production);
 
-                    production.ProductionNumber = productionNumberTextBox.Text;
-                    production.CostPerCone = Convert.ToDouble(costPerConeTextBox.Text);
-                    //production.ColorCode = colorCodeTextBox.Text;
-                    production.CurrentStitch = Convert.ToInt64(currentStitchTextBox.Text);
-                    production.ProductionDate = productionDateDateTimePicker.Value;
-                    production.FkHelperId = Convert.ToInt32(helperComboBox.SelectedValue);
-                    production.FkOperatorId = Convert.ToInt32(operatorComboBox.SelectedValue);
-                    production.HeadOff = headOffTextBox.Text;
-                    production.NumberOfRounds = Convert.ToDouble(numberOfRoundsTextBox.Text);
-                    production.Sequence = sequenceTextBox.Text;
-                    production.StitchPerYard = Convert.ToInt64(spy);
-                    production.NumberOfSuits = Convert.ToInt32(numberOfSuitsTextBox.Text);
-                    production.TotalYard = Convert.ToDouble(totalYardTextBox.Text);
-                    production.Zari = zariTextBox.Text;
-                    production.Shift = (nightRadioButton.Checked == true) ? true : false;
-                    production.MachineNumber = machineNumberComboBox.SelectedItem.ToString();
-
-                    production.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
-                    */
                     using (TransactionScope tran = new TransactionScope())
                     {
                         if (SaveCostCalculation(ProductionBusiness.SaveProduction(production)))
@@ -234,7 +201,7 @@ namespace ChMME
                         tran.Complete();
                     }
 
-                    tsbtnAdd_Click(sender, e);
+                    SetButtonsEnable(add: true, search: true);
                 }
             }
             catch (Exception exp)
@@ -276,8 +243,8 @@ namespace ChMME
 
                     productionBindingSource.DataSource = table;
 
-                    grdSearch.DataSource = productionBindingSource;
-                    grdSearch.Columns[0].Visible = false;
+                    //grdSearch.DataSource = productionBindingSource;
+                    //grdSearch.Columns[0].Visible = false;
                     SetFieldsEnable(grid: true);
                 }
                 else
@@ -294,20 +261,216 @@ namespace ChMME
             productionBindingSource.SuspendBinding();
             ClearFields(true);
             SetFieldsEnable(true, true, true, true, true, true, true, true,
-                true, true, true, true, true, true, true, true, true, true, true);
+                true, true, true, true, true, true, true, true, true, true, false);
             SetButtonsEnable(save: true, search: true);
 
             productionNumberTextBox.Text = BaseBusiness.GenerateCode("00", "Production");
         }
 
+        private void tsbtnClear_Click(object sender, EventArgs e)
+        {
+            ClearFields(true);
+        }
+
+        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
+            {
+                //productionBindingSource.ResetBindings(false);
+                //
+                productionBindingSource.Position = grdSearch.SelectedRows[0].Index;
+
+                if (productionBindingSource.Position >= 0)
+                {
+                    DataRowView selectedProduction = productionBindingSource.Current as DataRowView;
+
+                    SelectCombos(selectedProduction);
+                    SetProductionGrid(selectedProduction);
+
+                    // set design description boxes
+                    HelperFunction.GetDesignDescription(selectedProduction.Row["DesignDescription"].ToString(),
+                        frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+
+                    // set shade box
+                    //grdColorShades.DataSource = ColorShade.GetColorShades(selectedProduction);
+                    colorShadeBindingSource.DataSource = ColorShade.GetColorShades(selectedProduction);
+
+                    // set cost price
+                    costCalculationBindingSource.DataSource = ProductionBusiness.GetCostCalculation(selectedProduction.Row["ProductionNumber"].ToString());
+                }
+
+                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
+                    true, true, true, true, true, true, true, true, true);
+            }
+        }
+
+        private void stitchQuantityTextBox_TextChanged(object sender, EventArgs e)
+        {
+            SetPredefinedValues();
+        }
+
+        private void billNumberComboBox_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            orderBindingSource.Position = (orderNumberComboBox.SelectedIndex - 1);
+        }
+        #endregion
+
         #region Method
+        private DataTable AddEmptyColorShades()
+        {
+            DataTable list = new DataTable();
+            list.Columns.AddRange(new DataColumn[] {
+                                        new DataColumn() { ColumnName = "ShadeNameColumn" },
+                                        new DataColumn() { ColumnName = "ShadeNameQtyColumn" }});
+
+            for (int i = 0; i < Max_Colors_Allowed; i++)
+            {
+                list.Rows.Add(null, null);
+            }
+
+            return list;
+        }
+
+        private void CalculateStitches(ref Production currentProduction)
+        {
+            DataTable prevProduction = new DataTable();
+
+            try
+            {
+                prevProduction = ProductionBusiness.GetProduction(productionNumber: extensionOfProduction.Text);
+
+                if (prevProduction.Rows.Count > 0)
+                {
+                    int prevDesignStitch = Convert.ToInt32(prevProduction.Rows[0]["StitchQuantity"]);
+                    int prevTotalStitch = Convert.ToInt32(prevProduction.Rows[0]["TotalStitch"]);
+                    int prevPreviousStitch = Convert.ToInt32(prevProduction.Rows[0]["PreviousStitch"]);
+                    int prevCompletedRounds = Convert.ToInt32(prevProduction.Rows[0]["CompletedNumberOfRounds"]);
+                    int prevProductionID = Convert.ToInt32(prevProduction.Rows[0]["PkProductionID"]);
+
+                    // from Previous Production
+                    int incompleteStitches = prevTotalStitch - (prevDesignStitch * prevCompletedRounds) + prevPreviousStitch;
+
+                    // from Current Production
+                    int completeStitches = prevDesignStitch - incompleteStitches;
+
+                    if (currentProduction.TotalStitch >= completeStitches)
+                        currentProduction.CurrentStitch = completeStitches;
+                    else
+                        currentProduction.CurrentStitch = 0;
+
+                    currentProduction.PreviousStitch = incompleteStitches;
+                    currentProduction.FkExtensionOfProductionID = prevProductionID;
+                }
+            }
+            catch (Exception excp)
+            {
+                MessageBox.Show(excp.Message);
+            }
+
+        }
+
+        private void SelectCombos(DataRowView selectedProduction)
+        {
+            string helperId = selectedProduction.Row["FkHelperID"].ToString();
+            string operatorId = selectedProduction.Row["FkOperatorID"].ToString();
+
+            // Set Operator
+            if ((!string.IsNullOrEmpty(operatorId) && Convert.ToInt32(operatorId) > 0))
+            {
+                operatorBindingSource.Position = operatorBindingSource.Find("PkEmployeeID", operatorId);
+            }
+
+            // Set Helper
+            if ((!string.IsNullOrEmpty(helperId) && Convert.ToInt32(helperId) > 0))
+            {
+                helperBindingSource.Position = helperBindingSource.Find("PkEmployeeID", helperId);
+            }
+            else if (string.IsNullOrEmpty(helperId))
+            {
+                helperComboBox.SelectedIndex = 0;
+            }
+
+            // Set machine combo
+            machineNumberComboBox.SelectedIndex = machineNumberComboBox.Items.IndexOf(selectedProduction["MachineNumber"]);
+        }
+
+        private void SetProductionGrid(DataRowView selectedProduction)
+        {
+            // Set Shift
+            if ((bool)selectedProduction.Row["Shift"])
+                nightRadioButton.Checked = true;
+            else
+                dayRadioButton.Checked = true;
+        }
+
+        private bool SaveCostCalculation(int pkProductionId)
+        {
+            BO.CostCalculation cost = new BO.CostCalculation();
+
+            double conePrice = Convert.ToDouble(conePurchasePriceTextBox.Text);
+            double zariPrice = Convert.ToDouble(zariPurchasePriceTextBox.Text);
+            double seqPrice = Convert.ToDouble(sequncePurchasePriceTextBox.Text);
+
+            // (stitches per cone)
+            const int spc = 300000;
+            // (sequence per disc)
+            const int spd = 300000;
+            // (zari per cone)
+            const int zpc = 300000;
+
+            int machineHeads = 21;
+
+            if (machineNumberComboBox.SelectedText.Contains("42"))
+                machineHeads = 42;
+
+            int ds = Convert.ToInt32(stitchQuantityTextBox.Text);
+            int ts = Convert.ToInt32(totalStitchTextBox.Text);
+            int workingHeads = machineHeads - Convert.ToInt32(headOffTextBox.Text);
+            double markedZariQty = Convert.ToDouble(zariQtyTextBox.Text);
+            int markedSeqQty = Convert.ToInt32(sequenceQtyTextBox.Text);
+
+            // ( thread% = 100% - zari% )
+            double threadQty = 100 - markedZariQty;
+
+            double consumedConeQty = ts / spc;
+            consumedConeQty = consumedConeQty * workingHeads;
+
+            double consumedConeCost = ts * (threadQty / 100);
+            consumedConeCost = consumedConeCost / spc * conePrice;
+            consumedConeCost = consumedConeCost * workingHeads;
+
+            double consumedZariCost = ts * (markedZariQty / 100);
+            consumedZariCost = consumedZariCost / zpc * zariPrice;
+            consumedZariCost = consumedZariCost * workingHeads;
+
+            double consumedSeqCost = seqPrice / spd;
+            consumedSeqCost = consumedSeqCost * markedSeqQty;
+            consumedSeqCost = consumedSeqCost * workingHeads;
+
+
+            cost.PkProductionID = pkProductionId;
+
+            cost.ConePurchasePrice = conePrice;
+            cost.SequncePurchasePrice = seqPrice;
+            cost.ZariPurchasePrice = zariPrice;
+
+            cost.TotalConsumedCone = consumedConeQty;
+            cost.ConeConsumptionCost = consumedConeCost;
+            cost.SequenceConsumptionCost = consumedSeqCost;
+            cost.ZariConsumptionCost = consumedZariCost;
+
+            return ProductionBusiness.SaveCostCalculation(cost);
+        }
+
+        private void AutoCompleteBindings()
+        {
+            extensionOfProduction.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            extensionOfProduction.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            extensionOfProduction.AutoCompleteCustomSource.AddRange(BusinessGenerics.GetAutoComleteList(BusinessGenerics.AutoCompleteList.ProductionNumber));
+        }
+
         private void SetPredefinedValues(bool setAll = false)
         {
-            if (extensionOfProduction.Text.Length > 2)
-                extProductionID = Convert.ToInt32(extensionOfProduction.Text.Substring(2));
-            else
-                extProductionID = -1;
-
             // (stitch per yard = design stitich / 7.5)
             long tmp = 0;
             long.TryParse(stitchQuantityTextBox.Text, out tmp);
@@ -393,153 +556,52 @@ namespace ChMME
 
         private void ClearFields(bool isClearAll = false)
         {
+            // search fields
             if (isClearAll)
-            {/*
-                designNameTextBox.Text =
-                fabricNameTextBox.Text = string.Empty;*/
+            {
                 operatorComboBox.SelectedIndex =
-                helperComboBox.SelectedIndex = 0;
-
-                if (orderNumberComboBox.Items.Count > 0)
-                    orderNumberComboBox.SelectedIndex = 0;
+                helperComboBox.SelectedIndex =
+                orderNumberComboBox.SelectedIndex = 0;
             }
 
+            productionNumberTextBox.Text =
+            extensionOfProduction.Text =
+            conePurchasePriceTextBox.Text =
+            zariPurchasePriceTextBox.Text =
+            sequncePurchasePriceTextBox.Text =
+            productionDateDateTimePicker.Text =
             headOffTextBox.Text =
+            numberOfSuitsTextBox.Text =
+            sequenceQtyTextBox.Text =
+            zariQtyTextBox.Text =
+            totalStitchTextBox.Text =
+            partyNameTextBox.Text =
+            designNumberTextBox.Text =
+            designNameTextBox.Text =
+            stitchQuantityTextBox.Text =
             stitchPerYardTextBox.Text =
-            numberOfSuitsTextBox.Text = string.Empty;
+            completedNumberOfRoundsTextBox.Text =
+            totalYardsPrintTextBox.Text =
+            string.Empty;
+
+            machineNumberComboBox.SelectedIndex = 0;
+
+            // shade box
+            foreach (DataGridViewRow row in grdColorShades.Rows)
+            {
+                row.SetValues(null, null);
+            }
+
+            // unchecked
+            dayRadioButton.Checked =
+            nightRadioButton.Checked =
+            frontCheckBox.Checked =
+            backCheckBox.Checked =
+            damanCheckBox.Checked =
+            galaCheckBox.Checked =
+            dopattaCheckBox.Checked =
+            false;
         }
         #endregion
-
-        private void tsbtnClear_Click(object sender, EventArgs e)
-        {
-            ClearFields(true);
-        }
-
-        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
-            {
-                productionBindingSource.ResetBindings(false);
-                //
-                productionBindingSource.Position = grdSearch.SelectedRows[0].Index;
-
-                SelectCombos();
-                SetProductionGrid();
-
-                // set design description boxes
-                HelperFunction.GetDesignDescription((productionBindingSource.Current as DataRowView).Row["DesignDescription"].ToString(),
-                    frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
-
-                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
-                    true, true, true, true, true, true, true, true, true);
-            }
-        }
-
-        private void SelectCombos()
-        {
-            if (productionBindingSource.Position >= 0)
-            {
-                string helperId = (productionBindingSource.Current as DataRowView).Row["FkHelperId"].ToString();
-                string operatorId = (productionBindingSource.Current as DataRowView).Row["FkOperatorId"].ToString();
-
-                // Set Operator
-                if ((!string.IsNullOrEmpty(operatorId) && Convert.ToInt32(operatorId) > 0))
-                {
-                    operatorBindingSource.Position = operatorBindingSource.Find("PkEmployeeID", operatorId);
-                }
-
-                // Set Helper
-                if ((!string.IsNullOrEmpty(helperId) && Convert.ToInt32(helperId) > 0))
-                {
-                    helperBindingSource.Position = helperBindingSource.Find("PkEmployeeID", helperId);
-                }
-                else if (string.IsNullOrEmpty(helperId))
-                {
-                    helperComboBox.SelectedIndex = 0;
-                }
-            }
-
-            // Set machine combo
-            machineNumberComboBox.SelectedIndex =
-                machineNumberComboBox.Items.IndexOf(((DataRowView)productionBindingSource.Current)["MachineNumber"]);
-        }
-
-        private void SetProductionGrid()
-        {
-            // Set Shift
-            if ((bool)grdSearch.SelectedRows[0].Cells["Shift"].Value)
-                nightRadioButton.Checked = true;
-            else
-                dayRadioButton.Checked = true;
-        }
-
-        private void stitchQuantityTextBox_TextChanged(object sender, EventArgs e)
-        {
-            SetPredefinedValues();
-        }
-
-        private void billNumberComboBox_SelectionChangeCommitted(object sender, EventArgs e)
-        {
-            orderBindingSource.Position = (orderNumberComboBox.SelectedIndex - 1);
-        }
-
-        private bool SaveCostCalculation(int pkProductionId)
-        {
-            BO.CostCalculation cost = new BO.CostCalculation();
-
-            double conePrice = Convert.ToDouble(conePurchasePriceTextBox.Text);
-            double zariPrice = Convert.ToDouble(zariPurchasePriceTextBox.Text);
-            double seqPrice = Convert.ToDouble(sequncePurchasePriceTextBox.Text);
-
-            // (stitches per cone)
-            const int spc = 300000;
-            // (sequence per disc)
-            const int spd = 300000;
-            // (zari per cone)
-            const int zpc = 300000;
-
-            int machineHeads = 21;
-
-            if (machineNumberComboBox.SelectedText.Contains("42"))
-                machineHeads = 42;
-
-            int ds = Convert.ToInt32(stitchQuantityTextBox.Text);
-            int ts = Convert.ToInt32(totalStitchTextBox.Text);
-            int workingHeads = machineHeads - Convert.ToInt32(headOffTextBox.Text);
-            double markedZariQty = Convert.ToDouble(zariQtyTextBox.Text);
-            int markedSeqQty = Convert.ToInt32(sequenceQtyTextBox.Text);
-
-            // ( thread% = 100% - zari% )
-            double threadQty = 100 - markedZariQty;
-
-            double consumedConeQty = ts / spc;
-            consumedConeQty = consumedConeQty * workingHeads;
-
-            double consumedConeCost = ts * (threadQty / 100);
-            consumedConeCost = consumedConeCost / spc * conePrice;
-            consumedConeCost = consumedConeCost * workingHeads;
-
-            double consumedZariCost = ts * (markedZariQty / 100);
-            consumedZariCost = consumedZariCost / zpc * zariPrice;
-            consumedZariCost = consumedZariCost * workingHeads;
-
-            double consumedSeqCost = seqPrice / spd;
-            consumedSeqCost = consumedSeqCost * markedSeqQty;
-            consumedSeqCost = consumedSeqCost * workingHeads;
-
-
-            cost.PkProductionID = pkProductionId;
-
-            cost.ConePurchasePrice = conePrice;
-            cost.SequncePurchasePrice = seqPrice;
-            cost.ZariPurchasePrice = zariPrice;
-
-            cost.TotalConsumedCone = consumedConeQty;
-            cost.ConeConsumptionCost = consumedConeCost;
-            cost.SequenceConsumptionCost = consumedSeqCost;
-            cost.ZariConsumptionCost = consumedZariCost;
-
-            return ProductionBusiness.SaveCostCalculation(cost);
-        }
     }
 }

@@ -31,18 +31,19 @@
             this.components = new System.ComponentModel.Container();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptProduction));
+            this.vwProductionPrintBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.dsProductionReport = new ChMME.dsProductionReport();
             this.vwProductionBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.dsProductionView = new ChMME.dsProductionView();
             this.tstxtBillCode = new System.Windows.Forms.ToolStripTextBox();
-            this.tslblBar = new System.Windows.Forms.ToolStrip();
+            this.tslblBar1 = new System.Windows.Forms.ToolStrip();
             this.tslblReport = new System.Windows.Forms.ToolStripLabel();
-            this.tsbtnBillCode = new System.Windows.Forms.ToolStripLabel();
-            this.tscboOperator = new System.Windows.Forms.ToolStripComboBox();
-            this.tslblHelper = new System.Windows.Forms.ToolStripLabel();
-            this.tscboHelper = new System.Windows.Forms.ToolStripComboBox();
-            this.tslblPartyName = new System.Windows.Forms.ToolStripLabel();
-            this.tstxtPartyName = new System.Windows.Forms.ToolStripTextBox();
-            this.toolStrip1 = new System.Windows.Forms.ToolStrip();
+            this.tsbtnMachineNum = new System.Windows.Forms.ToolStripLabel();
+            this.tstxtMachineNum = new System.Windows.Forms.ToolStripTextBox();
+            this.tslblShift = new System.Windows.Forms.ToolStripLabel();
+            this.tscboShift = new System.Windows.Forms.ToolStripComboBox();
+            this.tslblDesignNum = new System.Windows.Forms.ToolStripLabel();
+            this.tstxtDesignNum = new System.Windows.Forms.ToolStripTextBox();
+            this.tslblBar2 = new System.Windows.Forms.ToolStrip();
             this.toolStripLabel7 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripLabel9 = new System.Windows.Forms.ToolStripLabel();
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
@@ -52,24 +53,29 @@
             this.toolStripLabel8 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripLabel10 = new System.Windows.Forms.ToolStripLabel();
             this.rptvProduction = new Microsoft.Reporting.WinForms.ReportViewer();
-            this.vwProductionTableAdapter = new ChMME.dsProductionViewTableAdapters.vwProductionTableAdapter();
+            this.vwProductionPrintTableAdapter = new ChMME.dsProductionReportTableAdapters.vwProductionPrintTableAdapter();
             this.productionBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.vwProductionPrintBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dsProductionReport)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.vwProductionBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsProductionView)).BeginInit();
-            this.tslblBar.SuspendLayout();
-            this.toolStrip1.SuspendLayout();
+            this.tslblBar1.SuspendLayout();
+            this.tslblBar2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.productionBindingSource)).BeginInit();
             this.SuspendLayout();
+            // 
+            // vwProductionPrintBindingSource
+            // 
+            this.vwProductionPrintBindingSource.DataMember = "vwProductionPrint";
+            this.vwProductionPrintBindingSource.DataSource = this.dsProductionReport;
+            // 
+            // dsProductionReport
+            // 
+            this.dsProductionReport.DataSetName = "dsProductionReport";
+            this.dsProductionReport.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // vwProductionBindingSource
             // 
             this.vwProductionBindingSource.DataMember = "vwProduction";
-            this.vwProductionBindingSource.DataSource = this.dsProductionView;
-            // 
-            // dsProductionView
-            // 
-            this.dsProductionView.DataSetName = "dsProductionView";
-            this.dsProductionView.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // tstxtBillCode
             // 
@@ -78,25 +84,25 @@
             this.tstxtBillCode.Name = "tstxtBillCode";
             this.tstxtBillCode.Size = new System.Drawing.Size(150, 23);
             // 
-            // tslblBar
+            // tslblBar1
             // 
-            this.tslblBar.BackColor = System.Drawing.Color.Transparent;
-            this.tslblBar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.tslblBar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
-            this.tslblBar.ImageScalingSize = new System.Drawing.Size(32, 32);
-            this.tslblBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tslblBar1.BackColor = System.Drawing.Color.Transparent;
+            this.tslblBar1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.tslblBar1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            this.tslblBar1.ImageScalingSize = new System.Drawing.Size(32, 32);
+            this.tslblBar1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tslblReport,
-            this.tsbtnBillCode,
-            this.tscboOperator,
-            this.tslblHelper,
-            this.tscboHelper,
-            this.tslblPartyName,
-            this.tstxtPartyName});
-            this.tslblBar.Location = new System.Drawing.Point(0, 0);
-            this.tslblBar.Name = "tslblBar";
-            this.tslblBar.Size = new System.Drawing.Size(1255, 36);
-            this.tslblBar.TabIndex = 42;
-            this.tslblBar.Text = "toolStrip1";
+            this.tsbtnMachineNum,
+            this.tstxtMachineNum,
+            this.tslblShift,
+            this.tscboShift,
+            this.tslblDesignNum,
+            this.tstxtDesignNum});
+            this.tslblBar1.Location = new System.Drawing.Point(0, 0);
+            this.tslblBar1.Name = "tslblBar1";
+            this.tslblBar1.Size = new System.Drawing.Size(1255, 36);
+            this.tslblBar1.TabIndex = 42;
+            this.tslblBar1.Text = "toolStrip1";
             // 
             // tslblReport
             // 
@@ -108,66 +114,68 @@
             this.tslblReport.Size = new System.Drawing.Size(205, 33);
             this.tslblReport.Text = "Production Report";
             // 
-            // tsbtnBillCode
+            // tsbtnMachineNum
             // 
-            this.tsbtnBillCode.Name = "tsbtnBillCode";
-            this.tsbtnBillCode.Size = new System.Drawing.Size(60, 33);
-            this.tsbtnBillCode.Text = "Operator :";
+            this.tsbtnMachineNum.Name = "tsbtnMachineNum";
+            this.tsbtnMachineNum.Size = new System.Drawing.Size(69, 33);
+            this.tsbtnMachineNum.Text = "Machine # :";
             // 
-            // tscboOperator
+            // tstxtMachineNum
             // 
-            this.tscboOperator.BackColor = System.Drawing.Color.Lavender;
-            this.tscboOperator.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.tscboOperator.DropDownWidth = 150;
-            this.tscboOperator.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.tscboOperator.Name = "tscboOperator";
-            this.tscboOperator.Size = new System.Drawing.Size(150, 36);
+            this.tstxtMachineNum.BackColor = System.Drawing.Color.Lavender;
+            this.tstxtMachineNum.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tstxtMachineNum.Name = "tstxtMachineNum";
+            this.tstxtMachineNum.Size = new System.Drawing.Size(150, 36);
             // 
-            // tslblHelper
+            // tslblShift
             // 
-            this.tslblHelper.Name = "tslblHelper";
-            this.tslblHelper.Size = new System.Drawing.Size(48, 33);
-            this.tslblHelper.Text = "Helper :";
+            this.tslblShift.Name = "tslblShift";
+            this.tslblShift.Size = new System.Drawing.Size(37, 33);
+            this.tslblShift.Text = "Shift :";
             // 
-            // tscboHelper
+            // tscboShift
             // 
-            this.tscboHelper.BackColor = System.Drawing.Color.Lavender;
-            this.tscboHelper.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.tscboHelper.DropDownWidth = 150;
-            this.tscboHelper.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.tscboHelper.Name = "tscboHelper";
-            this.tscboHelper.Size = new System.Drawing.Size(150, 36);
+            this.tscboShift.BackColor = System.Drawing.Color.Lavender;
+            this.tscboShift.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.tscboShift.DropDownWidth = 150;
+            this.tscboShift.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.tscboShift.Items.AddRange(new object[] {
+            "[All]",
+            "Day",
+            "Night"});
+            this.tscboShift.Name = "tscboShift";
+            this.tscboShift.Size = new System.Drawing.Size(150, 36);
             // 
-            // tslblPartyName
+            // tslblDesignNum
             // 
-            this.tslblPartyName.BackColor = System.Drawing.Color.Lavender;
-            this.tslblPartyName.Name = "tslblPartyName";
-            this.tslblPartyName.Size = new System.Drawing.Size(75, 33);
-            this.tslblPartyName.Text = "Party Name :";
+            this.tslblDesignNum.BackColor = System.Drawing.Color.Lavender;
+            this.tslblDesignNum.Name = "tslblDesignNum";
+            this.tslblDesignNum.Size = new System.Drawing.Size(59, 33);
+            this.tslblDesignNum.Text = "Design # :";
             // 
-            // tstxtPartyName
+            // tstxtDesignNum
             // 
-            this.tstxtPartyName.BackColor = System.Drawing.Color.Lavender;
-            this.tstxtPartyName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.tstxtPartyName.Name = "tstxtPartyName";
-            this.tstxtPartyName.Size = new System.Drawing.Size(200, 36);
+            this.tstxtDesignNum.BackColor = System.Drawing.Color.Lavender;
+            this.tstxtDesignNum.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tstxtDesignNum.Name = "tstxtDesignNum";
+            this.tstxtDesignNum.Size = new System.Drawing.Size(200, 36);
             // 
-            // toolStrip1
+            // tslblBar2
             // 
-            this.toolStrip1.BackColor = System.Drawing.Color.Transparent;
-            this.toolStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.toolStrip1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
-            this.toolStrip1.ImageScalingSize = new System.Drawing.Size(32, 32);
-            this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tslblBar2.BackColor = System.Drawing.Color.Transparent;
+            this.tslblBar2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.tslblBar2.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            this.tslblBar2.ImageScalingSize = new System.Drawing.Size(32, 32);
+            this.tslblBar2.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripLabel7,
             this.toolStripLabel9,
             this.tsbtnSearch,
             this.tsbtnPrint});
-            this.toolStrip1.Location = new System.Drawing.Point(0, 36);
-            this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(1255, 44);
-            this.toolStrip1.TabIndex = 43;
-            this.toolStrip1.Text = "toolStrip1";
+            this.tslblBar2.Location = new System.Drawing.Point(0, 36);
+            this.tslblBar2.Name = "tslblBar2";
+            this.tslblBar2.Size = new System.Drawing.Size(1255, 44);
+            this.tslblBar2.TabIndex = 43;
+            this.tslblBar2.Text = "toolStrip1";
             // 
             // toolStripLabel7
             // 
@@ -236,8 +244,8 @@
             // rptvProduction
             // 
             this.rptvProduction.Dock = System.Windows.Forms.DockStyle.Fill;
-            reportDataSource1.Name = "dsProductionView";
-            reportDataSource1.Value = this.vwProductionBindingSource;
+            reportDataSource1.Name = "dsProductionReport";
+            reportDataSource1.Value = this.vwProductionPrintBindingSource;
             this.rptvProduction.LocalReport.DataSources.Add(reportDataSource1);
             this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.rptProduction.rdlc";
             this.rptvProduction.Location = new System.Drawing.Point(0, 80);
@@ -251,9 +259,9 @@
             this.rptvProduction.Size = new System.Drawing.Size(1255, 482);
             this.rptvProduction.TabIndex = 44;
             // 
-            // vwProductionTableAdapter
+            // vwProductionPrintTableAdapter
             // 
-            this.vwProductionTableAdapter.ClearBeforeFill = true;
+            this.vwProductionPrintTableAdapter.ClearBeforeFill = true;
             // 
             // productionBindingSource
             // 
@@ -268,20 +276,21 @@
             this.Controls.Add(this.dtpkrFromDate);
             this.Controls.Add(this.dtpkrToDate);
             this.Controls.Add(this.rptvProduction);
-            this.Controls.Add(this.toolStrip1);
-            this.Controls.Add(this.tslblBar);
+            this.Controls.Add(this.tslblBar2);
+            this.Controls.Add(this.tslblBar1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "rptProduction";
             this.Text = "Production";
             this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.rptProduction_FormClosing);
             this.Load += new System.EventHandler(this.rptProduction_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.vwProductionPrintBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dsProductionReport)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.vwProductionBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dsProductionView)).EndInit();
-            this.tslblBar.ResumeLayout(false);
-            this.tslblBar.PerformLayout();
-            this.toolStrip1.ResumeLayout(false);
-            this.toolStrip1.PerformLayout();
+            this.tslblBar1.ResumeLayout(false);
+            this.tslblBar1.PerformLayout();
+            this.tslblBar2.ResumeLayout(false);
+            this.tslblBar2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.productionBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -291,15 +300,14 @@
         #endregion
 
         private System.Windows.Forms.ToolStripTextBox tstxtBillCode;
-        private System.Windows.Forms.ToolStrip tslblBar;
+        private System.Windows.Forms.ToolStrip tslblBar1;
         private System.Windows.Forms.ToolStripLabel tslblReport;
-        private System.Windows.Forms.ToolStripLabel tsbtnBillCode;
-        private System.Windows.Forms.ToolStripComboBox tscboOperator;
-        private System.Windows.Forms.ToolStripLabel tslblHelper;
-        private System.Windows.Forms.ToolStripComboBox tscboHelper;
-        private System.Windows.Forms.ToolStripLabel tslblPartyName;
-        private System.Windows.Forms.ToolStripTextBox tstxtPartyName;
-        private System.Windows.Forms.ToolStrip toolStrip1;
+        private System.Windows.Forms.ToolStripLabel tsbtnMachineNum;
+        private System.Windows.Forms.ToolStripLabel tslblShift;
+        private System.Windows.Forms.ToolStripComboBox tscboShift;
+        private System.Windows.Forms.ToolStripLabel tslblDesignNum;
+        private System.Windows.Forms.ToolStripTextBox tstxtDesignNum;
+        private System.Windows.Forms.ToolStrip tslblBar2;
         private System.Windows.Forms.ToolStripLabel toolStripLabel7;
         private System.Windows.Forms.ToolStripLabel toolStripLabel8;
         private System.Windows.Forms.ToolStripLabel toolStripLabel9;
@@ -313,8 +321,10 @@
         private System.Windows.Forms.DateTimePicker dtpkrToDate;
         private System.Windows.Forms.BindingSource productionBindingSource;
         private System.Windows.Forms.BindingSource vwProductionBindingSource;
-        private dsProductionView dsProductionView;
-        private dsProductionViewTableAdapters.vwProductionTableAdapter vwProductionTableAdapter;
+        private System.Windows.Forms.BindingSource vwProductionPrintBindingSource;
+        private dsProductionReport dsProductionReport;
+        private dsProductionReportTableAdapters.vwProductionPrintTableAdapter vwProductionPrintTableAdapter;
+        private System.Windows.Forms.ToolStripTextBox tstxtMachineNum;
 
     }
 }

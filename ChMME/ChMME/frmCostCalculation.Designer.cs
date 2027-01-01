@@ -36,6 +36,8 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.textBox8 = new System.Windows.Forms.TextBox();
+            this.vwCostCalculationBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.dsCostCalculationScreen = new ChMME.dsCostCalculationScreen();
             this.label2 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.textBox2 = new System.Windows.Forms.TextBox();
@@ -72,14 +74,12 @@
             this.lblNoRecord = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.dsCostCalculationScreen = new ChMME.dsCostCalculationScreen();
-            this.vwCostCalculationBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tsStandardBar.SuspendLayout();
             this.panel1.SuspendLayout();
             this.groupBox2.SuspendLayout();
-            this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dsCostCalculationScreen)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.vwCostCalculationBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dsCostCalculationScreen)).BeginInit();
+            this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // tsStandardBar
@@ -105,8 +105,8 @@
             this.tslblFormName.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.tslblFormName.Name = "tslblFormName";
             this.tslblFormName.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
-            this.tslblFormName.Size = new System.Drawing.Size(186, 28);
-            this.tslblFormName.Text = "Cost Calculation";
+            this.tslblFormName.Size = new System.Drawing.Size(183, 28);
+            this.tslblFormName.Text = "Production Cost";
             // 
             // tsbtnClear
             // 
@@ -176,6 +176,16 @@
             this.textBox8.ReadOnly = true;
             this.textBox8.Size = new System.Drawing.Size(167, 22);
             this.textBox8.TabIndex = 4;
+            // 
+            // vwCostCalculationBindingSource
+            // 
+            this.vwCostCalculationBindingSource.DataMember = "vwCostCalculation";
+            this.vwCostCalculationBindingSource.DataSource = this.dsCostCalculationScreen;
+            // 
+            // dsCostCalculationScreen
+            // 
+            this.dsCostCalculationScreen.DataSetName = "dsCostCalculationScreen";
+            this.dsCostCalculationScreen.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // label2
             // 
@@ -582,16 +592,6 @@
             this.label1.Text = "Production Date";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // dsCostCalculationScreen
-            // 
-            this.dsCostCalculationScreen.DataSetName = "dsCostCalculationScreen";
-            this.dsCostCalculationScreen.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // vwCostCalculationBindingSource
-            // 
-            this.vwCostCalculationBindingSource.DataMember = "vwCostCalculation";
-            this.vwCostCalculationBindingSource.DataSource = this.dsCostCalculationScreen;
-            // 
             // frmCostCalculation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -612,10 +612,10 @@
             this.panel1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.vwCostCalculationBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dsCostCalculationScreen)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dsCostCalculationScreen)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.vwCostCalculationBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

@@ -18,7 +18,7 @@ namespace ChMME
         /// Order
         /// </summary>
         public const string Get_Order = "usp_Get_Order";
-        public const string Get_OrderView = "usp_Get_OrderView";
+        public const string Get_OrderReport = "usp_Get_OrderReport";
         public const string Del_Order = "usp_Del_Order";
         public const string Save_Order = "usp_Save_Order";
 
@@ -26,11 +26,12 @@ namespace ChMME
         /// Production
         /// </summary>
         public const string Get_Production = "usp_Get_Production";
-        public const string Get_ProductionView = "usp_Get_ProductionView";
+        public const string Get_ProductionReport = "usp_Get_ProductionReport";
         public const string Del_Production = "usp_Del_Production";
         public const string Save_Production = "usp_Save_Production";
         public const string Save_CostCalculation = "usp_Save_CostCalculation";
         public const string Get_CostCalculation = "usp_Get_CostCalculation";
+        public const string Get_CostCalculationReport = "usp_Get_CostCalculationPrint";
 
         /// <summary>
         /// SystemInstallation
@@ -55,7 +56,7 @@ namespace ChMME
         /// <summary>
         /// SalaryPayment
         /// </summary>
-        public const string Get_SalaryPayment = "usp_Get_SalaryPayment";
+        public const string Get_SalaryPayment = "usp_Get_EmployeeSalaryHistory";
         public const string Save_SalaryPayment = "usp_Save_SalaryPayment";
         public const string Del_SalaryPayment = "usp_Del_SalaryPayment";
 
@@ -77,8 +78,9 @@ namespace ChMME
         /// Invoice
         /// </summary>
         public const string Get_Invoice = "usp_Get_Invoice";
+        public const string Get_InvoicePrint = "usp_Get_InvoicePrint";
         public const string Save_Invoice = "usp_Save_Invoice";
-        public const string Del_Invoice = "usp_Del_Invoice";
+        public const string Del_Invoice = "usp_Del_Invoice";        
 
         /// <summary>
         /// Generic

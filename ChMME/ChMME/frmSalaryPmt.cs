@@ -146,12 +146,12 @@ namespace ChMME
                 DateTime fromDate = baseDate.AddDays(-baseDate.Day + 1);
                 DateTime toDate = baseDate.AddMonths(1).AddDays(-baseDate.Day);
 
-                grdSearch.DataSource =
+                salaryPaymentBindingSource.DataSource =
                     SalaryPaymentBusiness.GetSalaryPayment(fromDate, toDate, Convert.ToInt32(employeeNameComboBox.SelectedValue));
 
                 if (grdSearch.Rows.Count > 0)
                 {
-                    grdSearch.Columns["PkSalaryID"].Visible = false;
+                    //grdSearch.Columns["PkSalaryID"].Visible = false;
                     SetFieldsEnable(grid: true);
                 }
             }
@@ -165,7 +165,9 @@ namespace ChMME
         {
             if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
             {
-                selectedValue = Convert.ToInt32(grdSearch["PkSalaryID", e.RowIndex].Value);
+                //selectedValue = Convert.ToInt32(grdSearch["PkSalaryID", e.RowIndex].Value);
+                salaryPaymentBindingSource.Position = grdSearch.SelectedRows[0].Index;
+                selectedValue = Convert.ToInt32((salaryPaymentBindingSource.Current as DataRowView).Row["PkSalaryPaymentID"]);
 
                 SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
                     true, true, true, true, true, true, true, true, true);

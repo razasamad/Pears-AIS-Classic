@@ -4,7 +4,7 @@ If Exists (Select *
            Where  SPECIFIC_SCHEMA = 'dbo'
            And	  SPECIFIC_NAME = 'usp_Get_CostCalculation')
 	
-	Drop Procedure dbo.usp_Get_CostCalculation
+	Drop Procedure usp_Get_CostCalculation
 Go
 Set ANSI_NULLS On
 Go
@@ -21,12 +21,18 @@ Who            Date           Description
 
 ***************************************************************/ 
 -- Procedure Block
-CREATE PROCEDURE [dbo].[usp_Get_CostCalculation]
+CREATE PROCEDURE usp_Get_CostCalculation
 		@rvcProductionNumber varchar(50)
 AS
 BEGIN
-	Select	P.[ConeConsumptionCost],P.[ZariConsumptionCost],P.[SequenceConsumptionCost],P.[ConePurchasePrice],P.[ZariPurchasePrice],
-			P.[SequncePurchasePrice],P.[TotalConsumedCone],P.[ProductionDate],P.[TotalStitch],P.[MachineNumber],P.[ZariQty],P.[SequenceQty],
+	Select	Cast(P.[ConeConsumptionCost] as decimal(12,2)) as ConeConsumptionCost,
+			Cast(P.[ZariConsumptionCost] as decimal(12,2)) as ZariConsumptionCost,
+			Cast(P.[SequenceConsumptionCost] as decimal(12,2)) as SequenceConsumptionCost,
+			Cast(P.[ConePurchasePrice] as decimal(12,2)) as ConePurchasePrice,
+			Cast(P.[ZariPurchasePrice] as decimal(12,2)) as ZariPurchasePrice,
+			Cast(P.[SequncePurchasePrice] as decimal(12,2)) as SequncePurchasePrice,
+			P.[TotalConsumedCone],
+			P.[ProductionDate],P.[TotalStitch],P.[MachineNumber],P.[ZariQty],P.[SequenceQty],
 			P.ThreadQty,P.[DesignName],P.[DesignNumber],P.[StitchQuantity]
 			
 	From	vwCostCalculation P
