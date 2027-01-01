@@ -11,18 +11,23 @@ namespace ChMME
         public rptProduction()
         {
             InitializeComponent();
+
+            toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            toolStripLabel7,
+            new System.Windows.Forms.ToolStripControlHost(dtpkrFromDate),
+            toolStripLabel9,
+            new System.Windows.Forms.ToolStripControlHost(dtpkrToDate),
+            tsbtnSearch,
+            tsbtnPrint});
         }
 
         private void rptProduction_Load(object sender, EventArgs e)
-        {// TODO: This line of code loads data into the 'dsProductionView.vwProduction' table. You can move, or remove it, as needed.
-            //this.vwProductionTableAdapter.Fill(this.dsProductionView.vwProduction);
-
-            // TODO: This line of code loads data into the 'dsProduction.vwProduction' table. You can move, or remove it, as needed.
-            this.vwProductionTableAdapter.Fill(this.dsProductionView.vwProduction);
+        {
+            vwProductionTableAdapter.Fill(this.dsProductionView.vwProduction);
             WindowState = FormWindowState.Maximized;
             dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
             dtpkrToDate.Text = DateTime.Now.ToString();
-            
+
             FillEmployees();
         }
 

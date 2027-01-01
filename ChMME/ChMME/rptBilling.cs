@@ -11,6 +11,19 @@ namespace ChMME
         public rptBilling()
         {
             InitializeComponent();
+
+            tslblBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            tslblReport,
+            tsbtnBillCode,
+            tstxtBillCode,
+            tslblParty,
+            tstxtParty,
+            tslblFromDate,
+            new System.Windows.Forms.ToolStripControlHost(dtpkrFromDate),
+            tslblToDate,
+            new System.Windows.Forms.ToolStripControlHost(dtpkrToDate),
+            tsbtnSearch,
+            tsbtnPrint});
         }
 
         private void rptBilling_Load(object sender, EventArgs e)

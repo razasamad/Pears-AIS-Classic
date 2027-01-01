@@ -140,255 +140,255 @@
             // helperNameLabel
             // 
             helperNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            helperNameLabel.AutoSize = true;
             helperNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            helperNameLabel.Location = new System.Drawing.Point(375, 85);
+            helperNameLabel.Location = new System.Drawing.Point(402, 81);
             helperNameLabel.Name = "helperNameLabel";
             helperNameLabel.Size = new System.Drawing.Size(92, 16);
             helperNameLabel.TabIndex = 74;
             helperNameLabel.Text = "Helper Name:";
+            helperNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // operatorNameLabel
             // 
             operatorNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            operatorNameLabel.AutoSize = true;
             operatorNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            operatorNameLabel.Location = new System.Drawing.Point(85, 85);
+            operatorNameLabel.Location = new System.Drawing.Point(107, 81);
             operatorNameLabel.Name = "operatorNameLabel";
             operatorNameLabel.Size = new System.Drawing.Size(104, 16);
             operatorNameLabel.TabIndex = 74;
             operatorNameLabel.Text = "Operator Name:";
+            operatorNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // billNumberLabel
             // 
             billNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            billNumberLabel.AutoSize = true;
             billNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            billNumberLabel.Location = new System.Drawing.Point(85, 117);
+            billNumberLabel.Location = new System.Drawing.Point(131, 113);
             billNumberLabel.Name = "billNumberLabel";
             billNumberLabel.Size = new System.Drawing.Size(80, 16);
             billNumberLabel.TabIndex = 62;
             billNumberLabel.Text = "Bill Number:";
+            billNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // designNumberLabel
             // 
             designNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            designNumberLabel.AutoSize = true;
             designNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            designNumberLabel.Location = new System.Drawing.Point(375, 143);
+            designNumberLabel.Location = new System.Drawing.Point(389, 140);
             designNumberLabel.Name = "designNumberLabel";
             designNumberLabel.Size = new System.Drawing.Size(105, 16);
             designNumberLabel.TabIndex = 66;
             designNumberLabel.Text = "Design Number:";
+            designNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // fabricNameLabel
             // 
             fabricNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            fabricNameLabel.AutoSize = true;
             fabricNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            fabricNameLabel.Location = new System.Drawing.Point(85, 178);
+            fabricNameLabel.Location = new System.Drawing.Point(122, 175);
             fabricNameLabel.Name = "fabricNameLabel";
             fabricNameLabel.Size = new System.Drawing.Size(89, 16);
             fabricNameLabel.TabIndex = 68;
             fabricNameLabel.Text = "Fabric Name:";
+            fabricNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // stitchQuantityLabel
             // 
             stitchQuantityLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            stitchQuantityLabel.AutoSize = true;
             stitchQuantityLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            stitchQuantityLabel.Location = new System.Drawing.Point(696, 175);
+            stitchQuantityLabel.Location = new System.Drawing.Point(696, 172);
             stitchQuantityLabel.Name = "stitchQuantityLabel";
             stitchQuantityLabel.Size = new System.Drawing.Size(94, 16);
             stitchQuantityLabel.TabIndex = 72;
             stitchQuantityLabel.Text = "Stitch Quantity:";
+            stitchQuantityLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // designNameLabel
             // 
             designNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            designNameLabel.AutoSize = true;
             designNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            designNameLabel.Location = new System.Drawing.Point(696, 143);
+            designNameLabel.Location = new System.Drawing.Point(696, 140);
             designNameLabel.Name = "designNameLabel";
             designNameLabel.Size = new System.Drawing.Size(94, 16);
             designNameLabel.TabIndex = 64;
             designNameLabel.Text = "Design Name:";
+            designNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // partyNameLabel
             // 
             partyNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            partyNameLabel.AutoSize = true;
             partyNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            partyNameLabel.Location = new System.Drawing.Point(85, 148);
+            partyNameLabel.Location = new System.Drawing.Point(129, 145);
             partyNameLabel.Name = "partyNameLabel";
             partyNameLabel.Size = new System.Drawing.Size(82, 16);
             partyNameLabel.TabIndex = 70;
             partyNameLabel.Text = "Party Name:";
+            partyNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // colorCodeLabel
             // 
             colorCodeLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            colorCodeLabel.AutoSize = true;
             colorCodeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            colorCodeLabel.Location = new System.Drawing.Point(696, 207);
+            colorCodeLabel.Location = new System.Drawing.Point(711, 204);
             colorCodeLabel.Name = "colorCodeLabel";
             colorCodeLabel.Size = new System.Drawing.Size(79, 16);
             colorCodeLabel.TabIndex = 35;
             colorCodeLabel.Text = "Color Code:";
+            colorCodeLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // currentStitchLabel
             // 
             currentStitchLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            currentStitchLabel.AutoSize = true;
             currentStitchLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            currentStitchLabel.Location = new System.Drawing.Point(696, 239);
+            currentStitchLabel.Location = new System.Drawing.Point(702, 236);
             currentStitchLabel.Name = "currentStitchLabel";
             currentStitchLabel.Size = new System.Drawing.Size(88, 16);
             currentStitchLabel.TabIndex = 37;
             currentStitchLabel.Text = "Current Stitch:";
+            currentStitchLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // designDescriptionLabel
             // 
             designDescriptionLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            designDescriptionLabel.AutoSize = true;
             designDescriptionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            designDescriptionLabel.Location = new System.Drawing.Point(375, 239);
+            designDescriptionLabel.Location = new System.Drawing.Point(369, 241);
             designDescriptionLabel.Name = "designDescriptionLabel";
             designDescriptionLabel.Size = new System.Drawing.Size(125, 16);
             designDescriptionLabel.TabIndex = 39;
             designDescriptionLabel.Text = "Design Description:";
+            designDescriptionLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // headOffLabel
             // 
             headOffLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            headOffLabel.AutoSize = true;
             headOffLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            headOffLabel.Location = new System.Drawing.Point(85, 208);
+            headOffLabel.Location = new System.Drawing.Point(147, 205);
             headOffLabel.Name = "headOffLabel";
             headOffLabel.Size = new System.Drawing.Size(64, 16);
             headOffLabel.TabIndex = 41;
             headOffLabel.Text = "Head Off:";
+            headOffLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // machineNumberLabel
             // 
             machineNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            machineNumberLabel.AutoSize = true;
             machineNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            machineNumberLabel.Location = new System.Drawing.Point(85, 237);
+            machineNumberLabel.Location = new System.Drawing.Point(98, 235);
             machineNumberLabel.Name = "machineNumberLabel";
             machineNumberLabel.Size = new System.Drawing.Size(113, 16);
             machineNumberLabel.TabIndex = 43;
             machineNumberLabel.Text = "Machine Number:";
+            machineNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // numberOfRoundsLabel
             // 
             numberOfRoundsLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            numberOfRoundsLabel.AutoSize = true;
             numberOfRoundsLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            numberOfRoundsLabel.Location = new System.Drawing.Point(85, 267);
+            numberOfRoundsLabel.Location = new System.Drawing.Point(86, 264);
             numberOfRoundsLabel.Name = "numberOfRoundsLabel";
             numberOfRoundsLabel.Size = new System.Drawing.Size(125, 16);
             numberOfRoundsLabel.TabIndex = 45;
             numberOfRoundsLabel.Text = "Number Of Rounds:";
+            numberOfRoundsLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // numberOfSuitsLabel
             // 
             numberOfSuitsLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            numberOfSuitsLabel.AutoSize = true;
             numberOfSuitsLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            numberOfSuitsLabel.Location = new System.Drawing.Point(85, 297);
+            numberOfSuitsLabel.Location = new System.Drawing.Point(104, 294);
             numberOfSuitsLabel.Name = "numberOfSuitsLabel";
             numberOfSuitsLabel.Size = new System.Drawing.Size(107, 16);
             numberOfSuitsLabel.TabIndex = 47;
             numberOfSuitsLabel.Text = "Number Of Suits:";
+            numberOfSuitsLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // productionDateLabel
             // 
             productionDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            productionDateLabel.AutoSize = true;
             productionDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            productionDateLabel.Location = new System.Drawing.Point(85, 54);
+            productionDateLabel.Location = new System.Drawing.Point(104, 51);
             productionDateLabel.Name = "productionDateLabel";
             productionDateLabel.Size = new System.Drawing.Size(107, 16);
             productionDateLabel.TabIndex = 49;
             productionDateLabel.Text = "Production Date:";
+            productionDateLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // sequenceLabel
             // 
             sequenceLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            sequenceLabel.AutoSize = true;
             sequenceLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            sequenceLabel.Location = new System.Drawing.Point(375, 175);
+            sequenceLabel.Location = new System.Drawing.Point(421, 172);
             sequenceLabel.Name = "sequenceLabel";
             sequenceLabel.Size = new System.Drawing.Size(73, 16);
             sequenceLabel.TabIndex = 51;
             sequenceLabel.Text = "Sequence:";
+            sequenceLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // shiftLabel
             // 
             shiftLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            shiftLabel.AutoSize = true;
             shiftLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            shiftLabel.Location = new System.Drawing.Point(696, 85);
+            shiftLabel.Location = new System.Drawing.Point(754, 83);
             shiftLabel.Name = "shiftLabel";
             shiftLabel.Size = new System.Drawing.Size(36, 16);
             shiftLabel.TabIndex = 53;
             shiftLabel.Text = "Shift:";
+            shiftLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // stitchPerYardLabel
             // 
             stitchPerYardLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            stitchPerYardLabel.AutoSize = true;
             stitchPerYardLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            stitchPerYardLabel.Location = new System.Drawing.Point(375, 207);
+            stitchPerYardLabel.Location = new System.Drawing.Point(395, 204);
             stitchPerYardLabel.Name = "stitchPerYardLabel";
             stitchPerYardLabel.Size = new System.Drawing.Size(99, 16);
             stitchPerYardLabel.TabIndex = 54;
             stitchPerYardLabel.Text = "Stitch Per Yard:";
+            stitchPerYardLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // totalYardLabel
             // 
             totalYardLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            totalYardLabel.AutoSize = true;
             totalYardLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            totalYardLabel.Location = new System.Drawing.Point(696, 271);
+            totalYardLabel.Location = new System.Drawing.Point(716, 268);
             totalYardLabel.Name = "totalYardLabel";
             totalYardLabel.Size = new System.Drawing.Size(74, 16);
             totalYardLabel.TabIndex = 56;
             totalYardLabel.Text = "Total Yard:";
+            totalYardLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // zariLabel
             // 
             zariLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            zariLabel.AutoSize = true;
             zariLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            zariLabel.Location = new System.Drawing.Point(696, 303);
+            zariLabel.Location = new System.Drawing.Point(756, 300);
             zariLabel.Name = "zariLabel";
             zariLabel.Size = new System.Drawing.Size(34, 16);
             zariLabel.TabIndex = 58;
             zariLabel.Text = "Zari:";
+            zariLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // productionNumberLabel
             // 
             productionNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            productionNumberLabel.AutoSize = true;
             productionNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            productionNumberLabel.Location = new System.Drawing.Point(85, 24);
+            productionNumberLabel.Location = new System.Drawing.Point(126, 21);
             productionNumberLabel.Name = "productionNumberLabel";
             productionNumberLabel.Size = new System.Drawing.Size(85, 16);
             productionNumberLabel.TabIndex = 79;
             productionNumberLabel.Text = "Production #:";
+            productionNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // label1
             // 
             label1.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            label1.AutoSize = true;
             label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            label1.Location = new System.Drawing.Point(375, 24);
+            label1.Location = new System.Drawing.Point(400, 21);
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(94, 16);
             label1.TabIndex = 51;
             label1.Text = "Cost Per Cone";
+            label1.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // gbSearchResult
             // 
@@ -441,18 +441,21 @@
             // 
             // OperatorName
             // 
+            this.OperatorName.DataPropertyName = "OperatorName";
             this.OperatorName.HeaderText = "OperatorName";
             this.OperatorName.Name = "OperatorName";
             this.OperatorName.ReadOnly = true;
             // 
             // HelperName
             // 
+            this.HelperName.DataPropertyName = "HelperName";
             this.HelperName.HeaderText = "HelperName";
             this.HelperName.Name = "HelperName";
             this.HelperName.ReadOnly = true;
             // 
             // PartyName
             // 
+            this.PartyName.DataPropertyName = "PartyName";
             this.PartyName.HeaderText = "PartyName";
             this.PartyName.Name = "PartyName";
             this.PartyName.ReadOnly = true;
@@ -1051,6 +1054,13 @@
         private System.Windows.Forms.ComboBox operatorComboBox;
         private System.Windows.Forms.RadioButton dayRadioButton;
         private System.Windows.Forms.RadioButton nightRadioButton;
+        private System.Windows.Forms.CheckBox frontCheckBox;
+        private System.Windows.Forms.CheckBox galaCheckBox;
+        private System.Windows.Forms.CheckBox dopattaCheckBox;
+        private System.Windows.Forms.CheckBox damanCheckBox;
+        private System.Windows.Forms.CheckBox backCheckBox;
+        private System.Windows.Forms.TextBox productionNumberTextBox;
+        private System.Windows.Forms.TextBox costPerConeTextBox;
         private System.Windows.Forms.DataGridViewTextBoxColumn productionDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn OperatorName;
         private System.Windows.Forms.DataGridViewTextBoxColumn HelperName;
@@ -1059,12 +1069,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn fkHelperIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn fkBillingIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewCheckBoxColumn Shift;
-        private System.Windows.Forms.CheckBox frontCheckBox;
-        private System.Windows.Forms.CheckBox galaCheckBox;
-        private System.Windows.Forms.CheckBox dopattaCheckBox;
-        private System.Windows.Forms.CheckBox damanCheckBox;
-        private System.Windows.Forms.CheckBox backCheckBox;
-        private System.Windows.Forms.TextBox productionNumberTextBox;
-        private System.Windows.Forms.TextBox costPerConeTextBox;
     }
 }

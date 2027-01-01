@@ -128,7 +128,7 @@
               <Width>0.63509in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.41818in</Width>
+              <Width>0.4525in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.50348in</Width>
@@ -852,7 +852,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Right</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -960,7 +960,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Center</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -1140,7 +1140,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Right</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -1176,7 +1176,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Right</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -1212,7 +1212,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Right</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -1248,7 +1248,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Right</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -1284,7 +1284,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Right</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -1320,7 +1320,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Right</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -1356,7 +1356,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Right</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -1470,9 +1470,9 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>dsProductionView</DataSetName>
-        <Left>0.29966in</Left>
+        <Left>0.28251in</Left>
         <Height>0.75in</Height>
-        <Width>11.09066in</Width>
+        <Width>11.12498in</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -1573,28 +1573,30 @@
             </Border>
           </Style>
         </Line>
-        <Textbox Name="Textbox131">
+        <Textbox Name="Textbox133">
           <CanGrow>true</CanGrow>
           <KeepTogether>true</KeepTogether>
           <Paragraphs>
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>Print Date :</Value>
+                  <Value>=FormatDateTime(Today(),DateFormat.LongDate)</Value>
                   <Style>
                     <FontFamily>Segoe UI</FontFamily>
                     <FontSize>9pt</FontSize>
                   </Style>
                 </TextRun>
               </TextRuns>
-              <Style />
+              <Style>
+                <TextAlign>Right</TextAlign>
+              </Style>
             </Paragraph>
           </Paragraphs>
-          <rd:DefaultName>Textbox131</rd:DefaultName>
-          <Top>0.66083in</Top>
-          <Left>9.01057in</Left>
+          <rd:DefaultName>Textbox132</rd:DefaultName>
+          <Top>0.66625in</Top>
+          <Left>9.68065in</Left>
           <Height>0.25in</Height>
-          <Width>0.66666in</Width>
+          <Width>1.74399in</Width>
           <ZIndex>3</ZIndex>
           <Style>
             <Border>
@@ -1606,29 +1608,28 @@
             <PaddingBottom>2pt</PaddingBottom>
           </Style>
         </Textbox>
-        <Textbox Name="Textbox132">
+        <Textbox Name="Textbox134">
           <CanGrow>true</CanGrow>
           <KeepTogether>true</KeepTogether>
           <Paragraphs>
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>=FormatDateTime(Today(),DateFormat.LongDate)</Value>
+                  <Value>Date :</Value>
                   <Style>
+                    <FontFamily>Segoe UI</FontFamily>
                     <FontSize>9pt</FontSize>
                   </Style>
                 </TextRun>
               </TextRuns>
-              <Style>
-                <TextAlign>Right</TextAlign>
-              </Style>
+              <Style />
             </Paragraph>
           </Paragraphs>
-          <rd:DefaultName>Textbox132</rd:DefaultName>
-          <Top>0.66083in</Top>
-          <Left>9.68064in</Left>
+          <rd:DefaultName>Textbox131</rd:DefaultName>
+          <Top>0.66625in</Top>
+          <Left>9.29183in</Left>
           <Height>0.25in</Height>
-          <Width>1.744in</Width>
+          <Width>0.38541in</Width>
           <ZIndex>4</ZIndex>
           <Style>
             <Border>

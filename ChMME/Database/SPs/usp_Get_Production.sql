@@ -27,9 +27,16 @@ CREATE PROCEDURE [dbo].[usp_Get_Production]
       @riFkBillingId	int
 AS
 BEGIN
-	Select	*
-	From	[Production] p
-	Where	(@riOperatorId <= 0 Or p.[fkOperatorId] = @riOperatorId)
-	And		(@riHelperId <= 0 Or p.[fkHelperId] = @riHelperId)
-	And		(@riFkBillingId <= 0 Or p.[FkBillingId] = @riFkBillingId)
+	Select	Pro.ColorCode, Pro.CostPerCone, Pro.CurrentStitch, Pro.DesignDescription, Pro.FkBillingId,
+			Pro.FkHelperId, Pro.FkOperatorId, Pro.HeadOff, Pro.MachineNumber, Pro.MarkedStitches, Pro.NumberOfRounds,
+			Pro.NumberOfSuits, Pro.PkProductionId, Pro.ProductionDate, Pro.ProductionNumber, Pro.Sequence, Pro.Shift,
+			Pro.StitchPerYard, Pro.TotalYard, Pro.Zari,
+			Emp1.EmployeeName as OperatorName, Emp2.EmployeeName as HelperName, Bill.BillNumber, Bill.PartyName
+	From	[Production] Pro
+	Inner Join [Billing] Bill On Bill.[PkBillingId] = Pro.[FkBillingId]
+	Inner Join [Employee] Emp1 On Emp1.[pkEmployeeId] = Pro.[FkOperatorId]
+	Left Join [Employee] Emp2 On Emp2.[pkEmployeeId] = Pro.[FkHelperId]
+	Where	(@riOperatorId <= 0 Or Pro.[fkOperatorId] = @riOperatorId)
+	And		(@riHelperId <= 0 Or Pro.[fkHelperId] = @riHelperId)
+	And		(@riFkBillingId <= 0 Or Pro.[FkBillingId] = @riFkBillingId)
 END

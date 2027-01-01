@@ -19,7 +19,6 @@ namespace ChMME
 
         private void frmCostCalculation_Load(object sender, EventArgs e)
         {
-            //vw_CostCalculationTableAdapter.Fill(costCalculation.vw_CostCalculation);
             WindowState = FormWindowState.Maximized;
         }
 
@@ -30,18 +29,18 @@ namespace ChMME
 
         private void btnFind_Click(object sender, EventArgs e)
         {
-            //vw_CostCalculationTableAdapter.Fill(costCalculation.vw_CostCalculation);
-            //vw_CostCalculationTableAdapter.Fill(GetDataNEW());
-            vw_CostCalculationBindingSource.DataSource = ProductionBusiness.GetCostCalculation(productionTextBox.Text);
-            vw_CostCalculationBindingSource.ResetBindings(false);
+            DataTable table = ProductionBusiness.GetCostCalculation(productionTextBox.Text);
+            vwCostCalculationBindingSource.DataSource = table;
+
+            if (table.Rows.Count > 0)
+            {
+                lblNoRecord.Visible = false;
+            }
+            else
+            {
+                lblNoRecord.Visible = true;
+            }
         }
 
-        private CostCalculation.vw_CostCalculationDataTable GetDataNEW()
-        {
-            CostCalculation.vw_CostCalculationDataTable table =
-                new CostCalculation.vw_CostCalculationDataTable(ProductionBusiness.GetCostCalculation(productionTextBox.Text));
-
-            return table;
-        }
     }
 }

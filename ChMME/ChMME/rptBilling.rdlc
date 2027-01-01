@@ -89,7 +89,7 @@
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
-              <Width>0.99348in</Width>
+              <Width>0.82809in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.66667in</Width>
@@ -113,7 +113,7 @@
               <Width>0.6875in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.75in</Width>
+              <Width>0.82944in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>0.84375in</Width>
@@ -125,7 +125,7 @@
               <Width>0.78155in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.77083in</Width>
+              <Width>0.82714in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>1in</Width>
@@ -144,7 +144,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Billing Date</Value>
+                              <Value>Date</Value>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
                                 <FontSize>9pt</FontSize>
@@ -863,7 +863,9 @@
                               </Style>
                             </TextRun>
                           </TextRuns>
-                          <Style />
+                          <Style>
+                            <TextAlign>Left</TextAlign>
+                          </Style>
                         </Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>DesignName</rd:DefaultName>
@@ -897,7 +899,9 @@
                               </Style>
                             </TextRun>
                           </TextRuns>
-                          <Style />
+                          <Style>
+                            <TextAlign>Left</TextAlign>
+                          </Style>
                         </Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>DesignDescription</rd:DefaultName>
@@ -931,7 +935,9 @@
                               </Style>
                             </TextRun>
                           </TextRuns>
-                          <Style />
+                          <Style>
+                            <TextAlign>Left</TextAlign>
+                          </Style>
                         </Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>DesignColor</rd:DefaultName>
@@ -1197,17 +1203,49 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>DataSet1</DataSetName>
-        <Left>0.17191in</Left>
+        <Left>0.18673in</Left>
         <Height>0.5in</Height>
-        <Width>11.34617in</Width>
+        <Width>11.31653in</Width>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
         </Style>
       </Tablix>
+      <Textbox Name="Textbox1">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Signed By ____________________</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Right</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox1</rd:DefaultName>
+        <Top>1.39514in</Top>
+        <Left>8.89458in</Left>
+        <Height>0.25in</Height>
+        <Width>2.62025in</Width>
+        <ZIndex>1</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
     </ReportItems>
-    <Height>1.23958in</Height>
+    <Height>1.64514in</Height>
     <Style />
   </Body>
   <Width>11.69in</Width>
@@ -1304,7 +1342,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>PrintDate :</Value>
+                  <Value>Date :</Value>
                   <Style>
                     <FontFamily>Segoe UI</FontFamily>
                     <FontSize>9pt</FontSize>
@@ -1316,9 +1354,9 @@
           </Paragraphs>
           <rd:DefaultName>Textbox131</rd:DefaultName>
           <Top>0.66083in</Top>
-          <Left>9.10077in</Left>
+          <Left>9.38202in</Left>
           <Height>0.25in</Height>
-          <Width>0.66666in</Width>
+          <Width>0.38541in</Width>
           <ZIndex>3</ZIndex>
           <Style>
             <Border>

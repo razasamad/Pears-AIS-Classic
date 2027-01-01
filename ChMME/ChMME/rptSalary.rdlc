@@ -74,7 +74,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Left</TextAlign>
+                            <TextAlign>Center</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -368,7 +368,7 @@
   <Width>11.69in</Width>
   <Page>
     <PageHeader>
-      <Height>1.2in</Height>
+      <Height>1in</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -455,14 +455,14 @@
             </Border>
           </Style>
         </Line>
-        <Textbox Name="Textbox131">
+        <Textbox Name="Textbox133">
           <CanGrow>true</CanGrow>
           <KeepTogether>true</KeepTogether>
           <Paragraphs>
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>PrintDate :</Value>
+                  <Value>Date :</Value>
                   <Style>
                     <FontFamily>Segoe UI</FontFamily>
                     <FontSize>9pt</FontSize>
@@ -474,9 +474,9 @@
           </Paragraphs>
           <rd:DefaultName>Textbox131</rd:DefaultName>
           <Top>0.63583in</Top>
-          <Left>9.03441in</Left>
+          <Left>9.31566in</Left>
           <Height>0.25in</Height>
-          <Width>0.66666in</Width>
+          <Width>0.38541in</Width>
           <ZIndex>3</ZIndex>
           <Style>
             <Border>
@@ -488,7 +488,7 @@
             <PaddingBottom>2pt</PaddingBottom>
           </Style>
         </Textbox>
-        <Textbox Name="Textbox132">
+        <Textbox Name="Textbox134">
           <CanGrow>true</CanGrow>
           <KeepTogether>true</KeepTogether>
           <Paragraphs>

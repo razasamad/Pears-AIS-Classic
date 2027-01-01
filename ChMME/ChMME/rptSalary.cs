@@ -13,6 +13,15 @@ namespace ChMME
         public rptSalary()
         {
             InitializeComponent();
+
+            this.tslblBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tslblReport,
+            this.toolStripLabel7,
+            new System.Windows.Forms.ToolStripControlHost(dtpkrFromDate),
+            this.toolStripLabel9,
+            new System.Windows.Forms.ToolStripControlHost(dtpkrToDate),
+            this.tsbtnSearch,
+            this.tsbtnPrint});
         }
 
         private void tsbtnPrint_Click(object sender, EventArgs e)

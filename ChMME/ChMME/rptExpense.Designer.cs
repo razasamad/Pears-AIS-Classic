@@ -32,22 +32,26 @@
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource2 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptExpense));
+            this.ExpenseBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.rptvBilling = new Microsoft.Reporting.WinForms.ReportViewer();
             this.dtpkrFromDate = new System.Windows.Forms.DateTimePicker();
             this.dtpkrToDate = new System.Windows.Forms.DateTimePicker();
             this.tslblBar = new System.Windows.Forms.ToolStrip();
             this.tslblReport = new System.Windows.Forms.ToolStripLabel();
             this.toolStripLabel7 = new System.Windows.Forms.ToolStripLabel();
-            this.toolStripLabel10 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripLabel9 = new System.Windows.Forms.ToolStripLabel();
-            this.toolStripLabel8 = new System.Windows.Forms.ToolStripLabel();
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
             this.tsbtnPrint = new System.Windows.Forms.ToolStripButton();
+            this.toolStripLabel10 = new System.Windows.Forms.ToolStripLabel();
+            this.toolStripLabel8 = new System.Windows.Forms.ToolStripLabel();
             this.rptvExpense = new Microsoft.Reporting.WinForms.ReportViewer();
-            this.ExpenseBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.tslblBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ExpenseBindingSource)).BeginInit();
+            this.tslblBar.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // ExpenseBindingSource
+            // 
+            this.ExpenseBindingSource.DataSource = typeof(ChMME.BO.Expense);
             // 
             // rptvBilling
             // 
@@ -64,7 +68,7 @@
             this.rptvBilling.ShowPrintButton = false;
             this.rptvBilling.ShowRefreshButton = false;
             this.rptvBilling.ShowStopButton = false;
-            this.rptvBilling.Size = new System.Drawing.Size(961, 562);
+            this.rptvBilling.Size = new System.Drawing.Size(1008, 562);
             this.rptvBilling.TabIndex = 47;
             // 
             // dtpkrFromDate
@@ -72,7 +76,7 @@
             this.dtpkrFromDate.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.dtpkrFromDate.CustomFormat = "MMM, yyyy";
             this.dtpkrFromDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpkrFromDate.Location = new System.Drawing.Point(82, 12);
+            this.dtpkrFromDate.Location = new System.Drawing.Point(77, 1);
             this.dtpkrFromDate.Name = "dtpkrFromDate";
             this.dtpkrFromDate.Size = new System.Drawing.Size(105, 20);
             this.dtpkrFromDate.TabIndex = 49;
@@ -82,7 +86,7 @@
             this.dtpkrToDate.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.dtpkrToDate.CustomFormat = "MMM, yyyy";
             this.dtpkrToDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpkrToDate.Location = new System.Drawing.Point(267, 12);
+            this.dtpkrToDate.Location = new System.Drawing.Point(245, 1);
             this.dtpkrToDate.Name = "dtpkrToDate";
             this.dtpkrToDate.Size = new System.Drawing.Size(105, 20);
             this.dtpkrToDate.TabIndex = 48;
@@ -96,14 +100,12 @@
             this.tslblBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tslblReport,
             this.toolStripLabel7,
-            this.toolStripLabel10,
             this.toolStripLabel9,
-            this.toolStripLabel8,
             this.tsbtnSearch,
             this.tsbtnPrint});
             this.tslblBar.Location = new System.Drawing.Point(0, 0);
             this.tslblBar.Name = "tslblBar";
-            this.tslblBar.Size = new System.Drawing.Size(961, 44);
+            this.tslblBar.Size = new System.Drawing.Size(1008, 44);
             this.tslblBar.TabIndex = 50;
             this.tslblBar.Text = "toolStrip1";
             // 
@@ -123,23 +125,11 @@
             this.toolStripLabel7.Size = new System.Drawing.Size(77, 41);
             this.toolStripLabel7.Text = "   From Date :";
             // 
-            // toolStripLabel10
-            // 
-            this.toolStripLabel10.Name = "toolStripLabel10";
-            this.toolStripLabel10.Size = new System.Drawing.Size(124, 41);
-            this.toolStripLabel10.Text = "                                       ";
-            // 
             // toolStripLabel9
             // 
             this.toolStripLabel9.Name = "toolStripLabel9";
             this.toolStripLabel9.Size = new System.Drawing.Size(63, 41);
             this.toolStripLabel9.Text = "   To Date :";
-            // 
-            // toolStripLabel8
-            // 
-            this.toolStripLabel8.Name = "toolStripLabel8";
-            this.toolStripLabel8.Size = new System.Drawing.Size(118, 41);
-            this.toolStripLabel8.Text = "                                     ";
             // 
             // tsbtnSearch
             // 
@@ -163,6 +153,18 @@
             this.tsbtnPrint.Text = "&Print this report";
             this.tsbtnPrint.Click += new System.EventHandler(this.tsbtnPrint_Click);
             // 
+            // toolStripLabel10
+            // 
+            this.toolStripLabel10.Name = "toolStripLabel10";
+            this.toolStripLabel10.Size = new System.Drawing.Size(124, 41);
+            this.toolStripLabel10.Text = "                                       ";
+            // 
+            // toolStripLabel8
+            // 
+            this.toolStripLabel8.Name = "toolStripLabel8";
+            this.toolStripLabel8.Size = new System.Drawing.Size(118, 41);
+            this.toolStripLabel8.Text = "                                     ";
+            // 
             // rptvExpense
             // 
             this.rptvExpense.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -178,19 +180,15 @@
             this.rptvExpense.ShowPrintButton = false;
             this.rptvExpense.ShowRefreshButton = false;
             this.rptvExpense.ShowStopButton = false;
-            this.rptvExpense.Size = new System.Drawing.Size(961, 518);
+            this.rptvExpense.Size = new System.Drawing.Size(1008, 518);
             this.rptvExpense.TabIndex = 53;
-            // 
-            // ExpenseBindingSource
-            // 
-            this.ExpenseBindingSource.DataSource = typeof(ChMME.BO.Expense);
             // 
             // rptExpense
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(961, 562);
+            this.ClientSize = new System.Drawing.Size(1008, 562);
             this.Controls.Add(this.dtpkrToDate);
             this.Controls.Add(this.dtpkrFromDate);
             this.Controls.Add(this.rptvExpense);
@@ -201,9 +199,9 @@
             this.Text = "Expense Sheet";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.rptExpense_FormClosing);
             this.Load += new System.EventHandler(this.rptExpense_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.ExpenseBindingSource)).EndInit();
             this.tslblBar.ResumeLayout(false);
             this.tslblBar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ExpenseBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

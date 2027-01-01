@@ -103,8 +103,8 @@ namespace ChMME
                     SetPredefinedValues(true);
 
                     production.FkBillingId = Convert.ToInt32(billNumberComboBox.SelectedValue);
-                    production.ProductionNumber = productionNumberTextBox.Text;
-                    production.CostPerCone = Convert.ToDouble(costPerConeTextBox.Text);
+                    production.ProductionNumber = row["ProductionNumber"].ToString();
+                    production.CostPerCone = Convert.ToDouble(row["CostPerCone"]);
                     production.PkProductionId = Convert.ToInt32(row["PkProductionId"]);
                     production.ColorCode = row["ColorCode"].ToString();
                     production.CurrentStitch = Convert.ToInt64(row["CurrentStitch"]);
@@ -114,7 +114,7 @@ namespace ChMME
                     production.HeadOff = row["HeadOff"].ToString();
                     production.NumberOfRounds = Convert.ToDouble(row["NumberOfRounds"]);
                     production.Sequence = row["Sequence"].ToString();
-                    production.Shift = Convert.ToBoolean(row["Shift"]);
+                    production.Shift = (nightRadioButton.Checked == true) ? true : false;
                     production.StitchPerYard = Convert.ToInt64(spy);
                     production.NumberOfSuits = Convert.ToInt32(row["NumberOfSuits"]);
                     production.TotalYard = Convert.ToDouble(row["TotalYard"].ToString());
@@ -201,19 +201,6 @@ namespace ChMME
                     grdSearch.DataSource = productionBindingSource;
                     grdSearch.Columns[0].Visible = false;
                     SetFieldsEnable(grid: true);
-
-
-                    //// fill grdcombo
-                    //grdcboPartyName.DataSource = BaseBusiness.ChocosDb.ExecuteDataSet(CommandType.Text,
-                    //                                "Select [pkBillingId], [InvoiceTo] From Billing Where 0 > " + partyName + " Or pkBillingId = " + partyName).Tables[0];
-                    //grdcboPartyName.ValueMember = "pkBillingId";
-                    //grdcboPartyName.DisplayMember = "InvoiceTo";
-
-                    //// fill grdcombo
-                    //grdcboOperatorName.DataSource = BaseBusiness.ChocosDb.ExecuteDataSet(CommandType.Text,
-                    //                                "Select [pkEmployeeId], [EmployeeName] From EMployee Where 0 > " + operatorName + " Or pkEmployeeId = " + operatorName).Tables[0];
-                    //grdcboOperatorName.ValueMember = "pkEmployeeId";
-                    //grdcboOperatorName.DisplayMember = "EmployeeName";
                 }
                 else
                 {
@@ -368,11 +355,14 @@ namespace ChMME
         {
             if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
             {
+                productionBindingSource.ResetBindings(false);
+                //
                 productionBindingSource.Position = grdSearch.SelectedRows[0].Index;
 
+                SelectCombos();
                 SetProductionGrid();
-                GetProductionGrid();
 
+                // set design description boxes
                 HelperFunction.GetDesignDescription((productionBindingSource.Current as DataRowView).Row["DesignDescription"].ToString(),
                     frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
 
@@ -381,49 +371,36 @@ namespace ChMME
             }
         }
 
-        private void SetProductionGrid()
+        private void SelectCombos()
         {
-            // Set Helper
-            //if (productionBindingSource.Position >= 0 &&
-            //    (
-            //        (productionBindingSource.Current as DataRowView).Row["FkHelperId"].ToString() == "" ||
-            //        (productionBindingSource.Current as DataRowView).Row["FkHelperId"].ToString() == "-1"
-            //    ))
-            //{
-            //    helperComboBox.SelectedIndex = 0;
-            //}
-
-
-            // Set Operator
-            if (productionBindingSource.Position >= 0 &&
-                (
-                    (productionBindingSource.Current as DataRowView).Row["FkOperatorId"] != null &&
-                    Convert.ToInt32((productionBindingSource.Current as DataRowView).Row["FkOperatorId"]) > 0
-                ))
+            if (productionBindingSource.Position >= 0)
             {
-                BO.Employee emp = new BO.Employee();
-                //int.TryParse((productionBindingSource.Current as DataRowView).Row["FkOperatorId"].ToString(), out tmp);
-                emp.PkEmployeeId = Convert.ToInt32((productionBindingSource.Current as DataRowView).Row["FkOperatorId"]);
-                operatorBindingSource.Position = operatorBindingSource.IndexOf(emp);
+                string helperId = (productionBindingSource.Current as DataRowView).Row["FkHelperId"].ToString();
+                string operatorId = (productionBindingSource.Current as DataRowView).Row["FkOperatorId"].ToString();
+
+                // Set Operator
+                if ((!string.IsNullOrEmpty(operatorId) && Convert.ToInt32(operatorId) > 0))
+                {
+                    operatorBindingSource.Position = operatorBindingSource.Find("PkEmployeeID", operatorId);
+                }
+
+                // Set Helper
+                if ((!string.IsNullOrEmpty(helperId) && Convert.ToInt32(helperId) > 0))
+                {
+                    helperBindingSource.Position = helperBindingSource.Find("PkEmployeeID", helperId);
+                }
+                else if (string.IsNullOrEmpty(helperId))
+                {
+                    helperComboBox.SelectedIndex = 0;
+                }
             }
 
-
-            // Set Billing
-            //if (productionBindingSource.Position >= 0 &&
-            //    (
-            //        (productionBindingSource.Current as DataRowView).Row["FkBillingId"].ToString() == "" ||
-            //        (productionBindingSource.Current as DataRowView).Row["FkBillingId"].ToString() == "-1"
-            //    ))
-            //{
-            //    helperComboBox.SelectedIndex = 0;
-            //}
-
-
+            // Set machine combo
             machineNumberComboBox.SelectedIndex =
                 machineNumberComboBox.Items.IndexOf(((DataRowView)productionBindingSource.Current)["MachineNumber"]);
         }
 
-        private void GetProductionGrid()
+        private void SetProductionGrid()
         {
             // Set Shift
             if ((bool)grdSearch.SelectedRows[0].Cells["Shift"].Value)
@@ -452,10 +429,6 @@ namespace ChMME
                     helperComboBox.Items.IndexOf(((DataRowView)productionBindingSource.Current)["FkHelperId"]);
             }
             */
-
-            // Get machine combo
-            machineNumberComboBox.SelectedIndex =
-                machineNumberComboBox.Items.IndexOf(((DataRowView)productionBindingSource.Current)["MachineNumber"]);
         }
 
         private void stitchQuantityTextBox_TextChanged(object sender, EventArgs e)

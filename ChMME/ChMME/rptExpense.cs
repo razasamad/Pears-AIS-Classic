@@ -15,6 +15,15 @@ namespace ChMME
         public rptExpense()
         {
             InitializeComponent();
+
+            tslblBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            tslblReport,
+            toolStripLabel7,
+            new System.Windows.Forms.ToolStripControlHost(dtpkrFromDate),
+            toolStripLabel9,
+            new System.Windows.Forms.ToolStripControlHost(dtpkrToDate),
+            tsbtnSearch,
+            tsbtnPrint});
         }
 
         private void rptExpense_Load(object sender, EventArgs e)

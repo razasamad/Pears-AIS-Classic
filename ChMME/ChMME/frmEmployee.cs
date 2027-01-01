@@ -88,7 +88,7 @@ namespace ChMME
 
                         emp.PkEmployeeId = Convert.ToInt32(row["PkEmployeeId"]);
                         emp.Contact = row["Contact"].ToString();
-                        emp.Designation = designationComboBox.SelectedText;
+                        emp.Designation = designationComboBox.SelectedItem.ToString();
                         emp.Address = row["Address"].ToString();
                         emp.EmployeeCode = row["EmployeeCode"].ToString();
                         emp.EmployeeName = row["EmployeeName"].ToString();
@@ -104,7 +104,7 @@ namespace ChMME
                         emp.PkEmployeeId = -1;
 
                         emp.Contact = contactTextBox.Text;
-                        emp.Designation = designationComboBox.SelectedText;
+                        emp.Designation = designationComboBox.SelectedItem.ToString();
                         emp.Address = addressTextBox.Text;
                         emp.EmployeeCode = employeeCodeTextBox.Text;
                         emp.EmployeeName = employeeNameTextBox.Text;
@@ -161,10 +161,11 @@ namespace ChMME
             if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
             {
                 employeeBindingSource.Position = grdSearch.SelectedRows[0].Index;
+
                 designationComboBox.SelectedIndex =
                     designationComboBox.Items.IndexOf(((DataRowView)employeeBindingSource.Current)["Designation"]);
 
-                employeeCodeTextBox.DataBindings.DefaultDataSourceUpdateMode = DataSourceUpdateMode.OnPropertyChanged;
+                //employeeCodeTextBox.DataBindings.DefaultDataSourceUpdateMode = DataSourceUpdateMode.OnPropertyChanged;
                 SetFieldsEnable(false, true, true, true, true, true, true);
             }
         }

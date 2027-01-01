@@ -35,20 +35,21 @@ namespace ChMME
 
         public static void AdjustPrint(ReportViewer reportViewer)
         {
-            /* hundredths of Inches
-             * 1 inche = 100 units
-             * 1 unit = 0.01 inche */
-            int PageWidth = 1169;
-            int PageHeight = 827;
+            if (reportViewer != null)
+            {
+                /* hundredths of Inches
+                 * 1 inche = 100 units
+                 * 1 unit = 0.01 inche */
+                int PageWidth = 1169;
+                int PageHeight = 827;
 
-            PageSettings setting = new PageSettings();
-            setting.Margins = new Margins(0, 0, 0, 0);
-            setting.PaperSize = new PaperSize("A4", PageWidth, PageHeight);
-            setting.PaperSize.RawKind = 9;
+                PageSettings setting = new PageSettings();
+                setting.Margins = new Margins(0, 0, 0, 0);
+                setting.PaperSize = new PaperSize("A4", PageWidth, PageHeight);
+                setting.PaperSize.RawKind = 9;
 
-            reportViewer.SetPageSettings(setting);
-            //reportViewer.Refresh();
-            //reportViewer.RefreshReport();
+                reportViewer.SetPageSettings(setting);
+            }
         }
 
         public static string SetDesignDescription(params CheckBox[] designDescList)

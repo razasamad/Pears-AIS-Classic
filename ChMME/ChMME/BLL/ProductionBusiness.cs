@@ -29,7 +29,7 @@ namespace ChMME.BLL
 
             return table;
         }
-
+        
         public static DataTable GetProductionPrint(DateTime fromDate, DateTime toDate, string operatorName = "", string helperName = "", string partyName = "")
         {
             DataTable table =
