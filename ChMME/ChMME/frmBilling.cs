@@ -97,8 +97,7 @@ namespace ChMME
                     bill.BillNumber = row["BillNumber"].ToString();
                     bill.PartyName = row["PartyName"].ToString();
                     bill.DesignName = row["DesignName"].ToString();
-                    bill.DesignColor = row["DesignColor"].ToString();
-                    bill.DesignDescription = row["DesignDescription"].ToString();
+                    bill.DesignColor = row["DesignColor"].ToString();                    
                     bill.BillingDate = Convert.ToDateTime(row["BillingDate"]);
                     bill.CostPerThousandStitches = Convert.ToDouble(row["CostPerThousandStitches"]);
                     bill.FabricLength = Convert.ToDouble(row["FabricLength"]);
@@ -109,6 +108,8 @@ namespace ChMME
                     bill.FabricName = row["FabricName"].ToString();
                     bill.DesignNumber = row["DesignNumber"].ToString();
                     bill.TotalRounds = Convert.ToInt32(row["TotalRounds"]);
+
+                    bill.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
 
                     if (BillingeBusiness.SaveBilling(bill))
                         MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
@@ -121,8 +122,7 @@ namespace ChMME
                     bill.BillNumber = billNumberTextBox.Text;
                     bill.PartyName = partyNameTextBox.Text;
                     bill.DesignName = designNameTextBox.Text;
-                    bill.DesignColor = designColorTextBox.Text;
-                    bill.DesignDescription = designDescriptionTextBox.Text;
+                    bill.DesignColor = designColorTextBox.Text;                    
                     bill.BillingDate = DateTime.Parse(billingDateDateTimePicker.Text);
                     bill.CostPerThousandStitches = Convert.ToDouble(costPerThousandStitchesTextBox.Text);
                     bill.FabricLength = Convert.ToDouble(fabricLengthTextBox.Text);
@@ -133,6 +133,8 @@ namespace ChMME
                     bill.FabricName = fabricNameTextBox.Text;
                     bill.DesignNumber = designNumberTextBox.Text;
                     bill.TotalRounds = Convert.ToDouble(totalRoundsTextBox.Text);
+
+                    bill.DesignDescription = HelperFunction.SetDesignDescription(frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
 
                     if (BillingeBusiness.SaveBilling(bill))
                         MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
@@ -254,7 +256,6 @@ namespace ChMME
             billingDateDateTimePicker.Text =
             costPerThousandStitchesTextBox.Text =
             designColorTextBox.Text =
-            designDescriptionTextBox.Text =
             designNameTextBox.Text =
             fabricLengthTextBox.Text =
             stitchQuantityTextBox.Text = string.Empty;
@@ -271,7 +272,12 @@ namespace ChMME
             if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
             {
                 billingBindingSource.Position = grdSearch.SelectedRows[0].Index;
-                billNumberTextBox.DataBindings.DefaultDataSourceUpdateMode = DataSourceUpdateMode.OnPropertyChanged;
+                //billNumberTextBox.DataBindings.DefaultDataSourceUpdateMode = DataSourceUpdateMode.OnPropertyChanged;
+
+                // set design description boxes
+                HelperFunction.GetDesignDescription((billingBindingSource.Current as DataRowView).Row["DesignDescription"].ToString(),
+                    frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+
                 SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
             }
         }

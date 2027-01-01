@@ -11,7 +11,7 @@ Go
 Set QUOTED_IDENTIFIER On
 Go
 /***************************************************************
-Module      : usp_Get_EmployeeExpense
+Module      : usp_Get_EmployeeSalary
 Created By  : Raza us Samad (raza)
 Created On  : Jan 09, 2011
 Description : get Member info against LoginId
@@ -30,22 +30,50 @@ BEGIN
 	-- get all employee expense
 	If @riEmployeeId = -1
 	Begin
-		Select	[SalaryMonth], [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
+		Select	s.PkSalaryId, [SalaryMonth], [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
 		From	[Employee] e
-		Inner Join [Salary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
+		Inner Join [OperatorSalary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
 		Where	(s.[SalaryMonth] >= @rdtFromDate)
 		And		(s.[SalaryMonth] <= @rdtToDate)
-		Order By [EmployeeName]
-	End
-	-- get this employee expense only
-	Else
-	Begin
-		Select	[SalaryMonth], [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
+		
+		Union All
+		
+		Select	s.PkSalaryId, [SalaryDate] as 'SalaryMonth', [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
 		From	[Employee] e
 		Inner Join [Salary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
 		Where	e.[PkEmployeeId] = s.[FkEmployeeId]		
-		And		(s.[SalaryMonth] >= @rdtFromDate)
-		And		(s.[SalaryMonth] <= @rdtToDate)
+		And		(s.[SalaryDate] >= @rdtFromDate)
+		And		(s.[SalaryDate] <= @rdtToDate)
+		
 		Order By [EmployeeName]
+	End
+	-- get this employee salary only
+	Else
+	Begin
+		Declare @empType varchar(50)
+		
+		Select  @empType = e.Designation
+		From	[Employee] e
+	
+		If(@empType = 'operator')
+		Begin
+			Select	s.PkSalaryId, [SalaryMonth], [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
+			From	[Employee] e
+			Inner Join [OperatorSalary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
+			Where	e.[PkEmployeeId] = s.[FkEmployeeId]		
+			And		(s.[SalaryMonth] >= @rdtFromDate)
+			And		(s.[SalaryMonth] <= @rdtToDate)
+			Order By [EmployeeName]
+		End
+		Else
+		Begin
+			Select	s.PkSalaryId, [SalaryDate] as 'SalaryMonth', [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
+			From	[Employee] e
+			Inner Join [Salary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
+			Where	e.[PkEmployeeId] = s.[FkEmployeeId]		
+			And		(s.[SalaryDate] >= @rdtFromDate)
+			And		(s.[SalaryDate] <= @rdtToDate)
+			Order By [EmployeeName]
+		End
 	End
 END

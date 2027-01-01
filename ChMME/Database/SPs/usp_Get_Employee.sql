@@ -34,6 +34,7 @@ BEGIN
 	And		(
 				(@rbEmployeeType = -1) Or
 				([Designation] = 'helper' And @rbEmployeeType = 0) Or
-				([Designation] = 'operator' And @rbEmployeeType = 1)				
+				([Designation] = 'operator' And @rbEmployeeType = 1) Or
+				([Designation] <> 'operator' And @rbEmployeeType = 2) -- all except operator
 			)
 END

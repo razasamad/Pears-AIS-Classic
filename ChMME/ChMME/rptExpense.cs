@@ -53,14 +53,14 @@ namespace ChMME
         private List<Expense> ReportSource()
         {
             List<Expense> list = null;
-            DateTime fromDate;
-            DateTime toDate;
 
-            fromDate = dtpkrFromDate.Value.AddDays(-dtpkrFromDate.Value.Day + 1);
-            toDate = dtpkrToDate.Value.AddMonths(1);
-            toDate = toDate.AddDays(-toDate.Day);
+            DateTime baseDate = dtpkrFromDate.Value;
 
-            list = ExpenseBusiness.GetAllExpensePrint(fromDate, toDate, true);
+            DateTime fromDate = baseDate.AddDays(-baseDate.Day + 1);
+            DateTime toDate = baseDate.AddMonths(1).AddDays(-baseDate.Day);
+
+
+            list = ExpenseBusiness.GetAllExpensePrint(fromDate, toDate);
 
             return list;
         }

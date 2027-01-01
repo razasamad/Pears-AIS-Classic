@@ -48,12 +48,16 @@ namespace ChMME
         /// <summary>
         /// Expense
         /// </summary>
-        public const string Get_AllExpense = "usp_Get_AllExpense";
+        public const string Get_Expense = "usp_Get_Expense";
         public const string Get_EmployeeSalary = "usp_Get_EmployeeSalary";
+        public const string Save_Expense = "usp_Save_Expense";
+        public const string Del_Expense = "usp_Del_Expense";
+        public const string Save_Salary = "usp_Save_Salary";
+        public const string Del_Salary = "usp_Del_Salary";
 
         /// <summary>
         /// Generic
         /// </summary>
-        public const string Get_LastID = "usp_Get_LastID";        
+        public const string Get_LastID = "usp_Get_LastID";
     }
 }

@@ -32,7 +32,7 @@ namespace ChMME
 
         private void rptSalary_FormClosing(object sender, FormClosingEventArgs e)
         {
-            MdiInformer.CloseWindow(MdiInformer.Windows.ExpenseReport);
+            MdiInformer.CloseWindow(MdiInformer.Windows.SalaryReport);
         }
 
         private void rptSalary_Load(object sender, EventArgs e)
@@ -45,12 +45,11 @@ namespace ChMME
         private List<Expense> ReportSource(bool GetEmployeeSalaryOnly = false)
         {
             List<Expense> list = null;
-            DateTime fromDate = dtpkrFromDate.Value.AddDays(-dtpkrFromDate.Value.Day + 1);
 
-            DateTime tmpMonth = dtpkrToDate.Value.AddMonths(1);
-            tmpMonth = tmpMonth.AddDays(-tmpMonth.Day);
+            DateTime baseDate = dtpkrFromDate.Value;
 
-            DateTime toDate = tmpMonth;
+            DateTime fromDate = baseDate.AddDays(-baseDate.Day + 1);
+            DateTime toDate = baseDate.AddMonths(1).AddDays(-baseDate.Day);
 
             // get selected employee salary record
             list = ExpenseBusiness.GetEmployeeSalaryPrint(fromDate, toDate);

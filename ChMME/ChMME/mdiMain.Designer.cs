@@ -39,13 +39,15 @@
             this.mnuBilling = new System.Windows.Forms.ToolStripMenuItem();
             this.miBilling = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuReports = new System.Windows.Forms.ToolStripMenuItem();
-            this.miBillingRpt = new System.Windows.Forms.ToolStripMenuItem();
             this.miProductionRpt = new System.Windows.Forms.ToolStripMenuItem();
+            this.miBillingRpt = new System.Windows.Forms.ToolStripMenuItem();
             this.miExpenseRpt = new System.Windows.Forms.ToolStripMenuItem();
+            this.miSalaryRpt = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
-            this.miSalaryRpt = new System.Windows.Forms.ToolStripMenuItem();
+            this.miExpense = new System.Windows.Forms.ToolStripMenuItem();
+            this.miSalary = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
             this.SuspendLayout();
@@ -78,8 +80,8 @@
             // miEmployee
             // 
             this.miEmployee.Name = "miEmployee";
-            this.miEmployee.Size = new System.Drawing.Size(189, 22);
-            this.miEmployee.Text = "Employee Accounts";
+            this.miEmployee.Size = new System.Drawing.Size(152, 22);
+            this.miEmployee.Text = "&Registration";
             this.miEmployee.Click += new System.EventHandler(this.miEmployee_Click);
             // 
             // mnuProduction
@@ -95,31 +97,33 @@
             // miProduction
             // 
             this.miProduction.Name = "miProduction";
-            this.miProduction.Size = new System.Drawing.Size(195, 22);
-            this.miProduction.Text = "Production Accounts";
+            this.miProduction.Size = new System.Drawing.Size(185, 22);
+            this.miProduction.Text = "&Production Record";
             this.miProduction.Click += new System.EventHandler(this.miProduction_Click);
             // 
             // miCostCalculation
             // 
             this.miCostCalculation.Name = "miCostCalculation";
-            this.miCostCalculation.Size = new System.Drawing.Size(195, 22);
+            this.miCostCalculation.Size = new System.Drawing.Size(185, 22);
             this.miCostCalculation.Text = "Cost Calculation";
             this.miCostCalculation.Click += new System.EventHandler(this.miCostCalculation_Click);
             // 
             // mnuBilling
             // 
             this.mnuBilling.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.miBilling});
+            this.miBilling,
+            this.miExpense,
+            this.miSalary});
             this.mnuBilling.Image = global::ChMME.Properties.Resources.bill;
             this.mnuBilling.Name = "mnuBilling";
-            this.mnuBilling.Size = new System.Drawing.Size(70, 21);
-            this.mnuBilling.Text = "&Billing";
+            this.mnuBilling.Size = new System.Drawing.Size(88, 21);
+            this.mnuBilling.Text = "&Accounts";
             // 
             // miBilling
             // 
             this.miBilling.Name = "miBilling";
-            this.miBilling.Size = new System.Drawing.Size(166, 22);
-            this.miBilling.Text = "Billing Accounts";
+            this.miBilling.Size = new System.Drawing.Size(152, 22);
+            this.miBilling.Text = "&Party Bill";
             this.miBilling.Click += new System.EventHandler(this.miBilling_Click);
             // 
             // mnuReports
@@ -134,13 +138,6 @@
             this.mnuReports.Size = new System.Drawing.Size(82, 21);
             this.mnuReports.Text = "&Reports";
             // 
-            // miBillingRpt
-            // 
-            this.miBillingRpt.Name = "miBillingRpt";
-            this.miBillingRpt.Size = new System.Drawing.Size(183, 22);
-            this.miBillingRpt.Text = "&Billing Report";
-            this.miBillingRpt.Click += new System.EventHandler(this.miBillingRpt_Click);
-            // 
             // miProductionRpt
             // 
             this.miProductionRpt.Name = "miProductionRpt";
@@ -148,12 +145,26 @@
             this.miProductionRpt.Text = "&Production Report";
             this.miProductionRpt.Click += new System.EventHandler(this.miProductionRpt_Click);
             // 
+            // miBillingRpt
+            // 
+            this.miBillingRpt.Name = "miBillingRpt";
+            this.miBillingRpt.Size = new System.Drawing.Size(183, 22);
+            this.miBillingRpt.Text = "&Billing Report";
+            this.miBillingRpt.Click += new System.EventHandler(this.miBillingRpt_Click);
+            // 
             // miExpenseRpt
             // 
             this.miExpenseRpt.Name = "miExpenseRpt";
             this.miExpenseRpt.Size = new System.Drawing.Size(183, 22);
             this.miExpenseRpt.Text = "&Expense Report";
             this.miExpenseRpt.Click += new System.EventHandler(this.miExpenseRpt_Click);
+            // 
+            // miSalaryRpt
+            // 
+            this.miSalaryRpt.Name = "miSalaryRpt";
+            this.miSalaryRpt.Size = new System.Drawing.Size(183, 22);
+            this.miSalaryRpt.Text = "&Salary Report";
+            this.miSalaryRpt.Click += new System.EventHandler(this.miSalaryRpt_Click);
             // 
             // statusStrip
             // 
@@ -172,12 +183,19 @@
             this.toolStripStatusLabel.Size = new System.Drawing.Size(39, 17);
             this.toolStripStatusLabel.Text = "Status";
             // 
-            // miSalaryRpt
+            // miExpense
             // 
-            this.miSalaryRpt.Name = "miSalaryRpt";
-            this.miSalaryRpt.Size = new System.Drawing.Size(183, 22);
-            this.miSalaryRpt.Text = "&Salary Report";
-            this.miSalaryRpt.Click += new System.EventHandler(this.miSalaryRpt_Click);
+            this.miExpense.Name = "miExpense";
+            this.miExpense.Size = new System.Drawing.Size(152, 22);
+            this.miExpense.Text = "&Expense";
+            this.miExpense.Click += new System.EventHandler(this.miExpense_Click);
+            // 
+            // miSalary
+            // 
+            this.miSalary.Name = "miSalary";
+            this.miSalary.Size = new System.Drawing.Size(152, 22);
+            this.miSalary.Text = "&Salary";
+            this.miSalary.Click += new System.EventHandler(this.miSalary_Click);
             // 
             // mdiMain
             // 
@@ -225,6 +243,8 @@
         private System.Windows.Forms.ToolStripMenuItem miExpenseRpt;
         private System.Windows.Forms.ToolStripMenuItem miCostCalculation;
         private System.Windows.Forms.ToolStripMenuItem miSalaryRpt;
+        private System.Windows.Forms.ToolStripMenuItem miExpense;
+        private System.Windows.Forms.ToolStripMenuItem miSalary;
     }
 }
 

@@ -456,10 +456,12 @@ namespace ChMME
             long ms = Convert.ToInt64(ds - (ds * (zari / 100)));
 
             // (consumption per design)
-            decimal cpd = Math.Round(Convert.ToDecimal(ds) / Convert.ToDecimal(spc), 2);
+            //decimal cpd = Math.Round(Convert.ToDecimal(ds) / Convert.ToDecimal(spc), 2);
+            decimal cpd = Math.Round(Convert.ToDecimal(ms) / Convert.ToDecimal(spc), 2);
 
             // (stitches per head)
-            int sph = Convert.ToInt32(cs / heads);
+            //int sph = Convert.ToInt32(cs / heads);
+            int sph = Convert.ToInt32(ms / heads);
 
             // (consumption per cone = stitch per head / stitch per cone)
             decimal cpc = Math.Round(Convert.ToDecimal(sph) / Convert.ToDecimal(spc), 2);
