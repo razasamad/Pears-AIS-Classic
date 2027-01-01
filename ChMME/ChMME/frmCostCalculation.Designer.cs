@@ -360,6 +360,7 @@
             // productionTextBox
             // 
             this.productionTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.productionTextBox.BackColor = System.Drawing.Color.Khaki;
             this.productionTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.productionTextBox.Location = new System.Drawing.Point(151, 60);
             this.productionTextBox.Name = "productionTextBox";
@@ -404,10 +405,10 @@
             // label7
             // 
             this.label7.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(61, 63);
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(42, 63);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(82, 16);
+            this.label7.Size = new System.Drawing.Size(101, 16);
             this.label7.TabIndex = 9;
             this.label7.Text = "Production #";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;

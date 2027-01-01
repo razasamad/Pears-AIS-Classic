@@ -102,6 +102,13 @@ namespace ChMME.Properties {
             }
         }
         
+        public static System.Drawing.Bitmap header_90 {
+            get {
+                object obj = ResourceManager.GetObject("header 90", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
         public static System.Drawing.Bitmap logo {
             get {
                 object obj = ResourceManager.GetObject("logo", resourceCulture);

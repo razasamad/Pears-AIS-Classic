@@ -72,6 +72,16 @@ namespace ChMME
         {
             MdiInformer.OpenForm(new frmCostCalculation(), MdiInformer.Windows.CostCalculation, this);
         }
+
+        private void mnuAbout_Click(object sender, EventArgs e)
+        {
+            new dlgAbout().ShowDialog();
+        }
         #endregion
+
+        private void mdiMain_Load(object sender, EventArgs e)
+        {
+            toolStripStatusLabel.Text = "Login Time : " + DateTime.Now;
+        }
     }
 }
