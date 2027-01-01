@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptProduction));
             this.tstxtBillCode = new System.Windows.Forms.ToolStripTextBox();
@@ -39,11 +40,7 @@
             this.tscboHelper = new System.Windows.Forms.ToolStripComboBox();
             this.tslblPartyName = new System.Windows.Forms.ToolStripLabel();
             this.tstxtPartyName = new System.Windows.Forms.ToolStripTextBox();
-            this.tslblDesign = new System.Windows.Forms.ToolStripLabel();
-            this.tstxtDesign = new System.Windows.Forms.ToolStripTextBox();
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
-            this.toolStripLabel6 = new System.Windows.Forms.ToolStripLabel();
-            this.tstxtFabric = new System.Windows.Forms.ToolStripTextBox();
             this.toolStripLabel7 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripLabel8 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripLabel9 = new System.Windows.Forms.ToolStripLabel();
@@ -53,8 +50,15 @@
             this.rptvProduction = new Microsoft.Reporting.WinForms.ReportViewer();
             this.dtpkrFromDate = new System.Windows.Forms.DateTimePicker();
             this.dtpkrToDate = new System.Windows.Forms.DateTimePicker();
+            this.dsProductionView = new ChMME.dsProductionView();
+            this.vwProductionBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.vwProductionTableAdapter = new ChMME.dsProductionViewTableAdapters.vwProductionTableAdapter();
+            this.productionBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tslblBar.SuspendLayout();
             this.toolStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dsProductionView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.vwProductionBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.productionBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // tstxtBillCode
@@ -77,9 +81,7 @@
             this.tslblHelper,
             this.tscboHelper,
             this.tslblPartyName,
-            this.tstxtPartyName,
-            this.tslblDesign,
-            this.tstxtDesign});
+            this.tstxtPartyName});
             this.tslblBar.Location = new System.Drawing.Point(0, 0);
             this.tslblBar.Name = "tslblBar";
             this.tslblBar.Size = new System.Drawing.Size(1255, 36);
@@ -138,21 +140,7 @@
             this.tstxtPartyName.BackColor = System.Drawing.Color.Lavender;
             this.tstxtPartyName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tstxtPartyName.Name = "tstxtPartyName";
-            this.tstxtPartyName.Size = new System.Drawing.Size(150, 36);
-            // 
-            // tslblDesign
-            // 
-            this.tslblDesign.BackColor = System.Drawing.Color.Lavender;
-            this.tslblDesign.Name = "tslblDesign";
-            this.tslblDesign.Size = new System.Drawing.Size(84, 33);
-            this.tslblDesign.Text = "Design Name :";
-            // 
-            // tstxtDesign
-            // 
-            this.tstxtDesign.BackColor = System.Drawing.Color.Lavender;
-            this.tstxtDesign.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.tstxtDesign.Name = "tstxtDesign";
-            this.tstxtDesign.Size = new System.Drawing.Size(150, 36);
+            this.tstxtPartyName.Size = new System.Drawing.Size(200, 36);
             // 
             // toolStrip1
             // 
@@ -161,8 +149,6 @@
             this.toolStrip1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip1.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripLabel6,
-            this.tstxtFabric,
             this.toolStripLabel7,
             this.toolStripLabel8,
             this.toolStripLabel9,
@@ -174,20 +160,6 @@
             this.toolStrip1.Size = new System.Drawing.Size(1255, 44);
             this.toolStrip1.TabIndex = 43;
             this.toolStrip1.Text = "toolStrip1";
-            // 
-            // toolStripLabel6
-            // 
-            this.toolStripLabel6.BackColor = System.Drawing.Color.Lavender;
-            this.toolStripLabel6.Name = "toolStripLabel6";
-            this.toolStripLabel6.Size = new System.Drawing.Size(80, 41);
-            this.toolStripLabel6.Text = "Fabric Name :";
-            // 
-            // tstxtFabric
-            // 
-            this.tstxtFabric.BackColor = System.Drawing.Color.Lavender;
-            this.tstxtFabric.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.tstxtFabric.Name = "tstxtFabric";
-            this.tstxtFabric.Size = new System.Drawing.Size(150, 44);
             // 
             // toolStripLabel7
             // 
@@ -210,8 +182,8 @@
             // toolStripLabel10
             // 
             this.toolStripLabel10.Name = "toolStripLabel10";
-            this.toolStripLabel10.Size = new System.Drawing.Size(124, 41);
-            this.toolStripLabel10.Text = "                                       ";
+            this.toolStripLabel10.Size = new System.Drawing.Size(136, 41);
+            this.toolStripLabel10.Text = "                                           ";
             // 
             // tsbtnSearch
             // 
@@ -238,10 +210,10 @@
             // rptvProduction
             // 
             this.rptvProduction.Dock = System.Windows.Forms.DockStyle.Fill;
-            reportDataSource1.Name = "dsProduction";
-            reportDataSource1.Value = null;
+            reportDataSource1.Name = "dsProductionView";
+            reportDataSource1.Value = this.vwProductionBindingSource;
             this.rptvProduction.LocalReport.DataSources.Add(reportDataSource1);
-            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.Report1.rdlc";
+            this.rptvProduction.LocalReport.ReportEmbeddedResource = "ChMME.rptProduction.rdlc";
             this.rptvProduction.Location = new System.Drawing.Point(0, 80);
             this.rptvProduction.Name = "rptvProduction";
             this.rptvProduction.ShowBackButton = false;
@@ -257,7 +229,7 @@
             // 
             this.dtpkrFromDate.CustomFormat = "MMM dd, yyyy";
             this.dtpkrFromDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpkrFromDate.Location = new System.Drawing.Point(310, 48);
+            this.dtpkrFromDate.Location = new System.Drawing.Point(79, 48);
             this.dtpkrFromDate.Name = "dtpkrFromDate";
             this.dtpkrFromDate.Size = new System.Drawing.Size(105, 20);
             this.dtpkrFromDate.TabIndex = 47;
@@ -266,10 +238,28 @@
             // 
             this.dtpkrToDate.CustomFormat = "MMM dd, yyyy";
             this.dtpkrToDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpkrToDate.Location = new System.Drawing.Point(479, 48);
+            this.dtpkrToDate.Location = new System.Drawing.Point(248, 48);
             this.dtpkrToDate.Name = "dtpkrToDate";
             this.dtpkrToDate.Size = new System.Drawing.Size(105, 20);
             this.dtpkrToDate.TabIndex = 46;
+            // 
+            // dsProductionView
+            // 
+            this.dsProductionView.DataSetName = "dsProductionView";
+            this.dsProductionView.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // vwProductionBindingSource
+            // 
+            this.vwProductionBindingSource.DataMember = "vwProduction";
+            this.vwProductionBindingSource.DataSource = this.dsProductionView;
+            // 
+            // vwProductionTableAdapter
+            // 
+            this.vwProductionTableAdapter.ClearBeforeFill = true;
+            // 
+            // productionBindingSource
+            // 
+            this.productionBindingSource.DataSource = typeof(ChMME.BO.Production);
             // 
             // rptProduction
             // 
@@ -292,6 +282,9 @@
             this.tslblBar.PerformLayout();
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dsProductionView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.vwProductionBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.productionBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -308,11 +301,7 @@
         private System.Windows.Forms.ToolStripComboBox tscboHelper;
         private System.Windows.Forms.ToolStripLabel tslblPartyName;
         private System.Windows.Forms.ToolStripTextBox tstxtPartyName;
-        private System.Windows.Forms.ToolStripLabel tslblDesign;
-        private System.Windows.Forms.ToolStripTextBox tstxtDesign;
         private System.Windows.Forms.ToolStrip toolStrip1;
-        private System.Windows.Forms.ToolStripLabel toolStripLabel6;
-        private System.Windows.Forms.ToolStripTextBox tstxtFabric;
         private System.Windows.Forms.ToolStripLabel toolStripLabel7;
         private System.Windows.Forms.ToolStripLabel toolStripLabel8;
         private System.Windows.Forms.ToolStripLabel toolStripLabel9;
@@ -324,6 +313,10 @@
         //private dsProductionTableAdapters.vwProductionTableAdapter vwProductionTableAdapter;
         private System.Windows.Forms.DateTimePicker dtpkrFromDate;
         private System.Windows.Forms.DateTimePicker dtpkrToDate;
+        private System.Windows.Forms.BindingSource productionBindingSource;
+        private System.Windows.Forms.BindingSource vwProductionBindingSource;
+        private dsProductionView dsProductionView;
+        private dsProductionViewTableAdapters.vwProductionTableAdapter vwProductionTableAdapter;
 
     }
 }

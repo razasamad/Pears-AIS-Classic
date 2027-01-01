@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             Microsoft.Reporting.WinForms.ReportDataSource reportDataSource1 = new Microsoft.Reporting.WinForms.ReportDataSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptBilling));
             this.tsbtnPrint = new System.Windows.Forms.ToolStripButton();
@@ -45,7 +46,12 @@
             this.dtpkrToDate = new System.Windows.Forms.DateTimePicker();
             this.dtpkrFromDate = new System.Windows.Forms.DateTimePicker();
             this.rptvBilling = new Microsoft.Reporting.WinForms.ReportViewer();
+            this.dsBillingView = new ChMME.dsBillingView();
+            this.vwBillingBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.vwBillingTableAdapter = new ChMME.dsBillingViewTableAdapters.vwBillingTableAdapter();
             this.tslblBar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dsBillingView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.vwBillingBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // tsbtnPrint
@@ -175,8 +181,8 @@
             // rptvBilling
             // 
             this.rptvBilling.Dock = System.Windows.Forms.DockStyle.Fill;
-            reportDataSource1.Name = "dsBilling";
-            reportDataSource1.Value = null;
+            reportDataSource1.Name = "DataSet1";
+            reportDataSource1.Value = this.vwBillingBindingSource;
             this.rptvBilling.LocalReport.DataSources.Add(reportDataSource1);
             this.rptvBilling.LocalReport.ReportEmbeddedResource = "ChMME.rptBilling.rdlc";
             this.rptvBilling.Location = new System.Drawing.Point(0, 44);
@@ -189,6 +195,20 @@
             this.rptvBilling.ShowStopButton = false;
             this.rptvBilling.Size = new System.Drawing.Size(961, 518);
             this.rptvBilling.TabIndex = 46;
+            // 
+            // dsBillingView
+            // 
+            this.dsBillingView.DataSetName = "dsBillingView";
+            this.dsBillingView.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // vwBillingBindingSource
+            // 
+            this.vwBillingBindingSource.DataMember = "vwBilling";
+            this.vwBillingBindingSource.DataSource = this.dsBillingView;
+            // 
+            // vwBillingTableAdapter
+            // 
+            this.vwBillingTableAdapter.ClearBeforeFill = true;
             // 
             // rptBilling
             // 
@@ -209,6 +229,8 @@
             this.Load += new System.EventHandler(this.rptBilling_Load);
             this.tslblBar.ResumeLayout(false);
             this.tslblBar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dsBillingView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.vwBillingBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -230,7 +252,10 @@
         private System.Windows.Forms.ToolStripButton tsbtnSearch;
         private System.Windows.Forms.ToolStripLabel tsbtnBillCode;
         private System.Windows.Forms.ToolStripTextBox tstxtBillCode;
-        private Microsoft.Reporting.WinForms.ReportViewer rptvBilling;/*
+        private Microsoft.Reporting.WinForms.ReportViewer rptvBilling;
+        private System.Windows.Forms.BindingSource vwBillingBindingSource;
+        private dsBillingView dsBillingView;
+        private dsBillingViewTableAdapters.vwBillingTableAdapter vwBillingTableAdapter;/*
         private dsBilling dsBilling;
         private dsBillingTableAdapters.vwBillingTableAdapter vwBillingTableAdapter;
         private System.Windows.Forms.BindingSource vwProductionBindingSource;

@@ -28,6 +28,11 @@ namespace ChMME
             MdiInformer.OpenForm(new frmEmployee(), MdiInformer.Windows.Employee, this);
         }
 
+        private void miSalaryRpt_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new rptSalary(), MdiInformer.Windows.SalaryReport, this);
+        }
+
         private void miProduction_Click(object sender, EventArgs e)
         {
             MdiInformer.OpenForm(new frmProduction(), MdiInformer.Windows.Production, this);
@@ -57,6 +62,6 @@ namespace ChMME
         {
             MdiInformer.OpenForm(new frmCostCalculation(), MdiInformer.Windows.CostCalculation, this);
         }
-        #endregion
+        #endregion        
     }
 }

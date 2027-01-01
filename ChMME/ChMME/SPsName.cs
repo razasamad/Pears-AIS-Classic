@@ -50,5 +50,10 @@ namespace ChMME
         /// </summary>
         public const string Get_AllExpense = "usp_Get_AllExpense";
         public const string Get_EmployeeSalary = "usp_Get_EmployeeSalary";
+
+        /// <summary>
+        /// Generic
+        /// </summary>
+        public const string Get_LastID = "usp_Get_LastID";        
     }
 }

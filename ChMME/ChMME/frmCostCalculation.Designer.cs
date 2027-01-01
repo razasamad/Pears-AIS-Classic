@@ -36,6 +36,8 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.textBox2 = new System.Windows.Forms.TextBox();
+            this.vw_CostCalculationBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.costCalculation = new ChMME.CostCalculation();
             this.label3 = new System.Windows.Forms.Label();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
@@ -57,14 +59,12 @@
             this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
             this.label7 = new System.Windows.Forms.Label();
             this.productionTextBox = new System.Windows.Forms.TextBox();
-            this.costCalculation = new ChMME.CostCalculation();
-            this.vw_CostCalculationBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.vw_CostCalculationTableAdapter = new ChMME.CostCalculationTableAdapters.vw_CostCalculationTableAdapter();
             this.tableAdapterManager = new ChMME.CostCalculationTableAdapters.TableAdapterManager();
             this.btnFind = new System.Windows.Forms.Button();
             this.tsStandardBar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.costCalculation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.vw_CostCalculationBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.costCalculation)).BeginInit();
             this.SuspendLayout();
             // 
             // tsStandardBar
@@ -134,6 +134,16 @@
             this.textBox2.ReadOnly = true;
             this.textBox2.Size = new System.Drawing.Size(167, 22);
             this.textBox2.TabIndex = 46;
+            // 
+            // vw_CostCalculationBindingSource
+            // 
+            this.vw_CostCalculationBindingSource.DataMember = "vw_CostCalculation";
+            this.vw_CostCalculationBindingSource.DataSource = this.costCalculation;
+            // 
+            // costCalculation
+            // 
+            this.costCalculation.DataSetName = "CostCalculation";
+            this.costCalculation.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // label3
             // 
@@ -367,16 +377,6 @@
             this.productionTextBox.Size = new System.Drawing.Size(107, 22);
             this.productionTextBox.TabIndex = 46;
             // 
-            // costCalculation
-            // 
-            this.costCalculation.DataSetName = "CostCalculation";
-            this.costCalculation.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // vw_CostCalculationBindingSource
-            // 
-            this.vw_CostCalculationBindingSource.DataMember = "vw_CostCalculation";
-            this.vw_CostCalculationBindingSource.DataSource = this.costCalculation;
-            // 
             // vw_CostCalculationTableAdapter
             // 
             this.vw_CostCalculationTableAdapter.ClearBeforeFill = true;
@@ -389,9 +389,9 @@
             // 
             // btnFind
             // 
-            this.btnFind.Location = new System.Drawing.Point(373, 102);
+            this.btnFind.Location = new System.Drawing.Point(375, 103);
             this.btnFind.Name = "btnFind";
-            this.btnFind.Size = new System.Drawing.Size(56, 23);
+            this.btnFind.Size = new System.Drawing.Size(50, 22);
             this.btnFind.TabIndex = 48;
             this.btnFind.Text = "Find!";
             this.btnFind.UseVisualStyleBackColor = true;
@@ -432,12 +432,13 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmCostCalculation";
             this.Text = "Cost Calculation";
+            this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmCostCalculation_FormClosing);
             this.Load += new System.EventHandler(this.frmCostCalculation_Load);
             this.tsStandardBar.ResumeLayout(false);
             this.tsStandardBar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.costCalculation)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.vw_CostCalculationBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.costCalculation)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

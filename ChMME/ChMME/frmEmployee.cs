@@ -43,7 +43,7 @@ namespace ChMME
             ClearFields(true);
             SetFieldsEnable(false, true, true, true, true, true);
             SetButtonsEnable(save: true, search: true);
-            employeeCodeTextBox.Text = GenerateCode();
+            employeeCodeTextBox.Text = BaseBusiness.GenerateCode("Emp", "Employee");
         }
 
         private void tsbtnDelete_Click(object sender, EventArgs e)
@@ -229,21 +229,6 @@ namespace ChMME
             nICTextBox.Text = string.Empty;
 
             designationComboBox.SelectedIndex = 1;
-        }
-
-        private string GenerateCode()
-        {
-            string id = string.Empty;
-            int ind = 1;
-            //int removeChar = 4;
-
-            for (int i = 0; i < 2; i++)
-            {
-                id += (Guid.NewGuid().ToString().Split('-'))[ind++];
-            }
-
-            //return id.Remove(id.Length - removeChar, removeChar).ToUpper();
-            return id.ToUpper();
         }
         #endregion
 

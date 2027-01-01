@@ -31,13 +31,13 @@ namespace ChMME
 
             try
             {
-                DataTable helperTable = EmployeeBusiness.GetEmployees(employeeType: 1);
+                DataTable helperTable = EmployeeBusiness.GetEmployees(employeeType: 0);
                 DataRow row = helperTable.NewRow();
                 row["pkEmployeeId"] = -1;
                 row["EmployeeName"] = "[No]";
                 helperTable.Rows.InsertAt(row, 0);
 
-                DataTable operatorTable = EmployeeBusiness.GetEmployees(employeeType: 0);
+                DataTable operatorTable = EmployeeBusiness.GetEmployees(employeeType: 1);
                 row = operatorTable.NewRow();
                 row["pkEmployeeId"] = -1;
                 row["EmployeeName"] = "[Select Operator]";
@@ -103,6 +103,8 @@ namespace ChMME
                     SetPredefinedValues(true);
 
                     production.FkBillingId = Convert.ToInt32(billNumberComboBox.SelectedValue);
+                    production.ProductionNumber = productionNumberTextBox.Text;
+                    production.CostPerCone = Convert.ToDouble(costPerConeTextBox.Text);
                     production.PkProductionId = Convert.ToInt32(row["PkProductionId"]);
                     production.ColorCode = row["ColorCode"].ToString();
                     production.CurrentStitch = Convert.ToInt64(row["CurrentStitch"]);
@@ -132,6 +134,8 @@ namespace ChMME
                     production.PkProductionId = -1;
 
                     production.FkBillingId = Convert.ToInt32(billNumberComboBox.SelectedValue);
+                    production.ProductionNumber = productionNumberTextBox.Text;
+                    production.CostPerCone = Convert.ToDouble(costPerConeTextBox.Text);
                     production.ColorCode = colorCodeTextBox.Text;
                     production.CurrentStitch = Convert.ToInt64(currentStitchTextBox.Text);
                     production.ProductionDate = productionDateDateTimePicker.Value;
@@ -140,7 +144,7 @@ namespace ChMME
                     production.HeadOff = headOffTextBox.Text;
                     production.NumberOfRounds = Convert.ToDouble(numberOfRoundsTextBox.Text);
                     production.Sequence = sequenceTextBox.Text;
-                    production.StitchPerYard = Convert.ToInt64(stitchPerYardTextBox.Text);
+                    production.StitchPerYard = Convert.ToInt64(spy);
                     production.NumberOfSuits = Convert.ToInt32(numberOfSuitsTextBox.Text);
                     production.TotalYard = Convert.ToDouble(totalYardTextBox.Text);
                     production.Zari = zariTextBox.Text;
@@ -227,6 +231,8 @@ namespace ChMME
             SetFieldsEnable(true, true, true, true, true, true, true, true,
                 true, true, true, true, true, true, true, true, true, true, true);
             SetButtonsEnable(save: true, search: true);
+
+            productionNumberTextBox.Text = BaseBusiness.GenerateCode("00", "Production");
         }
 
         #region Method
@@ -350,19 +356,6 @@ namespace ChMME
                 operatorComboBox.SelectedIndex = 0;
             if (helperComboBox.Items.Count > 0)
                 helperComboBox.SelectedIndex = 0;
-        }
-
-        private string GenerateCode()
-        {
-            string id = string.Empty;
-            int ind = 1;
-
-            for (int i = 0; i < 2; i++)
-            {
-                id += (Guid.NewGuid().ToString().Split('-'))[ind++];
-            }
-
-            return id.ToUpper();
         }
         #endregion
 

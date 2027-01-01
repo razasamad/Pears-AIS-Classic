@@ -35,6 +35,7 @@
             this.miEmployee = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuProduction = new System.Windows.Forms.ToolStripMenuItem();
             this.miProduction = new System.Windows.Forms.ToolStripMenuItem();
+            this.miCostCalculation = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuBilling = new System.Windows.Forms.ToolStripMenuItem();
             this.miBilling = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuReports = new System.Windows.Forms.ToolStripMenuItem();
@@ -44,7 +45,7 @@
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
-            this.miCostCalculation = new System.Windows.Forms.ToolStripMenuItem();
+            this.miSalaryRpt = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
             this.SuspendLayout();
@@ -98,6 +99,13 @@
             this.miProduction.Text = "Production Accounts";
             this.miProduction.Click += new System.EventHandler(this.miProduction_Click);
             // 
+            // miCostCalculation
+            // 
+            this.miCostCalculation.Name = "miCostCalculation";
+            this.miCostCalculation.Size = new System.Drawing.Size(195, 22);
+            this.miCostCalculation.Text = "Cost Calculation";
+            this.miCostCalculation.Click += new System.EventHandler(this.miCostCalculation_Click);
+            // 
             // mnuBilling
             // 
             this.mnuBilling.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -117,9 +125,10 @@
             // mnuReports
             // 
             this.mnuReports.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.miBillingRpt,
             this.miProductionRpt,
-            this.miExpenseRpt});
+            this.miBillingRpt,
+            this.miExpenseRpt,
+            this.miSalaryRpt});
             this.mnuReports.Image = global::ChMME.Properties.Resources.reports;
             this.mnuReports.Name = "mnuReports";
             this.mnuReports.Size = new System.Drawing.Size(82, 21);
@@ -163,12 +172,12 @@
             this.toolStripStatusLabel.Size = new System.Drawing.Size(39, 17);
             this.toolStripStatusLabel.Text = "Status";
             // 
-            // miCostCalculation
+            // miSalaryRpt
             // 
-            this.miCostCalculation.Name = "miCostCalculation";
-            this.miCostCalculation.Size = new System.Drawing.Size(195, 22);
-            this.miCostCalculation.Text = "Cost Calculation";
-            this.miCostCalculation.Click += new System.EventHandler(this.miCostCalculation_Click);
+            this.miSalaryRpt.Name = "miSalaryRpt";
+            this.miSalaryRpt.Size = new System.Drawing.Size(183, 22);
+            this.miSalaryRpt.Text = "&Salary Report";
+            this.miSalaryRpt.Click += new System.EventHandler(this.miSalaryRpt_Click);
             // 
             // mdiMain
             // 
@@ -184,8 +193,7 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuStrip;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.MaximizeBox = false;
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "mdiMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Accounts Information System";
@@ -216,6 +224,7 @@
         private System.Windows.Forms.ToolStripMenuItem miProductionRpt;
         private System.Windows.Forms.ToolStripMenuItem miExpenseRpt;
         private System.Windows.Forms.ToolStripMenuItem miCostCalculation;
+        private System.Windows.Forms.ToolStripMenuItem miSalaryRpt;
     }
 }
 

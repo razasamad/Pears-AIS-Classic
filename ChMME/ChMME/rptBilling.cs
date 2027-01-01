@@ -15,6 +15,8 @@ namespace ChMME
 
         private void rptBilling_Load(object sender, EventArgs e)
         {
+            // TODO: This line of code loads data into the 'dsBillingView.vwBilling' table. You can move, or remove it, as needed.
+            vwBillingTableAdapter.Fill(dsBillingView.vwBilling);
             WindowState = FormWindowState.Maximized;
             dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
             dtpkrToDate.Text = DateTime.Now.ToString();
@@ -50,7 +52,7 @@ namespace ChMME
         {
             DataTable table = BillingeBusiness.GetBillingPrint(dtpkrFromDate.Value, dtpkrToDate.Value, tstxtBillCode.Text, tstxtParty.Text);
 
-            return new ReportDataSource("dsBilling", table);
+            return new ReportDataSource("DataSet1", table);
         }
     }
 }

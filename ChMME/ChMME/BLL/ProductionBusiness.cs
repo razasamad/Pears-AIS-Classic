@@ -10,7 +10,7 @@ namespace ChMME.BLL
         {
             object productionId = ChocosDb.ExecuteScalar(SPsName.Save_Production,
                 p.PkProductionId, p.FkOperatorId, p.FkHelperId, p.ProductionDate, p.MachineNumber, p.Shift, p.FkBillingId, p.ColorCode, p.DesignDescription,
-                p.Zari, p.Sequence, p.NumberOfRounds, p.CurrentStitch, p.HeadOff, p.NumberOfSuits, p.TotalYard, p.StitchPerYard);
+                p.Zari, p.Sequence, p.NumberOfRounds, p.CurrentStitch, p.HeadOff, p.NumberOfSuits, p.TotalYard, p.StitchPerYard, p.ProductionNumber);
 
             return Convert.ToInt64(productionId);
         }

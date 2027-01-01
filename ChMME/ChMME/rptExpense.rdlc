@@ -379,10 +379,13 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>Makka Madani Embroidery</Value>
+                  <Value>Macci Madni Embroidery</Value>
                   <Style>
+                    <FontStyle>Normal</FontStyle>
                     <FontSize>16pt</FontSize>
                     <FontWeight>Bold</FontWeight>
+                    <TextDecoration>None</TextDecoration>
+                    <Color>#000000</Color>
                   </Style>
                 </TextRun>
               </TextRuns>

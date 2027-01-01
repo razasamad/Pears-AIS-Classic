@@ -14,13 +14,15 @@ namespace ChMME
         }
 
         private void rptProduction_Load(object sender, EventArgs e)
-        {/*
+        {// TODO: This line of code loads data into the 'dsProductionView.vwProduction' table. You can move, or remove it, as needed.
+            //this.vwProductionTableAdapter.Fill(this.dsProductionView.vwProduction);
+
             // TODO: This line of code loads data into the 'dsProduction.vwProduction' table. You can move, or remove it, as needed.
-            this.vwProductionTableAdapter.Fill(this.dsProduction.vwProduction);
+            this.vwProductionTableAdapter.Fill(this.dsProductionView.vwProduction);
             WindowState = FormWindowState.Maximized;
             dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
             dtpkrToDate.Text = DateTime.Now.ToString();
-            */
+            
             FillEmployees();
         }
 
@@ -63,20 +65,29 @@ namespace ChMME
 
             DataTable table = ProductionBusiness.GetProductionPrint(dtpkrFromDate.Value, dtpkrToDate.Value, operatorName, helperName, tstxtPartyName.Text);
 
-            return new ReportDataSource("dsProduction", table);
+            return new ReportDataSource("dsProductionView", table);
         }
 
         private void FillEmployees()
         {
-            DataTable table = EmployeeBusiness.GetEmployees(-2);
+            DataTable table = EmployeeBusiness.GetEmployees(0);
 
             tscboOperator.Items.Add("All");
             tscboHelper.Items.Add("[None]");
 
+            // fill helper
+            foreach (DataRow row in table.Rows)
+            {
+                tscboHelper.Items.Add(row["EmployeeName"].ToString());
+            }
+
+            table.Rows.Clear();
+            table = EmployeeBusiness.GetEmployees(1);
+
+            // fill operator
             foreach (DataRow row in table.Rows)
             {
                 tscboOperator.Items.Add(row["EmployeeName"].ToString());
-                tscboHelper.Items.Add(row["EmployeeName"].ToString());
             }
 
             tscboOperator.SelectedIndex = tscboHelper.SelectedIndex = 0;

@@ -117,11 +117,15 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>CostCalculation.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Form1.cs">
-      <SubType>Form</SubType>
+    <Compile Include="dsBillingView.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsBillingView.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
+    <Compile Include="dsProductionView.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsProductionView.xsd</DependentUpon>
     </Compile>
     <Compile Include="frmBilling.cs">
       <SubType>Form</SubType>
@@ -197,13 +201,18 @@
     <Compile Include="rptProduction.Designer.cs">
       <DependentUpon>rptProduction.cs</DependentUpon>
     </Compile>
+    <Compile Include="rptSalary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rptSalary.Designer.cs">
+      <DependentUpon>rptSalary.cs</DependentUpon>
+    </Compile>
     <Compile Include="SPsName.cs" />
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
+    <EmbeddedResource Include="rptSalary.rdlc" />
     <EmbeddedResource Include="frmCostCalculation.resx">
       <DependentUpon>frmCostCalculation.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="rptBilling.rdlc" />
     <EmbeddedResource Include="rptProduction.resx">
       <DependentUpon>rptProduction.cs</DependentUpon>
     </EmbeddedResource>
@@ -235,9 +244,6 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptBilling.rdlc">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="rptBilling.resx">
       <DependentUpon>rptBilling.cs</DependentUpon>
     </EmbeddedResource>
@@ -246,6 +252,9 @@
       <DependentUpon>rptExpense.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="rptProduction.rdlc" />
+    <EmbeddedResource Include="rptSalary.resx">
+      <DependentUpon>rptSalary.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="app.config" />
     <None Include="CostCalculation.xsc">
       <DependentUpon>CostCalculation.xsd</DependentUpon>
@@ -257,6 +266,28 @@
     </None>
     <None Include="CostCalculation.xss">
       <DependentUpon>CostCalculation.xsd</DependentUpon>
+    </None>
+    <None Include="dsBillingView.xsc">
+      <DependentUpon>dsBillingView.xsd</DependentUpon>
+    </None>
+    <None Include="dsBillingView.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsBillingView.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsBillingView.xss">
+      <DependentUpon>dsBillingView.xsd</DependentUpon>
+    </None>
+    <None Include="dsProductionView.xsc">
+      <DependentUpon>dsProductionView.xsd</DependentUpon>
+    </None>
+    <None Include="dsProductionView.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsProductionView.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsProductionView.xss">
+      <DependentUpon>dsProductionView.xsd</DependentUpon>
     </None>
     <None Include="Properties\DataSources\ChMME.BO.Billing.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.CostCalculation.datasource" />

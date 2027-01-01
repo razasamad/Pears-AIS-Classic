@@ -25,14 +25,15 @@ CREATE PROCEDURE [dbo].[usp_Get_ProductionView]
       @rvcOperator		varchar(50),
       @rvcHelper		varchar(50),
       @rvcPartyName		varchar(50),
-      @rvcDesignName	varchar(50),
-      @rvcFabricName	varchar(50),
       @rdtFromDate		datetime,
       @rdtToDate		datetime
 AS
 BEGIN
 	Select	
-      [Operator]
+      [ProductionNumber]
+      ,[BillNumber]
+      ,[MachineNumber]
+      ,[Operator]
       ,[Helper]
       ,[Shift]
       ,[ProductionDate]
@@ -46,7 +47,6 @@ BEGIN
       ,[HeadOff]
       ,[NumberOfSuits]
       ,[TotalYard]
-      ,[StitchPerYard]
       
 	From	[vwProduction] p
 	Where	(@rvcOperator = '' Or p.[Operator] like '%' + @rvcOperator + '%')
@@ -54,4 +54,5 @@ BEGIN
 	And		(@rvcPartyName = '' Or p.[PartyName] like '%' + @rvcPartyName + '%')
 	And		[ProductionDate] >= @rdtFromDate
 	And		[ProductionDate] <= @rdtToDate
+	
 END

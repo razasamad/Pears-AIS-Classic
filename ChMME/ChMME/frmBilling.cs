@@ -28,7 +28,7 @@ namespace ChMME
             ClearFields(true);
             SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
             SetButtonsEnable(save: true, search: true);
-            billNumberTextBox.Text = GenerateCode();
+            billNumberTextBox.Text = BaseBusiness.GenerateCode("BN", "Billing");
         }
 
         private void tsbtnDelete_Click(object sender, EventArgs e)
@@ -258,19 +258,6 @@ namespace ChMME
             designNameTextBox.Text =
             fabricLengthTextBox.Text =
             stitchQuantityTextBox.Text = string.Empty;
-        }
-
-        private string GenerateCode()
-        {
-            string id = string.Empty;
-            int ind = 1;
-
-            for (int i = 0; i < 2; i++)
-            {
-                id += (Guid.NewGuid().ToString().Split('-'))[ind++];
-            }
-
-            return id.ToUpper();
         }
         #endregion
 

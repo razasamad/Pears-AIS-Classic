@@ -1,5 +1,6 @@
 ﻿using System.Configuration;
 using System.Data.SqlClient;
+using System;
 
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 
@@ -13,6 +14,25 @@ namespace ChMME.BLL
             {
                 return new SqlDatabase(ConfigurationManager.AppSettings["SQLEXPRESS2008"].ToString());
             }
+        }
+
+        public static string GetLastID(string tableName)
+        {
+            return ChocosDb.ExecuteScalar(SPsName.Get_LastID, tableName).ToString();
+        }
+
+        public static string GenerateCode(string codePrefix, string tableName)
+        {
+            string code = BaseBusiness.GetLastID(tableName);
+
+            if (string.IsNullOrEmpty(code))
+            {
+                code = "0";
+            }
+
+            code = String.Format("{0}{1}", codePrefix, Convert.ToInt32(code) + 1);
+
+            return code.ToString();
         }
     }
 }

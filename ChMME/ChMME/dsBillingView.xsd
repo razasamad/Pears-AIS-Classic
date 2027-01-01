@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsBillingView" targetNamespace="http://tempuri.org/dsBillingView.xsd" xmlns:mstns="http://tempuri.org/dsBillingView.xsd" xmlns="http://tempuri.org/dsBillingView.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="chMMEConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="chMMEConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.ChMME.Properties.Settings.GlobalReference.Default.chMMEConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vwBillingTableAdapter" GeneratorDataComponentClassName="vwBillingTableAdapter" Name="vwBilling" UserDataComponentName="vwBillingTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="chMMEConnectionString (Settings)" DbObjectName="dbo.vwBilling" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT BillNumber, BillingDate, PartyName, FabricName, FabricLength, DesignNumber, DesignName, DesignColor, DesignDescription, StitchQuantity, CostPerStitch, CostPerYard, TotalRounds, TotalCost FROM dbo.vwBilling</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="BillNumber" DataSetColumn="BillNumber" />
+              <Mapping SourceColumn="BillingDate" DataSetColumn="BillingDate" />
+              <Mapping SourceColumn="PartyName" DataSetColumn="PartyName" />
+              <Mapping SourceColumn="FabricName" DataSetColumn="FabricName" />
+              <Mapping SourceColumn="FabricLength" DataSetColumn="FabricLength" />
+              <Mapping SourceColumn="DesignNumber" DataSetColumn="DesignNumber" />
+              <Mapping SourceColumn="DesignName" DataSetColumn="DesignName" />
+              <Mapping SourceColumn="DesignColor" DataSetColumn="DesignColor" />
+              <Mapping SourceColumn="DesignDescription" DataSetColumn="DesignDescription" />
+              <Mapping SourceColumn="StitchQuantity" DataSetColumn="StitchQuantity" />
+              <Mapping SourceColumn="CostPerStitch" DataSetColumn="CostPerStitch" />
+              <Mapping SourceColumn="CostPerYard" DataSetColumn="CostPerYard" />
+              <Mapping SourceColumn="TotalRounds" DataSetColumn="TotalRounds" />
+              <Mapping SourceColumn="TotalCost" DataSetColumn="TotalCost" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsBillingView" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="dsBillingView" msprop:Generator_UserDSName="dsBillingView">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vwBilling" msprop:Generator_TableClassName="vwBillingDataTable" msprop:Generator_TableVarName="tablevwBilling" msprop:Generator_TablePropName="vwBilling" msprop:Generator_RowDeletingName="vwBillingRowDeleting" msprop:Generator_UserTableName="vwBilling" msprop:Generator_RowChangingName="vwBillingRowChanging" msprop:Generator_RowEvHandlerName="vwBillingRowChangeEventHandler" msprop:Generator_RowDeletedName="vwBillingRowDeleted" msprop:Generator_RowEvArgName="vwBillingRowChangeEvent" msprop:Generator_RowChangedName="vwBillingRowChanged" msprop:Generator_RowClassName="vwBillingRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="BillNumber" msprop:Generator_ColumnVarNameInTable="columnBillNumber" msprop:Generator_ColumnPropNameInRow="BillNumber" msprop:Generator_ColumnPropNameInTable="BillNumberColumn" msprop:Generator_UserColumnName="BillNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="8" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BillingDate" msprop:Generator_ColumnVarNameInTable="columnBillingDate" msprop:Generator_ColumnPropNameInRow="BillingDate" msprop:Generator_ColumnPropNameInTable="BillingDateColumn" msprop:Generator_UserColumnName="BillingDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="PartyName" msprop:Generator_ColumnVarNameInTable="columnPartyName" msprop:Generator_ColumnPropNameInRow="PartyName" msprop:Generator_ColumnPropNameInTable="PartyNameColumn" msprop:Generator_UserColumnName="PartyName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FabricName" msprop:Generator_ColumnVarNameInTable="columnFabricName" msprop:Generator_ColumnPropNameInRow="FabricName" msprop:Generator_ColumnPropNameInTable="FabricNameColumn" msprop:Generator_UserColumnName="FabricName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FabricLength" msprop:Generator_ColumnVarNameInTable="columnFabricLength" msprop:Generator_ColumnPropNameInRow="FabricLength" msprop:Generator_ColumnPropNameInTable="FabricLengthColumn" msprop:Generator_UserColumnName="FabricLength" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DesignNumber" msprop:Generator_ColumnVarNameInTable="columnDesignNumber" msprop:Generator_ColumnPropNameInRow="DesignNumber" msprop:Generator_ColumnPropNameInTable="DesignNumberColumn" msprop:Generator_UserColumnName="DesignNumber" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DesignName" msprop:Generator_ColumnVarNameInTable="columnDesignName" msprop:Generator_ColumnPropNameInRow="DesignName" msprop:Generator_ColumnPropNameInTable="DesignNameColumn" msprop:Generator_UserColumnName="DesignName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DesignColor" msprop:Generator_ColumnVarNameInTable="columnDesignColor" msprop:Generator_ColumnPropNameInRow="DesignColor" msprop:Generator_ColumnPropNameInTable="DesignColorColumn" msprop:Generator_UserColumnName="DesignColor" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DesignDescription" msprop:Generator_ColumnVarNameInTable="columnDesignDescription" msprop:Generator_ColumnPropNameInRow="DesignDescription" msprop:Generator_ColumnPropNameInTable="DesignDescriptionColumn" msprop:Generator_UserColumnName="DesignDescription" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="StitchQuantity" msprop:Generator_ColumnVarNameInTable="columnStitchQuantity" msprop:Generator_ColumnPropNameInRow="StitchQuantity" msprop:Generator_ColumnPropNameInTable="StitchQuantityColumn" msprop:Generator_UserColumnName="StitchQuantity" type="xs:long" minOccurs="0" />
+              <xs:element name="CostPerStitch" msprop:Generator_ColumnVarNameInTable="columnCostPerStitch" msprop:Generator_ColumnPropNameInRow="CostPerStitch" msprop:Generator_ColumnPropNameInTable="CostPerStitchColumn" msprop:Generator_UserColumnName="CostPerStitch" type="xs:decimal" minOccurs="0" />
+              <xs:element name="CostPerYard" msprop:Generator_ColumnVarNameInTable="columnCostPerYard" msprop:Generator_ColumnPropNameInRow="CostPerYard" msprop:Generator_ColumnPropNameInTable="CostPerYardColumn" msprop:Generator_UserColumnName="CostPerYard" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TotalRounds" msprop:Generator_ColumnVarNameInTable="columnTotalRounds" msprop:Generator_ColumnPropNameInRow="TotalRounds" msprop:Generator_ColumnPropNameInTable="TotalRoundsColumn" msprop:Generator_UserColumnName="TotalRounds" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TotalCost" msprop:Generator_ColumnVarNameInTable="columnTotalCost" msprop:Generator_ColumnPropNameInRow="TotalCost" msprop:Generator_ColumnPropNameInTable="TotalCostColumn" msprop:Generator_UserColumnName="TotalCost" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

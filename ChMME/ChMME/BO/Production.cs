@@ -11,6 +11,13 @@ namespace ChMME.BO
             set { _PkProductionId = value; }
         }
 
+        private string _ProductionNumber;
+        public string ProductionNumber
+        {
+            get { return _ProductionNumber; }
+            set { _ProductionNumber = value; }
+        }
+
         private int _FkOperatorId;
         public int FkOperatorId
         {
@@ -44,6 +51,13 @@ namespace ChMME.BO
         {
             get { return _FkBillingId; }
             set { _FkBillingId = value; }
+        }
+
+        private double _CostPerCone;
+        public double CostPerCone
+        {
+            get { return _CostPerCone; }
+            set { _CostPerCone = value; }
         }
 
         private string _ColorCode;

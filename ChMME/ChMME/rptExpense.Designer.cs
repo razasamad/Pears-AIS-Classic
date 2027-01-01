@@ -37,8 +37,6 @@
             this.dtpkrToDate = new System.Windows.Forms.DateTimePicker();
             this.tslblBar = new System.Windows.Forms.ToolStrip();
             this.tslblReport = new System.Windows.Forms.ToolStripLabel();
-            this.tsbtnExpense = new System.Windows.Forms.ToolStripLabel();
-            this.tscboExpense = new System.Windows.Forms.ToolStripComboBox();
             this.toolStripLabel7 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripLabel10 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripLabel9 = new System.Windows.Forms.ToolStripLabel();
@@ -46,7 +44,9 @@
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
             this.tsbtnPrint = new System.Windows.Forms.ToolStripButton();
             this.rptvExpense = new Microsoft.Reporting.WinForms.ReportViewer();
+            this.ExpenseBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tslblBar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ExpenseBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // rptvBilling
@@ -69,18 +69,20 @@
             // 
             // dtpkrFromDate
             // 
+            this.dtpkrFromDate.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.dtpkrFromDate.CustomFormat = "MMM, yyyy";
             this.dtpkrFromDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpkrFromDate.Location = new System.Drawing.Point(285, 12);
+            this.dtpkrFromDate.Location = new System.Drawing.Point(82, 12);
             this.dtpkrFromDate.Name = "dtpkrFromDate";
             this.dtpkrFromDate.Size = new System.Drawing.Size(105, 20);
             this.dtpkrFromDate.TabIndex = 49;
             // 
             // dtpkrToDate
             // 
+            this.dtpkrToDate.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.dtpkrToDate.CustomFormat = "MMM, yyyy";
             this.dtpkrToDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpkrToDate.Location = new System.Drawing.Point(470, 12);
+            this.dtpkrToDate.Location = new System.Drawing.Point(267, 12);
             this.dtpkrToDate.Name = "dtpkrToDate";
             this.dtpkrToDate.Size = new System.Drawing.Size(105, 20);
             this.dtpkrToDate.TabIndex = 48;
@@ -93,8 +95,6 @@
             this.tslblBar.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.tslblBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tslblReport,
-            this.tsbtnExpense,
-            this.tscboExpense,
             this.toolStripLabel7,
             this.toolStripLabel10,
             this.toolStripLabel9,
@@ -114,23 +114,8 @@
             this.tslblReport.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.tslblReport.Name = "tslblReport";
             this.tslblReport.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
-            this.tslblReport.Size = new System.Drawing.Size(205, 41);
-            this.tslblReport.Text = "Production Report";
-            // 
-            // tsbtnExpense
-            // 
-            this.tsbtnExpense.Name = "tsbtnExpense";
-            this.tsbtnExpense.Size = new System.Drawing.Size(55, 41);
-            this.tsbtnExpense.Text = "Expense :";
-            // 
-            // tscboExpense
-            // 
-            this.tscboExpense.BackColor = System.Drawing.Color.Lavender;
-            this.tscboExpense.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.tscboExpense.DropDownWidth = 150;
-            this.tscboExpense.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.tscboExpense.Name = "tscboExpense";
-            this.tscboExpense.Size = new System.Drawing.Size(150, 44);
+            this.tslblReport.Size = new System.Drawing.Size(180, 41);
+            this.tslblReport.Text = "Expense Report";
             // 
             // toolStripLabel7
             // 
@@ -153,8 +138,8 @@
             // toolStripLabel8
             // 
             this.toolStripLabel8.Name = "toolStripLabel8";
-            this.toolStripLabel8.Size = new System.Drawing.Size(106, 41);
-            this.toolStripLabel8.Text = "                                 ";
+            this.toolStripLabel8.Size = new System.Drawing.Size(118, 41);
+            this.toolStripLabel8.Text = "                                     ";
             // 
             // tsbtnSearch
             // 
@@ -182,6 +167,7 @@
             // 
             this.rptvExpense.Dock = System.Windows.Forms.DockStyle.Fill;
             reportDataSource2.Name = "dsExpense";
+            reportDataSource2.Value = this.ExpenseBindingSource;
             this.rptvExpense.LocalReport.DataSources.Add(reportDataSource2);
             this.rptvExpense.LocalReport.ReportEmbeddedResource = "ChMME.rptExpense.rdlc";
             this.rptvExpense.Location = new System.Drawing.Point(0, 44);
@@ -194,6 +180,10 @@
             this.rptvExpense.ShowStopButton = false;
             this.rptvExpense.Size = new System.Drawing.Size(961, 518);
             this.rptvExpense.TabIndex = 53;
+            // 
+            // ExpenseBindingSource
+            // 
+            this.ExpenseBindingSource.DataSource = typeof(ChMME.BO.Expense);
             // 
             // rptExpense
             // 
@@ -213,6 +203,7 @@
             this.Load += new System.EventHandler(this.rptExpense_Load);
             this.tslblBar.ResumeLayout(false);
             this.tslblBar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ExpenseBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -225,8 +216,6 @@
         private System.Windows.Forms.DateTimePicker dtpkrToDate;
         private System.Windows.Forms.ToolStrip tslblBar;
         private System.Windows.Forms.ToolStripLabel tslblReport;
-        private System.Windows.Forms.ToolStripLabel tsbtnExpense;
-        private System.Windows.Forms.ToolStripComboBox tscboExpense;
         private System.Windows.Forms.ToolStripLabel toolStripLabel7;
         private System.Windows.Forms.ToolStripLabel toolStripLabel10;
         private System.Windows.Forms.ToolStripButton tsbtnSearch;
@@ -234,5 +223,6 @@
         private System.Windows.Forms.ToolStripButton tsbtnPrint;
         private System.Windows.Forms.ToolStripLabel toolStripLabel8;
         private Microsoft.Reporting.WinForms.ReportViewer rptvExpense;
+        private System.Windows.Forms.BindingSource ExpenseBindingSource;
     }
 }

@@ -1,0 +1,60 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Data;
+using System.Windows.Forms;
+using ChMME.BLL;
+using ChMME.BO;
+
+namespace ChMME
+{
+    public partial class rptSalary : Form
+    {
+        public rptSalary()
+        {
+            InitializeComponent();
+        }
+
+        private void tsbtnPrint_Click(object sender, EventArgs e)
+        {
+            HelperFunction.AdjustPrint(rptvExpense);
+            rptvExpense.PrintDialog();
+        }
+
+        private void rptSalary_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            MdiInformer.CloseWindow(MdiInformer.Windows.ExpenseReport);
+        }
+
+        private void rptSalary_Load(object sender, EventArgs e)
+        {
+            WindowState = FormWindowState.Maximized;
+            //dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
+            dtpkrToDate.Text = dtpkrFromDate.Text = DateTime.Now.ToString();
+        }
+
+        private List<Expense> ReportSource(bool GetEmployeeSalaryOnly = false)
+        {
+            List<Expense> list = null;
+            DateTime fromDate = dtpkrFromDate.Value.AddDays(-dtpkrFromDate.Value.Day + 1);
+
+            DateTime tmpMonth = dtpkrToDate.Value.AddMonths(1);
+            tmpMonth = tmpMonth.AddDays(-tmpMonth.Day);
+
+            DateTime toDate = tmpMonth;
+
+            // get selected employee salary record
+            list = ExpenseBusiness.GetEmployeeSalaryPrint(fromDate, toDate);
+
+            return list;
+        }
+
+        private void tsbtnSearch_Click(object sender, EventArgs e)
+        {
+            // get employee
+            ExpenseBindingSource.DataSource = ReportSource(true);
+
+            rptvExpense.RefreshReport();
+        }
+    }
+}
