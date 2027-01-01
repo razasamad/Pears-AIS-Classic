@@ -10,21 +10,14 @@ namespace ChMME.BLL
         {
             int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_Order,
                 o.PkOrderID,
-                o.OrderNumber,
-                o.FabricColorQty,
-                o.DesignDescription,
-                o.StitchQuantity,
-                o.FabricLength,
                 o.CostPerMStitches,
-                o.CostPerYard,
-                o.CostPerRound,
-                o.OrderCost,
-                o.OrderDate,
-                o.TotalRounds,
                 o.PartyName,
                 o.FabricName,
                 o.DesignName,
-                o.DesignNumber);
+                o.DesignNumber,
+                Order.GetXmlOrder(
+                    o.OrderNumber, o.FabricColorQty, o.FabricLength, o.CostPerYard, o.CostPerRound, o.OrderCost, o.OrderDate, o.TotalRounds,
+                    o.DesignList["front"], o.DesignList["back"], o.DesignList["daman"], o.DesignList["gala"], o.DesignList["dopatta"]));
 
             return affectedRows > 0;
         }
@@ -36,12 +29,17 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static DataTable GetOrder(string orderNumber = "", string partyName = "")
+        public static DataTable GetOrder(string orderNumber = "", string partyName = "", int PartyDesignID = 0)
         {
             DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_Order, orderNumber.Trim(), partyName.Trim()).Tables[0];
+                ChocosDb.ExecuteDataSet(SPsName.Get_Order, orderNumber.Trim(), partyName.Trim(), PartyDesignID).Tables[0];
 
             return table;
+        }
+
+        public static IDataReader GetOrderInvoice(int OrderID)
+        {
+            return ChocosDb.ExecuteReader(CommandType.Text, string.Format(SQLQuries.Get_OrderInvoice, OrderID));
         }
 
         public static DataTable GetOrderPrint(DateTime fromDate, DateTime toDate, string orderNumber = "", string partyName = "")

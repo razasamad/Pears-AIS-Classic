@@ -66,6 +66,7 @@ namespace ChMME
         /// ReceivePayment
         /// </summary>
         public const string Get_ReceivePayment = "usp_Get_ReceivePayment";
+        public const string Get_ReceivePaymentLines = "usp_Get_ReceivePaymentLines";        
         public const string Save_ReceivePayment = "usp_Save_ReceivePayment";
         public const string Del_ReceivePayment = "usp_Del_ReceivePayment";
 
@@ -91,11 +92,16 @@ namespace ChMME
         /// </summary>
         public const string Get_InvoiceBalanceSheet = "usp_Get_InvoiceBalanceSheet";
         public const string Get_SalaryBalanceSheet = "usp_Get_SalaryBalanceSheet";
-        public const string Get_ReceivingBalanceSheet = "usp_Get_ReceivingBalanceSheet";
+        public const string Get_ReceivingBalanceSheet = "usp_Get_ReceivingBalanceSheet";        
 
         /// <summary>
         /// Generic
         /// </summary>
         public const string Get_LastID = "usp_Get_LastID";
+
+        /// <summary>
+        /// Control Generic
+        /// </summary>
+        public const string Get_PartyDesign = "usp_Get_PartyDesign";
     }
 }

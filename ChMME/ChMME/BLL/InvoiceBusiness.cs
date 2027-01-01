@@ -6,15 +6,9 @@ namespace ChMME.BLL
 {
     abstract class InvoiceBusiness : BaseBusiness
     {
-        public static bool SaveInvoice(Invoice i)
+        public static bool SaveInvoice(string invoiceXML)
         {
-            int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_Invoice,
-                i.FkOrderID,
-                i.InvoiceNumber,
-                i.InvoiceDate,
-                i.DeliveryInFabricLength,
-                i.DeliveredSuits,
-                i.InvoiceAmount);
+            int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Save_Invoice, invoiceXML);
 
             return affectedRows > 0;
         }

@@ -32,15 +32,25 @@ namespace ChMME.BLL
             return ChocosDb.ExecuteDataSet(SPsName.Get_ReceivePayment, invoiceNumber, fromDate, toDate).Tables[0];
         }
 
+        public static DataTable GetReceivePaymentLines(int partyID)
+        {
+            return ChocosDb.ExecuteDataSet(SPsName.Get_ReceivePaymentLines, partyID).Tables[0];
+        }
+
+        public static DataTable GetParty(string partyName)
+        {
+            return ChocosDb.ExecuteDataSet(CommandType.Text, string.Format(SQLQuries.Get_Party, partyName)).Tables[0];
+        }
+
         public static DataTable GetReceivePaymentBalanceSheet(string invoiceNumber = "")
         {
             return ChocosDb.ExecuteDataSet(SPsName.Get_ReceivingBalanceSheet, invoiceNumber).Tables[0];
         }
 
-        public static bool SaveReceivePayment(DateTime receivingDate, int forInvoice, double receiveAmount)
+        public static bool SaveReceivePayment(string xmlPayment, string xmlPaymentLines)
         {
             int result = -1;
-            result = ChocosDb.ExecuteNonQuery(SPsName.Save_ReceivePayment, forInvoice, receiveAmount, receivingDate);
+            result = ChocosDb.ExecuteNonQuery(SPsName.Save_ReceivePayment, xmlPayment, xmlPaymentLines);
 
             return result > 0;
         }

@@ -5,6 +5,8 @@ using System.Transactions;
 using System.Windows.Forms;
 using ChMME.BLL;
 using ChMME.BO;
+using ChMME.UserControls;
+using ChMME.UserControls.ControlBO;
 
 namespace ChMME
 {
@@ -15,6 +17,7 @@ namespace ChMME
         double cpy;
         double totalCost;
         int totalRounds;
+        int totalStitch;
         int designCount;
         #endregion
 
@@ -72,8 +75,11 @@ namespace ChMME
             {
                 TrimAllTextboxes();
                 Order order = new Order();
+                ucDesignDescription designControl = (ucDesignDescription)pnlDesignDesc.Controls.Find("ucDesignDescription", false)[0];
 
-                order.DesignDescription = HelperFunction.SetDesignDescription(out designCount, frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+                order.DesignList = designControl.DesignListObj.SetDesignList(designControl.GridDesignList);
+
+                totalStitch = order.DesignList.GetTotalStitch(out designCount);
 
                 SetOrder();
 
@@ -83,7 +89,6 @@ namespace ChMME
                 order.FabricLength = Convert.ToDecimal(fabricLengthTextBox.Text);
                 order.OrderDate = Convert.ToDateTime(orderDateDateTimePicker.Value);
                 order.OrderNumber = Convert.ToString(orderNumberTextBox.Text);
-                order.StitchQuantity = Convert.ToInt32(stitchQuantityTextBox.Text);
 
                 order.FabricName = Convert.ToString(fabricNameTextBox.Text);
                 order.DesignNumber = Convert.ToString(designNumberTextBox.Text);
@@ -108,6 +113,7 @@ namespace ChMME
                 costPerYardTextBox.Text = cpy.ToString();
                 orderCostTextBox.Text = totalCost.ToString();
                 totalRoundsTextBox.Text = totalRounds.ToString();
+                stitchQuantityTextBox.Text = totalStitch.ToString();
 
                 SetButtonsEnable(add: true, search: true);
             }
@@ -120,7 +126,6 @@ namespace ChMME
         private void tsbtnSearch_Click(object sender, EventArgs e)
         {
             orderBindingSource.EndEdit();
-            //orderBindingSource.ResumeBinding();
 
             ClearFields();
             SetButtonsEnable(search: true, add: true, save: true, remove: true);
@@ -150,6 +155,11 @@ namespace ChMME
         {
             ClearFields(true);
             AutoCompleteBindings();
+
+            pnlDesignDesc.Controls.Add(new ucDesignDescription(true));
+            pnlDesignDesc.Controls[0].Dock = DockStyle.Fill;
+            pnlDesignDesc.Show();
+
             SetFieldsEnable();
             SetButtonsEnable(add: true, search: true);
             WindowState = FormWindowState.Maximized;
@@ -166,9 +176,8 @@ namespace ChMME
             {
                 orderBindingSource.Position = grdSearch.SelectedRows[0].Index;
 
-                // set design description boxes
-                //HelperFunction.GetDesignDescription((orderBindingSource.Current as DataRowView).Row["DesignDescription"].ToString(),
-                //    frontCheckBox, backCheckBox, galaCheckBox, damanCheckBox, dopattaCheckBox);
+                ucDesignDescription designControl = (ucDesignDescription)pnlDesignDesc.Controls.Find("ucDesignDescription", false)[0];
+                designControl.Refresh((DataRowView)orderBindingSource.Current);
 
                 SetFieldsEnable(false, true, true, true, true, true, true, true, true, true, true);
                 SetButtonsEnable(true, true, false, true);
@@ -180,9 +189,8 @@ namespace ChMME
         private void SetOrder()
         {
             // cost per yard
-            int qty = int.Parse(stitchQuantityTextBox.Text);
             double rate = double.Parse(costPerMStitchesTextBox.Text);
-            cpy = Convert.ToDouble((qty / 1000) * rate) * 2.77;
+            cpy = Convert.ToDouble((totalStitch / 1000) * rate) * 2.77;
 
             // cost per round (1 round = 7.5 yards)                
             cpr = cpy * 7.5;
@@ -304,14 +312,14 @@ namespace ChMME
             totalRoundsTextBox.Text =
             orderCostTextBox.Text =
             string.Empty;
-
+            /*
             // unchecked
             frontCheckBox.Checked =
             backCheckBox.Checked =
             damanCheckBox.Checked =
             galaCheckBox.Checked =
             dopattaCheckBox.Checked =
-            false;
+            false;*/
         }
         #endregion
     }

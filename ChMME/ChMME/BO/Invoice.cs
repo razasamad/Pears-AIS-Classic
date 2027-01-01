@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Xml.Linq;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,15 +11,8 @@ namespace ChMME.BO
         int _PkInvoiceID;
         public int PkInvoiceID
         {
-            get { return _PkInvoiceID; }
-            set { _PkInvoiceID = value; }
-        }
-
-        int _FkOrderID;
-        public int FkOrderID
-        {
-            get { return _FkOrderID; }
-            set { _FkOrderID = value; }
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
         }
 
         string _InvoiceNumber;
@@ -35,32 +29,120 @@ namespace ChMME.BO
             set { _InvoiceDate = value; }
         }
 
-        decimal _DeliveryInFabricLength;
-        public decimal DeliveryInFabricLength
-        {
-            get { return _DeliveryInFabricLength; }
-            set { _DeliveryInFabricLength = value; }
-        }
-
-        decimal _InvoiceBalance;
-        public decimal InvoiceBalance
-        {
-            get { return _InvoiceBalance; }
-            set { _InvoiceBalance = value; }
-        }
-
-        int _DeliveredSuits;
-        public int DeliveredSuits
-        {
-            get { return _DeliveredSuits; }
-            set { _DeliveredSuits = value; }
-        }
-
         double _InvoiceAmount;
         public double InvoiceAmount
         {
             get { return _InvoiceAmount; }
             set { _InvoiceAmount = value; }
+        }
+        
+        int _FkPartyDesignID;
+        public int FkPartyDesignID
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _BackDeliveredYards;
+        public int BackDeliveredYards
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _DamanDeliveredYards;
+        public int DamanDeliveredYards
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _GalaDeliveredYards;
+        public int GalaDeliveredYards
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _DopattaDeliveredYards;
+        public int DopattaDeliveredYards
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _FrontDeliveredYards;
+        public int FrontDeliveredYards
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _BackDeliveryCost;
+        public int BackDeliveryCost
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _DamanDeliveredCost;
+        public int DamanDeliveredCost
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _GalaDeliveredCost;
+        public int GalaDeliveredCost
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _DopattaDeliveredCost;
+        public int DopattaDeliveredCost
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+        
+        int _FrontDeliveredCost;
+        public int FrontDeliveredCost
+        {
+            get { return _FrontDeliveredCost; }
+            set { _FrontDeliveredCost = value; }
+        }
+
+        /* xml */
+        /// <summary>
+        /// Return an Invoice XML, but params must be passed in similar order
+        /// </summary>
+        /// <param name="paramList">InvoiceNumber, InvoiceDate, InvoiceAmount, FkPartyDesignID, BackDeliveredYards, BackDeliveryCost, DamanDeliveredCost, DamanDeliveredYards, 
+        /// DopattaDeliveredCost, DopattaDeliveredYards, FrontDeliveredCost, FrontDeliveredYards, GalaDeliveredCost, GalaDeliveredYards</param>
+        /// <returns>XML String</returns>
+        public static string GetXmlInvoice(params object[] paramList)
+        {
+            XElement invoice = new XElement("Invoice",
+                                new XAttribute("InvoiceNumber", paramList[0]),
+                                new XAttribute("InvoiceDate", paramList[1]),
+                                new XAttribute("InvoiceAmount", paramList[2]),
+                                new XAttribute("FkPartyDesignID", paramList[3]),
+
+                                new XAttribute("BackDeliveredYards", paramList[4]),
+                                new XAttribute("BackDeliveredCost", paramList[5]),
+                                new XAttribute("DamanDeliveredCost", paramList[6]),
+                                new XAttribute("DamanDeliveredYards", paramList[7]),
+
+                                new XAttribute("DopattaDeliveredCost", paramList[8]),
+                                new XAttribute("DopattaDeliveredYards", paramList[9]),
+                                new XAttribute("FrontDeliveredCost", paramList[10]),
+                                new XAttribute("FrontDeliveredYards", paramList[11]),
+
+                                new XAttribute("GalaDeliveredCost", paramList[12]),
+                                new XAttribute("GalaDeliveredYards", paramList[13]),
+                                new XAttribute("FkOrderID", paramList[14]));
+
+            return invoice.ToString(SaveOptions.DisableFormatting);
         }
     }
 }

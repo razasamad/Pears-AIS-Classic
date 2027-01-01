@@ -106,6 +106,7 @@
   <ItemGroup>
     <Compile Include="BLL\BaseBusiness.cs" />
     <Compile Include="BLL\BusinessGenerics.cs" />
+    <Compile Include="BLL\BusinessControls.cs" />
     <Compile Include="BLL\SalaryPaymentPolicyBusiness.cs" />
     <Compile Include="BLL\InvoiceBusiness.cs" />
     <Compile Include="BLL\ReceivePaymentBusiness.cs" />
@@ -151,6 +152,9 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>dsProductionReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Form.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmCostCalculation.cs">
       <SubType>Form</SubType>
@@ -307,6 +311,24 @@
       <DependentUpon>rptReceivingBalance.cs</DependentUpon>
     </Compile>
     <Compile Include="SPsName.cs" />
+    <Compile Include="SQLQuries.cs" />
+    <Compile Include="UserControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\ControlBO\DesignItem.cs" />
+    <Compile Include="UserControls\ControlBO\DesignList.cs" />
+    <Compile Include="UserControls\ucDesignDescription.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\ucDesignDescription.Designer.cs">
+      <DependentUpon>ucDesignDescription.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucSelectionGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\ucSelectionGrid.Designer.cs">
+      <DependentUpon>ucSelectionGrid.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="rptCostCal.resx">
       <DependentUpon>rptCostCal.cs</DependentUpon>
     </EmbeddedResource>
@@ -407,6 +429,12 @@
     <EmbeddedResource Include="rptReceivingBalance.resx">
       <DependentUpon>rptReceivingBalance.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\ucDesignDescription.resx">
+      <DependentUpon>ucDesignDescription.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\ucSelectionGrid.resx">
+      <DependentUpon>ucSelectionGrid.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="app.config" />
     <None Include="dsInvoiceReport.xsc">
       <DependentUpon>dsInvoiceReport.xsd</DependentUpon>
@@ -455,6 +483,7 @@
     <None Include="Properties\DataSources\ChMME.BO.ReceivingBalanceSheetPrint.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.SalaryPayment.datasource" />
     <None Include="Properties\DataSources\ChMME.BO.SalaryPolicy.datasource" />
+    <None Include="Properties\DataSources\ChMME.UserControl.ControlBO.Design.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -534,7 +563,11 @@
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Forms\Report\" />
+    <Folder Include="Forms\Screen\" />
+    <Folder Include="Reports\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

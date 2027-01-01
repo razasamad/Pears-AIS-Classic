@@ -147,5 +147,16 @@ namespace ChMME
         {
             return Convert.ToDouble(String.Format("{0:0.00}", number));
         }
+
+        public static double GetUpto2Decimals(string number)
+        {
+            double ret = Convert.ToDouble(number);
+            return Convert.ToDouble(String.Format("{0:0.00}", ret));
+        }
+
+        public static double GetCostPerYard(int totalStitch, double rate)
+        {
+            return Convert.ToDouble((totalStitch / 1000) * rate) * 2.77;
+        }
     }
 }

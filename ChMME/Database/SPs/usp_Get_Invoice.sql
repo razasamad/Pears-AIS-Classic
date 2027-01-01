@@ -48,33 +48,39 @@ BEGIN
 	If @riInvoiceNumber = ''
 	Begin
 	
-		Select	I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],I.[PkInvoiceID],I.[DeliveredSuits],I.[DeliveryInFabricLength],I.[InvoiceDate],
-				I.[FkOrderID],
-				Cast(I.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount,
-				Cast(I.[InvoiceBalance] as decimal(12,2)) as InvoiceBalance
-		From	[Invoice] I
-		Inner Join	[Order] O	On O.[PkOrderID] = I.[FkOrderID]
-		Inner Join	[Party] P	On P.[PkPartyID] = O.[FkPartyID]
-		Where	(@dtFromDate = '' Or Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
-		And		(@dtToDate = '' Or Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) <= @dtToDate)
-		Order By I.[InvoiceDate] Desc
+		Select	Inv.[PkInvoiceID],
+				Inv.[InvoiceNumber],Inv.[InvoiceDate],Inv.[FkPartyDesignID],
+				Pty.[PartyName],
+				Inv.[BackDeliveredYards],Inv.[BackDeliveryCost],Inv.[DamanDeliveredCost],Inv.[DamanDeliveredYards],
+				Inv.[DopattaDeliveredCost],Inv.[DopattaDeliveredYards],Inv.[FrontDeliveredCost],Inv.[FrontDeliveredYards],
+				Inv.[GalaDeliveredCost],Inv.[GalaDeliveredYards],
+				Cast(Inv.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
+		From	[Invoice] Inv
+		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesign] = Inv.[FkPartyDesignID]
+		Inner Join	[Party] Pty	On Pty.[PkPartyID] = PD.[FkPartyID]
+		Where	(@dtFromDate = '' Or Convert(datetime, cast(Inv.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
+		And		(@dtToDate = '' Or Convert(datetime, cast(Inv.[InvoiceDate] as CHAR(11))) <= @dtToDate)
+		Order By Inv.[InvoiceDate] Desc
 		
 	End
 	-- get this invoice only
 	Else
-	Begin
+	Begin						
 	
-		Select	I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],I.[PkInvoiceID],I.[DeliveredSuits],I.[DeliveryInFabricLength],I.[InvoiceDate],
-				I.[FkOrderID],
-				Cast(I.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount,
-				Cast(I.[InvoiceBalance] as decimal(12,2)) as InvoiceBalance
-		From	[Invoice] I
-		Inner Join	[Order] O	On O.[PkOrderID] = I.[FkOrderID]
-		Inner Join	[Party] P	On P.[PkPartyID] = O.[FkPartyID]
-		Where	(@dtFromDate = '' Or Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
-		And		(@dtToDate = '' Or Convert(datetime, cast(I.[InvoiceDate] as CHAR(11))) <= @dtToDate)
-		And		I.[InvoiceNumber] like @riInvoiceNumber + '%'
-		Order By I.[InvoiceDate] Desc
+		Select	Inv.[PkInvoiceID],
+				Inv.[InvoiceNumber],Inv.[InvoiceDate],Inv.[FkPartyDesignID],
+				Pty.[PartyName],
+				Inv.[BackDeliveredYards],Inv.[BackDeliveryCost],Inv.[DamanDeliveredCost],Inv.[DamanDeliveredYards],
+				Inv.[DopattaDeliveredCost],Inv.[DopattaDeliveredYards],Inv.[FrontDeliveredCost],Inv.[FrontDeliveredYards],
+				Inv.[GalaDeliveredCost],Inv.[GalaDeliveredYards],
+				Cast(Inv.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
+		From	[Invoice] Inv
+		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesign] = Inv.[FkPartyDesignID]
+		Inner Join	[Party] Pty	On Pty.[PkPartyID] = PD.[FkPartyID]
+		Where	(@dtFromDate = '' Or Convert(datetime, cast(Inv.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
+		And		(@dtToDate = '' Or Convert(datetime, cast(Inv.[InvoiceDate] as CHAR(11))) <= @dtToDate)
+		And		Inv.[InvoiceNumber] like @riInvoiceNumber + '%'
+		Order By Inv.[InvoiceDate] Desc
 		
 	End
 

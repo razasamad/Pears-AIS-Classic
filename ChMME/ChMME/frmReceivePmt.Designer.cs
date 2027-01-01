@@ -29,23 +29,30 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.Label fkInvoiceIDLabel;
+            System.Windows.Forms.Label bankNameLabel;
+            System.Windows.Forms.Label checkNumberLabel;
+            System.Windows.Forms.Label modeOfPaymentLabel;
             System.Windows.Forms.Label receivedAmountLabel;
             System.Windows.Forms.Label receivingDateLabel;
-            System.Windows.Forms.Label invoiceAmountLabel;
+            System.Windows.Forms.Label receivingNumberLabel;
+            System.Windows.Forms.Label lblPartyName;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmReceivePmt));
             this.gbSearchResult = new System.Windows.Forms.GroupBox();
             this.grdSearch = new System.Windows.Forms.DataGridView();
-            this.invoiceNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.receivingDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.receivedAmountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.receivingBalanceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.receivePaymentBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel1 = new System.Windows.Forms.Panel();
-            this.invoiceComboBox = new System.Windows.Forms.ComboBox();
-            this.invoiceBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.receivingDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
+            this.pnlInvoiceLines = new System.Windows.Forms.Panel();
+            this.partyNameTextbox = new System.Windows.Forms.TextBox();
+            this.btnGetInvoice = new System.Windows.Forms.Button();
+            this.btnPaid = new System.Windows.Forms.Button();
+            this.btnGet = new System.Windows.Forms.Button();
+            this.bankNameTextBox = new System.Windows.Forms.TextBox();
+            this.receivePaymentBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.checkNumberTextBox = new System.Windows.Forms.TextBox();
+            this.modeOfPaymentComboBox = new System.Windows.Forms.ComboBox();
             this.receivedAmountTextBox = new System.Windows.Forms.TextBox();
+            this.receivingDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
+            this.receivingNumberTextBox = new System.Windows.Forms.TextBox();
+            this.pnlPartyNames = new System.Windows.Forms.Panel();
             this.tsStandardBar = new System.Windows.Forms.ToolStrip();
             this.tsbtnAdd = new System.Windows.Forms.ToolStripButton();
             this.tsbtnDelete = new System.Windows.Forms.ToolStripButton();
@@ -54,48 +61,96 @@
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
             this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
             this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
-            this.invoiceAmountTextBox = new System.Windows.Forms.TextBox();
-            fkInvoiceIDLabel = new System.Windows.Forms.Label();
+            bankNameLabel = new System.Windows.Forms.Label();
+            checkNumberLabel = new System.Windows.Forms.Label();
+            modeOfPaymentLabel = new System.Windows.Forms.Label();
             receivedAmountLabel = new System.Windows.Forms.Label();
             receivingDateLabel = new System.Windows.Forms.Label();
-            invoiceAmountLabel = new System.Windows.Forms.Label();
+            receivingNumberLabel = new System.Windows.Forms.Label();
+            lblPartyName = new System.Windows.Forms.Label();
             this.gbSearchResult.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.receivePaymentBindingSource)).BeginInit();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.invoiceBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.receivePaymentBindingSource)).BeginInit();
             this.tsStandardBar.SuspendLayout();
             this.SuspendLayout();
             // 
-            // fkInvoiceIDLabel
+            // bankNameLabel
             // 
-            fkInvoiceIDLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            fkInvoiceIDLabel.Location = new System.Drawing.Point(335, 13);
-            fkInvoiceIDLabel.Name = "fkInvoiceIDLabel";
-            fkInvoiceIDLabel.Size = new System.Drawing.Size(130, 22);
-            fkInvoiceIDLabel.TabIndex = 12;
-            fkInvoiceIDLabel.Text = "Invoice Number:";
-            fkInvoiceIDLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            bankNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            bankNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            bankNameLabel.Location = new System.Drawing.Point(490, 359);
+            bankNameLabel.Name = "bankNameLabel";
+            bankNameLabel.Size = new System.Drawing.Size(106, 22);
+            bankNameLabel.TabIndex = 14;
+            bankNameLabel.Text = "Bank Name:";
+            bankNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // checkNumberLabel
+            // 
+            checkNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            checkNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            checkNumberLabel.Location = new System.Drawing.Point(490, 319);
+            checkNumberLabel.Name = "checkNumberLabel";
+            checkNumberLabel.Size = new System.Drawing.Size(106, 22);
+            checkNumberLabel.TabIndex = 16;
+            checkNumberLabel.Text = "Check Number:";
+            checkNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // modeOfPaymentLabel
+            // 
+            modeOfPaymentLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            modeOfPaymentLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            modeOfPaymentLabel.Location = new System.Drawing.Point(137, 319);
+            modeOfPaymentLabel.Name = "modeOfPaymentLabel";
+            modeOfPaymentLabel.Size = new System.Drawing.Size(160, 22);
+            modeOfPaymentLabel.TabIndex = 20;
+            modeOfPaymentLabel.Text = "Mode Of Payment:";
+            modeOfPaymentLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // receivedAmountLabel
             // 
+            receivedAmountLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
             receivedAmountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            receivedAmountLabel.Location = new System.Drawing.Point(335, 91);
+            receivedAmountLabel.Location = new System.Drawing.Point(137, 359);
             receivedAmountLabel.Name = "receivedAmountLabel";
-            receivedAmountLabel.Size = new System.Drawing.Size(130, 22);
-            receivedAmountLabel.TabIndex = 13;
+            receivedAmountLabel.Size = new System.Drawing.Size(160, 22);
+            receivedAmountLabel.TabIndex = 24;
             receivedAmountLabel.Text = "Received Amount:";
             receivedAmountLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // receivingDateLabel
             // 
-            receivingDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            receivingDateLabel.Location = new System.Drawing.Point(335, 53);
+            receivingDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            receivingDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            receivingDateLabel.Location = new System.Drawing.Point(137, 61);
             receivingDateLabel.Name = "receivingDateLabel";
-            receivingDateLabel.Size = new System.Drawing.Size(130, 22);
-            receivingDateLabel.TabIndex = 15;
+            receivingDateLabel.Size = new System.Drawing.Size(160, 22);
+            receivingDateLabel.TabIndex = 26;
             receivingDateLabel.Text = "Receiving Date:";
             receivingDateLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // receivingNumberLabel
+            // 
+            receivingNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            receivingNumberLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            receivingNumberLabel.Location = new System.Drawing.Point(137, 23);
+            receivingNumberLabel.Name = "receivingNumberLabel";
+            receivingNumberLabel.Size = new System.Drawing.Size(160, 22);
+            receivingNumberLabel.TabIndex = 28;
+            receivingNumberLabel.Text = "Receiving Number:";
+            receivingNumberLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // lblPartyName
+            // 
+            lblPartyName.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            lblPartyName.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            lblPartyName.Location = new System.Drawing.Point(167, 99);
+            lblPartyName.Name = "lblPartyName";
+            lblPartyName.Size = new System.Drawing.Size(130, 22);
+            lblPartyName.TabIndex = 162;
+            lblPartyName.Text = "Party Name :";
+            lblPartyName.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // gbSearchResult
             // 
@@ -103,11 +158,11 @@
             this.gbSearchResult.Controls.Add(this.grdSearch);
             this.gbSearchResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gbSearchResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.gbSearchResult.Location = new System.Drawing.Point(0, 208);
+            this.gbSearchResult.Location = new System.Drawing.Point(0, 434);
             this.gbSearchResult.Margin = new System.Windows.Forms.Padding(12);
             this.gbSearchResult.Name = "gbSearchResult";
             this.gbSearchResult.Padding = new System.Windows.Forms.Padding(12);
-            this.gbSearchResult.Size = new System.Drawing.Size(1008, 494);
+            this.gbSearchResult.Size = new System.Drawing.Size(1008, 268);
             this.gbSearchResult.TabIndex = 44;
             this.gbSearchResult.TabStop = false;
             this.gbSearchResult.Text = "Search Result";
@@ -117,105 +172,180 @@
             // 
             this.grdSearch.AllowUserToAddRows = false;
             this.grdSearch.AllowUserToDeleteRows = false;
-            this.grdSearch.AutoGenerateColumns = false;
             this.grdSearch.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.grdSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.grdSearch.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.invoiceNumberDataGridViewTextBoxColumn,
-            this.receivingDateDataGridViewTextBoxColumn,
-            this.receivedAmountDataGridViewTextBoxColumn,
-            this.receivingBalanceDataGridViewTextBoxColumn});
-            this.grdSearch.DataSource = this.receivePaymentBindingSource;
             this.grdSearch.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grdSearch.Location = new System.Drawing.Point(12, 27);
             this.grdSearch.MultiSelect = false;
             this.grdSearch.Name = "grdSearch";
             this.grdSearch.ReadOnly = true;
             this.grdSearch.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.grdSearch.Size = new System.Drawing.Size(984, 455);
+            this.grdSearch.Size = new System.Drawing.Size(984, 229);
             this.grdSearch.TabIndex = 0;
             // 
-            // invoiceNumberDataGridViewTextBoxColumn
+            // panel1
             // 
-            this.invoiceNumberDataGridViewTextBoxColumn.DataPropertyName = "InvoiceNumber";
-            this.invoiceNumberDataGridViewTextBoxColumn.HeaderText = "InvoiceNumber";
-            this.invoiceNumberDataGridViewTextBoxColumn.Name = "invoiceNumberDataGridViewTextBoxColumn";
-            this.invoiceNumberDataGridViewTextBoxColumn.ReadOnly = true;
+            this.panel1.Controls.Add(this.pnlInvoiceLines);
+            this.panel1.Controls.Add(lblPartyName);
+            this.panel1.Controls.Add(this.partyNameTextbox);
+            this.panel1.Controls.Add(this.btnGetInvoice);
+            this.panel1.Controls.Add(this.btnPaid);
+            this.panel1.Controls.Add(this.btnGet);
+            this.panel1.Controls.Add(bankNameLabel);
+            this.panel1.Controls.Add(this.bankNameTextBox);
+            this.panel1.Controls.Add(checkNumberLabel);
+            this.panel1.Controls.Add(this.checkNumberTextBox);
+            this.panel1.Controls.Add(modeOfPaymentLabel);
+            this.panel1.Controls.Add(this.modeOfPaymentComboBox);
+            this.panel1.Controls.Add(receivedAmountLabel);
+            this.panel1.Controls.Add(this.receivedAmountTextBox);
+            this.panel1.Controls.Add(receivingDateLabel);
+            this.panel1.Controls.Add(this.receivingDateDateTimePicker);
+            this.panel1.Controls.Add(receivingNumberLabel);
+            this.panel1.Controls.Add(this.receivingNumberTextBox);
+            this.panel1.Controls.Add(this.pnlPartyNames);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel1.Location = new System.Drawing.Point(0, 44);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(1008, 390);
+            this.panel1.TabIndex = 0;
             // 
-            // receivingDateDataGridViewTextBoxColumn
+            // pnlInvoiceLines
             // 
-            this.receivingDateDataGridViewTextBoxColumn.DataPropertyName = "ReceivingDate";
-            this.receivingDateDataGridViewTextBoxColumn.HeaderText = "ReceivingDate";
-            this.receivingDateDataGridViewTextBoxColumn.Name = "receivingDateDataGridViewTextBoxColumn";
-            this.receivingDateDataGridViewTextBoxColumn.ReadOnly = true;
+            this.pnlInvoiceLines.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.pnlInvoiceLines.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlInvoiceLines.Location = new System.Drawing.Point(318, 174);
+            this.pnlInvoiceLines.Name = "pnlInvoiceLines";
+            this.pnlInvoiceLines.Size = new System.Drawing.Size(525, 127);
+            this.pnlInvoiceLines.TabIndex = 163;
             // 
-            // receivedAmountDataGridViewTextBoxColumn
+            // partyNameTextbox
             // 
-            this.receivedAmountDataGridViewTextBoxColumn.DataPropertyName = "ReceivedAmount";
-            this.receivedAmountDataGridViewTextBoxColumn.HeaderText = "ReceivedAmount";
-            this.receivedAmountDataGridViewTextBoxColumn.Name = "receivedAmountDataGridViewTextBoxColumn";
-            this.receivedAmountDataGridViewTextBoxColumn.ReadOnly = true;
+            this.partyNameTextbox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.partyNameTextbox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.partyNameTextbox.Location = new System.Drawing.Point(318, 99);
+            this.partyNameTextbox.Name = "partyNameTextbox";
+            this.partyNameTextbox.Size = new System.Drawing.Size(160, 22);
+            this.partyNameTextbox.TabIndex = 2;
             // 
-            // receivingBalanceDataGridViewTextBoxColumn
+            // btnGetInvoice
             // 
-            this.receivingBalanceDataGridViewTextBoxColumn.DataPropertyName = "ReceivingBalance";
-            this.receivingBalanceDataGridViewTextBoxColumn.HeaderText = "ReceivingBalance";
-            this.receivingBalanceDataGridViewTextBoxColumn.Name = "receivingBalanceDataGridViewTextBoxColumn";
-            this.receivingBalanceDataGridViewTextBoxColumn.ReadOnly = true;
+            this.btnGetInvoice.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnGetInvoice.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGetInvoice.Location = new System.Drawing.Point(395, 127);
+            this.btnGetInvoice.Name = "btnGetInvoice";
+            this.btnGetInvoice.Size = new System.Drawing.Size(83, 23);
+            this.btnGetInvoice.TabIndex = 3;
+            this.btnGetInvoice.Text = "Get Invoice";
+            this.btnGetInvoice.UseVisualStyleBackColor = true;
+            this.btnGetInvoice.Click += new System.EventHandler(this.btnGetInvoice_Click);
+            // 
+            // btnPaid
+            // 
+            this.btnPaid.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnPaid.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPaid.Location = new System.Drawing.Point(778, 359);
+            this.btnPaid.Name = "btnPaid";
+            this.btnPaid.Size = new System.Drawing.Size(65, 23);
+            this.btnPaid.TabIndex = 3;
+            this.btnPaid.Text = "Paid";
+            this.btnPaid.UseVisualStyleBackColor = true;
+            this.btnPaid.Click += new System.EventHandler(this.btnPaid_Click);
+            // 
+            // btnGet
+            // 
+            this.btnGet.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnGet.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGet.Location = new System.Drawing.Point(318, 127);
+            this.btnGet.Name = "btnGet";
+            this.btnGet.Size = new System.Drawing.Size(71, 23);
+            this.btnGet.TabIndex = 3;
+            this.btnGet.Text = "Get Party";
+            this.btnGet.UseVisualStyleBackColor = true;
+            this.btnGet.Click += new System.EventHandler(this.btnGet_Click);
+            // 
+            // bankNameTextBox
+            // 
+            this.bankNameTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.bankNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.receivePaymentBindingSource, "BankName", true));
+            this.bankNameTextBox.Enabled = false;
+            this.bankNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.bankNameTextBox.Location = new System.Drawing.Point(612, 359);
+            this.bankNameTextBox.Name = "bankNameTextBox";
+            this.bankNameTextBox.Size = new System.Drawing.Size(160, 22);
+            this.bankNameTextBox.TabIndex = 8;
             // 
             // receivePaymentBindingSource
             // 
             this.receivePaymentBindingSource.DataSource = typeof(ChMME.BO.ReceivePayment);
             // 
-            // panel1
+            // checkNumberTextBox
             // 
-            this.panel1.Controls.Add(this.invoiceAmountTextBox);
-            this.panel1.Controls.Add(invoiceAmountLabel);
-            this.panel1.Controls.Add(this.invoiceComboBox);
-            this.panel1.Controls.Add(this.receivingDateDateTimePicker);
-            this.panel1.Controls.Add(this.receivedAmountTextBox);
-            this.panel1.Controls.Add(fkInvoiceIDLabel);
-            this.panel1.Controls.Add(receivedAmountLabel);
-            this.panel1.Controls.Add(receivingDateLabel);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel1.Location = new System.Drawing.Point(0, 44);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1008, 164);
-            this.panel1.TabIndex = 0;
+            this.checkNumberTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.checkNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.receivePaymentBindingSource, "CheckNumber", true));
+            this.checkNumberTextBox.Enabled = false;
+            this.checkNumberTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkNumberTextBox.Location = new System.Drawing.Point(612, 319);
+            this.checkNumberTextBox.Name = "checkNumberTextBox";
+            this.checkNumberTextBox.Size = new System.Drawing.Size(160, 22);
+            this.checkNumberTextBox.TabIndex = 6;
             // 
-            // invoiceComboBox
+            // modeOfPaymentComboBox
             // 
-            this.invoiceComboBox.BackColor = System.Drawing.Color.Khaki;
-            this.invoiceComboBox.DataSource = this.invoiceBindingSource;
-            this.invoiceComboBox.DisplayMember = "InvoiceNumber";
-            this.invoiceComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.invoiceComboBox.FormattingEnabled = true;
-            this.invoiceComboBox.Location = new System.Drawing.Point(473, 13);
-            this.invoiceComboBox.Name = "invoiceComboBox";
-            this.invoiceComboBox.Size = new System.Drawing.Size(200, 24);
-            this.invoiceComboBox.TabIndex = 1;
-            this.invoiceComboBox.ValueMember = "PkInvoiceID";
-            // 
-            // invoiceBindingSource
-            // 
-            this.invoiceBindingSource.DataSource = typeof(ChMME.BO.Invoice);
-            // 
-            // receivingDateDateTimePicker
-            // 
-            this.receivingDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.receivingDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.receivingDateDateTimePicker.Location = new System.Drawing.Point(473, 53);
-            this.receivingDateDateTimePicker.Name = "receivingDateDateTimePicker";
-            this.receivingDateDateTimePicker.Size = new System.Drawing.Size(200, 22);
-            this.receivingDateDateTimePicker.TabIndex = 2;
+            this.modeOfPaymentComboBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.modeOfPaymentComboBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.receivePaymentBindingSource, "ModeOfPayment", true));
+            this.modeOfPaymentComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.modeOfPaymentComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.modeOfPaymentComboBox.FormattingEnabled = true;
+            this.modeOfPaymentComboBox.Items.AddRange(new object[] {
+            "Cash",
+            "Check"});
+            this.modeOfPaymentComboBox.Location = new System.Drawing.Point(318, 319);
+            this.modeOfPaymentComboBox.Name = "modeOfPaymentComboBox";
+            this.modeOfPaymentComboBox.Size = new System.Drawing.Size(160, 24);
+            this.modeOfPaymentComboBox.TabIndex = 5;
+            this.modeOfPaymentComboBox.SelectionChangeCommitted += new System.EventHandler(this.modeOfPaymentComboBox_SelectionChangeCommitted);
             // 
             // receivedAmountTextBox
             // 
+            this.receivedAmountTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.receivedAmountTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.receivePaymentBindingSource, "ReceivedAmount", true));
             this.receivedAmountTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.receivedAmountTextBox.Location = new System.Drawing.Point(473, 91);
+            this.receivedAmountTextBox.Location = new System.Drawing.Point(318, 359);
             this.receivedAmountTextBox.Name = "receivedAmountTextBox";
-            this.receivedAmountTextBox.Size = new System.Drawing.Size(200, 22);
-            this.receivedAmountTextBox.TabIndex = 3;
+            this.receivedAmountTextBox.Size = new System.Drawing.Size(160, 22);
+            this.receivedAmountTextBox.TabIndex = 7;
+            // 
+            // receivingDateDateTimePicker
+            // 
+            this.receivingDateDateTimePicker.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.receivingDateDateTimePicker.CustomFormat = "MMM dd, yyyy";
+            this.receivingDateDateTimePicker.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.receivePaymentBindingSource, "ReceivingDate", true));
+            this.receivingDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.receivingDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.receivingDateDateTimePicker.Location = new System.Drawing.Point(318, 61);
+            this.receivingDateDateTimePicker.Name = "receivingDateDateTimePicker";
+            this.receivingDateDateTimePicker.Size = new System.Drawing.Size(160, 22);
+            this.receivingDateDateTimePicker.TabIndex = 1;
+            // 
+            // receivingNumberTextBox
+            // 
+            this.receivingNumberTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.receivingNumberTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.receivePaymentBindingSource, "ReceivingNumber", true));
+            this.receivingNumberTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.receivingNumberTextBox.Location = new System.Drawing.Point(318, 23);
+            this.receivingNumberTextBox.Name = "receivingNumberTextBox";
+            this.receivingNumberTextBox.Size = new System.Drawing.Size(160, 22);
+            this.receivingNumberTextBox.TabIndex = 0;
+            // 
+            // pnlPartyNames
+            // 
+            this.pnlPartyNames.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.pnlPartyNames.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlPartyNames.Location = new System.Drawing.Point(510, 23);
+            this.pnlPartyNames.Name = "pnlPartyNames";
+            this.pnlPartyNames.Size = new System.Drawing.Size(333, 127);
+            this.pnlPartyNames.TabIndex = 4;
             // 
             // tsStandardBar
             // 
@@ -306,26 +436,6 @@
             this.tsbtnClear.Text = "&Clear";
             this.tsbtnClear.Click += new System.EventHandler(this.tsbtnClear_Click);
             // 
-            // invoiceAmountTextBox
-            // 
-            this.invoiceAmountTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.invoiceBindingSource, "InvoiceAmount", true));
-            this.invoiceAmountTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.invoiceAmountTextBox.Location = new System.Drawing.Point(473, 129);
-            this.invoiceAmountTextBox.Name = "invoiceAmountTextBox";
-            this.invoiceAmountTextBox.ReadOnly = true;
-            this.invoiceAmountTextBox.Size = new System.Drawing.Size(200, 22);
-            this.invoiceAmountTextBox.TabIndex = 16;
-            // 
-            // invoiceAmountLabel
-            // 
-            invoiceAmountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            invoiceAmountLabel.Location = new System.Drawing.Point(335, 129);
-            invoiceAmountLabel.Name = "invoiceAmountLabel";
-            invoiceAmountLabel.Size = new System.Drawing.Size(130, 22);
-            invoiceAmountLabel.TabIndex = 17;
-            invoiceAmountLabel.Text = "Invoice Amount:";
-            invoiceAmountLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // frmReceivePmt
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -341,10 +451,9 @@
             this.Load += new System.EventHandler(this.frmReceivePmt_Load);
             this.gbSearchResult.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.receivePaymentBindingSource)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.invoiceBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.receivePaymentBindingSource)).EndInit();
             this.tsStandardBar.ResumeLayout(false);
             this.tsStandardBar.PerformLayout();
             this.ResumeLayout(false);
@@ -365,16 +474,19 @@
         private System.Windows.Forms.ToolStripButton tsbtnSearch;
         private System.Windows.Forms.ToolStripLabel tslblFormName;
         private System.Windows.Forms.ToolStripButton tsbtnClear;
-        private System.Windows.Forms.ComboBox invoiceComboBox;
+        private System.Windows.Forms.DataGridViewTextBoxColumn invoiceBalanceDataGridViewTextBoxColumn;
+        private System.Windows.Forms.Panel pnlPartyNames;
+        private System.Windows.Forms.TextBox bankNameTextBox;
+        private System.Windows.Forms.BindingSource receivePaymentBindingSource;
+        private System.Windows.Forms.TextBox checkNumberTextBox;
+        private System.Windows.Forms.ComboBox modeOfPaymentComboBox;
         private System.Windows.Forms.TextBox receivedAmountTextBox;
         private System.Windows.Forms.DateTimePicker receivingDateDateTimePicker;
-        private System.Windows.Forms.DataGridViewTextBoxColumn invoiceBalanceDataGridViewTextBoxColumn;
-        private System.Windows.Forms.BindingSource receivePaymentBindingSource;
-        private System.Windows.Forms.BindingSource invoiceBindingSource;
-        private System.Windows.Forms.DataGridViewTextBoxColumn invoiceNumberDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn receivingDateDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn receivedAmountDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn receivingBalanceDataGridViewTextBoxColumn;
-        private System.Windows.Forms.TextBox invoiceAmountTextBox;
+        private System.Windows.Forms.TextBox receivingNumberTextBox;
+        private System.Windows.Forms.TextBox partyNameTextbox;
+        private System.Windows.Forms.Button btnGet;
+        private System.Windows.Forms.Panel pnlInvoiceLines;
+        private System.Windows.Forms.Button btnGetInvoice;
+        private System.Windows.Forms.Button btnPaid;
     }
 }

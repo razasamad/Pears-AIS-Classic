@@ -32,7 +32,6 @@ As
 			Employee AS E1 ON E1.PkEmployeeID = Pro.FkOperatorID INNER JOIN
 			[Order] AS O ON O.PkOrderID = Pro.FkOrderID INNER JOIN
 			[Design] AS D ON D.[PkDesignID] = O.[FkDesignID] INNER Join
-			OrderStitches AS OdrSt ON OdrSt.[FkOrderID] = O.[PkOrderID] INNER JOIN
 			Party AS P ON P.PkPartyID = O.FkPartyID Left Join
 			Production ExtPro On ExtPro.[PkProductionID] = Pro.FkExtensionOfProductionID Left Join
 			Employee AS E2 ON E2.PkEmployeeID = Pro.FkHelperID

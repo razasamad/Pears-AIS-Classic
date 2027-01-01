@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System.Xml.Linq;
+using ChMME.UserControls.ControlBO;
 
 namespace ChMME.BO
 {
@@ -42,11 +42,11 @@ namespace ChMME.BO
             set { _FabricColorQty = value; }
         }
 
-        string _DesignDescription;
-        public string DesignDescription
+        DesignList designList;
+        public DesignList DesignList
         {
-            get { return _DesignDescription; }
-            set { _DesignDescription = value; }
+            get { return designList; }
+            set { designList = value; }
         }
 
         int _StitchQuantity;
@@ -112,6 +112,41 @@ namespace ChMME.BO
             set { _TotalRounds = value; }
         }
 
+        int _DopattaStitch;
+        public int DopattaStitch
+        {
+            get { return _DopattaStitch; }
+            set { _DopattaStitch = value; }
+        }
+
+        int _FrontStitch;
+        public int FrontStitch
+        {
+            get { return _FrontStitch; }
+            set { _FrontStitch = value; }
+        }
+
+        int _BackStitch;
+        public int BackStitch
+        {
+            get { return _BackStitch; }
+            set { _BackStitch = value; }
+        }
+
+        int _DamanStitch;
+        public int DamanStitch
+        {
+            get { return _DamanStitch; }
+            set { _DamanStitch = value; }
+        }
+
+        int _GalaStitch;
+        public int GalaStitch
+        {
+            get { return _GalaStitch; }
+            set { _GalaStitch = value; }
+        }
+
         /* extra */
 
         string _FabricName;
@@ -140,6 +175,35 @@ namespace ChMME.BO
         {
             get { return _PartyName; }
             set { _PartyName = value; }
+        }
+
+        /* xml */
+        /// <summary>
+        /// Return an Order XML, but params must be passed in similar order
+        /// </summary>
+        /// <param name="paramList">OrderNumber, FabricColorQty, FabricLength, CostPerYard, OrderCost, OrderDate, TotalRounds, FrontStitch, 
+        /// BackStitch, DamanStitch, GalaStitch, DopattaStitch</param>
+        /// <returns>XML String</returns>
+        public static string GetXmlOrder(params object[] paramList){
+
+            XElement order = new XElement("Order",
+                                new XAttribute("OrderNumber", paramList[0]),
+                                new XAttribute("PartyDesignID", ""),
+                                new XAttribute("FabricColorQty", paramList[1]),
+                                new XAttribute("FabricLength", paramList[2]),
+                                new XAttribute("CostPerYard", paramList[3]),
+                                new XAttribute("CostPerRound", paramList[4]),
+                                new XAttribute("OrderCost", paramList[5]),
+                                new XAttribute("FabricID", ""),
+                                new XAttribute("OrderDate", paramList[6]),                                
+                                new XAttribute("TotalRounds", paramList[7]),
+                                new XAttribute("FrontStitch", paramList[8]),
+                                new XAttribute("BackStitch", paramList[9]),
+                                new XAttribute("DamanStitch", paramList[10]),
+                                new XAttribute("GalaStitch", paramList[11]),
+                                new XAttribute("DopattaStitch", paramList[12]));
+
+            return order.ToString(SaveOptions.DisableFormatting);
         }
     }
 }

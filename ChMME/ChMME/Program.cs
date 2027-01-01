@@ -6,6 +6,11 @@ using MachineValidation;
 
 namespace ChMME
 {
+    // a delegate to call any Method
+    // with no parameter
+    // and no return type
+    public delegate void CallBackEvent();
+
     static class Program
     {
         private static bool isOrigionalCopy = false;
@@ -19,7 +24,7 @@ namespace ChMME
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-
+            /*
             // this is a pirated copy
             if (!isOrigionalCopy)
             {
@@ -76,12 +81,12 @@ namespace ChMME
                         login.ShowDialog();
                     }
 
-                    if (MdiInformer.IsLogin)
-                        Application.Run(new mdiMain());
+                    if (MdiInformer.IsLogin)*/
+                        Application.Run(new mdiMain());/*
                 }
             }
             catch (Exception exp)
-            { MessageBox.Show(exp.Message); }
+            { MessageBox.Show(exp.Message); }*/
         }
     }
 }

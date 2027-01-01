@@ -11,7 +11,7 @@ Go
 Set QUOTED_IDENTIFIER On
 Go
 /***************************************************************
-Module      : usp_Get_Member
+Module      : usp_Get_Order
 Created By  : Raza us Samad (raza)
 Created On  : Dec 25, 2011
 Description : get Member info against LoginId
@@ -23,23 +23,27 @@ Who            Date           Description
 -- Procedure Block
 CREATE PROCEDURE usp_Get_Order
 		@rvcOrderNumber	varchar(10),
-		@rvcPartyName	varchar(50)
+		@rvcPartyName	varchar(50),
+		@riPartyDesignID int
 AS
 BEGIN
 
-	Select	[PkOrderID],[OrderNumber],[OrderDate],[FkPartyID],P.[PartyName],[FkFabricID],F.[FabricName],[FabricLength],
-			[FkDesignID],D.[DesignNumber],D.[DesignName],[FabricColorQty],[DesignDescription],[StitchQuantity],
-			Cast(O.[CostPerMStitches] as decimal(12,2)) as CostPerMStitches,
+	Select	[PkOrderID],[OrderNumber],[OrderDate],P.[PartyName],[FkFabricID],F.[FabricName],[FabricLength],
+			D.[DesignNumber],D.[DesignName],[FabricColorQty],[StitchQuantity],O.[FkPartyDesignID],
+			O.[FrontStitch],O.[BackStitch],O.[DamanStitch],O.[GalaStitch],O.[DopattaStitch],
+			Cast(PD.[CostPerMStitches] as decimal(12,2)) as CostPerMStitches,
 			Cast(O.[CostPerYard] as decimal(12,2)) as CostPerYard,
 			Cast(O.[CostPerRound] as decimal(12,2)) as CostPerRound,
 			Cast(O.[OrderCost] as decimal(12,2)) as OrderCost,
 			[TotalRounds]
 			
-	From	[Order] O
-	Inner Join	[Party]		P	On P.[PkPartyID] = O.[FkPartyID]
+	From	[Order] O	
+	Inner Join	[PartyDesign]	PD	On PD.[PkPartyDesignID] = O.[FkPartyDesignID]
+	Inner Join	[Party]		P	On P.[PkPartyID] = PD.[FkPartyID]
 	Inner Join	[Fabric]	F	On F.[PkFabricID] = O.[FkFabricID]
-	Inner Join	[Design]	D	On D.[PkDesignID] = O.[FkDesignID]
+	Inner Join	[Design]	D	On D.[PkDesignID] = PD.[FkDesignID]
 	Where	(@rvcOrderNumber = '' Or O.[OrderNumber] like '%' + @rvcOrderNumber)
 	And		(@rvcPartyName = '' Or P.[PartyName] like '%' + @rvcPartyName + '%')
+	And		(@riPartyDesignID = 0 Or PD.PkPartyDesignID = @riPartyDesignID)
 	
 END
