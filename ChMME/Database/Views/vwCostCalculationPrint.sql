@@ -25,9 +25,13 @@ As
 	SELECT	Pro.ProductionDate, Pro.ProductionNumber, Pro.MachineNumber, 
 			Case When Pro.Shift = 0 Then 'Day' Else 'Night' End as Shift, Pro.HeadOff,
 			D.DesignNumber,D.DesignName,O.StitchQuantity as DesignStitch,Pro.DesignDescription,
-			Pro.ZariPurchasePrice,Pro.ConePurchasePrice,Pro.SequncePurchasePrice,
+			Cast(Pro.ZariPurchasePrice as decimal(12,2)) as ZariPurchasePrice,
+			Cast(Pro.ConePurchasePrice as decimal(12,2)) as ConePurchasePrice,
+			Cast(Pro.SequncePurchasePrice as decimal(12,2)) as SequncePurchasePrice,
 			Pro.ZariQty,(100 - Pro.ZariQty) AS ThreadQty, Pro.SequenceQty,
-			Pro.ZariConsumptionCost, Pro.ConeConsumptionCost, Pro.SequenceConsumptionCost,
+			Cast(Pro.ZariConsumptionCost as decimal(12,2)) as ZariConsumptionCost,
+			Cast(Pro.ConeConsumptionCost as decimal(12,2)) as ConeConsumptionCost,
+			Cast(Pro.SequenceConsumptionCost as decimal(12,2)) as SequenceConsumptionCost,
 			Pro.TotalYardsPrint
 	From	Production AS Pro INNER JOIN
 			[Order] AS O ON O.PkOrderID = Pro.FkOrderID INNER JOIN

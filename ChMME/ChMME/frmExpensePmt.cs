@@ -11,12 +11,14 @@ namespace ChMME
     public partial class frmExpensePmt : Form
     {
         int selectedValue;
+        const string PKExpenseID = "PkExpensePaymentID";
 
         public frmExpensePmt()
         {
             InitializeComponent();
         }
 
+        #region Events
         private void tsbtnSave_Click(object sender, EventArgs e)
         {
             try
@@ -37,7 +39,6 @@ namespace ChMME
 
         private void frmExpense_Load(object sender, EventArgs e)
         {
-            SetFieldsEnable();
             SetButtonsEnable(add: true, search: true);
             WindowState = FormWindowState.Maximized;
 
@@ -45,6 +46,74 @@ namespace ChMME
             expensePaymentDateDateTimePicker.Focus();
         }
 
+        private void tsbtnAdd_Click(object sender, EventArgs e)
+        {
+            ClearFields(true);
+            SetFieldsEnable(true, true, true, true, true, true, true, true,
+                true, true, true, true, true, true, true, true, true, true, true);
+            SetButtonsEnable(save: true, search: true);
+        }
+
+        private void tsbtnDelete_Click(object sender, EventArgs e)
+        {
+            if (selectedValue > 0)
+            {
+                try
+                {
+                    ExpensePaymentBusiness.DeleteExpense(selectedValue);
+                    selectedValue = 0;
+                    grdSearch.Rows.RemoveAt(grdSearch.SelectedRows[0].Index);
+                }
+                catch (Exception exp)
+                {
+                    MessageBox.Show(exp.Message);
+                }
+            }
+        }
+
+        private void tsbtnSearch_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DateTime baseDate = expensePaymentDateDateTimePicker.Value;
+
+                DateTime fromDate = baseDate.AddDays(-baseDate.Day + 1);
+                DateTime toDate = baseDate.AddMonths(1).AddDays(-baseDate.Day);
+
+                grdSearch.DataSource = ExpensePaymentBusiness.GetExpense(fromDate, toDate);
+
+                if (grdSearch.Rows.Count > 0)
+                {
+                    grdSearch.Columns[PKExpenseID].Visible = false;
+                    SetFieldsEnable(grid: true);
+                }
+            }
+            catch (Exception exp)
+            {
+                MessageBox.Show(exp.Message);
+            }
+        }
+
+        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
+            {
+                selectedValue = Convert.ToInt32(grdSearch[PKExpenseID, Convert.ToInt32(grdSearch.SelectedRows[0].Cells[PKExpenseID])].Value);
+
+                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
+                    true, true, true, true, true, true, true, true, true);
+
+                SetButtonsEnable(add: true, remove: true, save: false, search: true);
+            }
+        }
+
+        private void tsbtnClear_Click(object sender, EventArgs e)
+        {
+
+        }
+        #endregion
+
+        #region Methods
         private void ClearFields(bool isClearAll = false)
         {/*
             if (isClearAll)
@@ -107,67 +176,6 @@ namespace ChMME
             tsbtnSave.Enabled = save;
             tsbtnSearch.Enabled = search;
         }
-
-        private void tsbtnAdd_Click(object sender, EventArgs e)
-        {
-            ClearFields(true);
-            SetFieldsEnable(true, true, true, true, true, true, true, true,
-                true, true, true, true, true, true, true, true, true, true, true);
-            SetButtonsEnable(save: true, search: true);
-        }
-
-        private void tsbtnDelete_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                ExpensePaymentBusiness.DeleteExpense(selectedValue);
-                selectedValue = 0;
-                grdSearch.Rows.RemoveAt(grdSearch.SelectedRows[0].Index);
-            }
-            catch (Exception exp)
-            {
-                MessageBox.Show(exp.Message);
-            }
-        }
-
-        private void tsbtnSearch_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                DateTime baseDate = expensePaymentDateDateTimePicker.Value;
-
-                DateTime fromDate = baseDate.AddDays(-baseDate.Day + 1);
-                DateTime toDate = baseDate.AddMonths(1).AddDays(-baseDate.Day);
-
-                expensePaymentBindingSource.DataSource = ExpensePaymentBusiness.GetExpense(fromDate, toDate);
-
-                //grdSearch.DataSource = ;
-
-                if (grdSearch.Rows.Count > 0)
-                {
-                    //grdSearch.Columns["PkExpenseID"].Visible = false;
-                    SetFieldsEnable(grid: true);
-                }
-            }
-            catch (Exception exp)
-            {
-                MessageBox.Show(exp.Message);
-            }
-        }
-
-        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
-            {
-                //selectedValue = Convert.ToInt32(grdSearch["PkExpenseId", e.RowIndex].Value);
-                expensePaymentBindingSource.Position = grdSearch.SelectedRows[0].Index;
-                selectedValue = Convert.ToInt32((expensePaymentBindingSource.Current as DataRowView).Row["PkExpensePaymentID"]);
-
-                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
-                    true, true, true, true, true, true, true, true, true);
-
-                SetButtonsEnable(add: true, remove: true, save: false, search: true);
-            }
-        }
+        #endregion
     }
 }

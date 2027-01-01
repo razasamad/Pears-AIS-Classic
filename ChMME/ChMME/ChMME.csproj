@@ -122,6 +122,7 @@
     <Compile Include="BO\SalaryPayment.cs" />
     <Compile Include="BO\ReceivePayment.cs" />
     <Compile Include="BO\SalaryPolicy.cs" />
+    <Compile Include="BO\SalaryPolicyLine.cs" />
     <Compile Include="ComboboxItem.cs" />
     <Compile Include="dlgAbout.cs">
       <SubType>Form</SubType>
@@ -332,7 +333,6 @@
     <EmbeddedResource Include="rptProduction.resx">
       <DependentUpon>rptProduction.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptSalary.rdlc" />
     <EmbeddedResource Include="Messages.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Messages.Designer.cs</LastGenOutput>

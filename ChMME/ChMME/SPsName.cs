@@ -71,6 +71,7 @@ namespace ChMME
         /// SalaryPaymentPolicy
         /// </summary>
         public const string Get_SalaryPolicy = "usp_Get_SalaryPolicy";
+        public const string Get_SalaryPolicyLine = "usp_Get_SalaryPolicyLine";
         public const string Save_SalaryPolicy = "usp_Save_SalaryPolicy";
         public const string Del_SalaryPolicy = "usp_Del_SalaryPolicy";
 

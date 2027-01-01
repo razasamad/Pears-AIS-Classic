@@ -38,13 +38,14 @@ namespace ChMME
 
             try
             {
-                DataTable salariedEmployeeTable = EmployeeBusiness.GetEmployees(employeeType: 2);
+                DataTable salariedEmployeeTable = EmployeeBusiness.GetEmployees(-1);
                 DataRow row = salariedEmployeeTable.NewRow();
                 row["PkEmployeeID"] = 0;
                 row["EmployeeName"] = "[Select Employee]";
                 salariedEmployeeTable.Rows.InsertAt(row, 0);
 
                 employeeBindingSource.DataSource = salariedEmployeeTable;
+                salaryPolicyBindingSource.DataSource = SalaryPaymentPolicyBusiness.GetSalaryPaymentPolicy(onlyActive: true);
             }
             catch (Exception exp)
             {

@@ -162,8 +162,8 @@
             this.tslblReport.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.tslblReport.Name = "tslblReport";
             this.tslblReport.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
-            this.tslblReport.Size = new System.Drawing.Size(257, 33);
-            this.tslblReport.Text = "Cost Calculation Report";
+            this.tslblReport.Size = new System.Drawing.Size(172, 33);
+            this.tslblReport.Text = "Invoice Report";
             // 
             // tsbtnMachineNum
             // 

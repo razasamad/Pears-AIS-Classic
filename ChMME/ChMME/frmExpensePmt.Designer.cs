@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.Label expensePaidAmountLabel;
             System.Windows.Forms.Label expensePaymentNameLabel;
             System.Windows.Forms.Label expensePaymentDateLabel;
@@ -47,10 +46,6 @@
             this.expensePaidAmountTextBox = new System.Windows.Forms.TextBox();
             this.expensePaymentNameTextBox = new System.Windows.Forms.TextBox();
             this.expensePaymentDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
-            this.expensePaymentNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.expensePaidAmountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.expensePaymentDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.expensePaymentBindingSource = new System.Windows.Forms.BindingSource(this.components);
             expensePaidAmountLabel = new System.Windows.Forms.Label();
             expensePaymentNameLabel = new System.Windows.Forms.Label();
             expensePaymentDateLabel = new System.Windows.Forms.Label();
@@ -58,8 +53,40 @@
             this.gbSearchResult.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).BeginInit();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.expensePaymentBindingSource)).BeginInit();
             this.SuspendLayout();
+            // 
+            // expensePaidAmountLabel
+            // 
+            expensePaidAmountLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            expensePaidAmountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            expensePaidAmountLabel.Location = new System.Drawing.Point(328, 52);
+            expensePaidAmountLabel.Name = "expensePaidAmountLabel";
+            expensePaidAmountLabel.Size = new System.Drawing.Size(160, 22);
+            expensePaidAmountLabel.TabIndex = 7;
+            expensePaidAmountLabel.Text = "Expense Paid Amount:";
+            expensePaidAmountLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // expensePaymentNameLabel
+            // 
+            expensePaymentNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            expensePaymentNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            expensePaymentNameLabel.Location = new System.Drawing.Point(317, 90);
+            expensePaymentNameLabel.Name = "expensePaymentNameLabel";
+            expensePaymentNameLabel.Size = new System.Drawing.Size(171, 22);
+            expensePaymentNameLabel.TabIndex = 11;
+            expensePaymentNameLabel.Text = "Expense Payment Name:";
+            expensePaymentNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // expensePaymentDateLabel
+            // 
+            expensePaymentDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            expensePaymentDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            expensePaymentDateLabel.Location = new System.Drawing.Point(314, 14);
+            expensePaymentDateLabel.Name = "expensePaymentDateLabel";
+            expensePaymentDateLabel.Size = new System.Drawing.Size(174, 22);
+            expensePaymentDateLabel.TabIndex = 9;
+            expensePaymentDateLabel.Text = "Expense Payment Date:";
+            expensePaymentDateLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // tsStandardBar
             // 
@@ -148,6 +175,7 @@
             this.tsbtnClear.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
             this.tsbtnClear.Size = new System.Drawing.Size(56, 41);
             this.tsbtnClear.Text = "&Clear";
+            this.tsbtnClear.Click += new System.EventHandler(this.tsbtnClear_Click);
             // 
             // gbSearchResult
             // 
@@ -168,14 +196,8 @@
             // 
             this.grdSearch.AllowUserToAddRows = false;
             this.grdSearch.AllowUserToDeleteRows = false;
-            this.grdSearch.AutoGenerateColumns = false;
             this.grdSearch.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.grdSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.grdSearch.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.expensePaymentNameDataGridViewTextBoxColumn,
-            this.expensePaidAmountDataGridViewTextBoxColumn,
-            this.expensePaymentDateDataGridViewTextBoxColumn});
-            this.grdSearch.DataSource = this.expensePaymentBindingSource;
             this.grdSearch.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grdSearch.Location = new System.Drawing.Point(12, 27);
             this.grdSearch.MultiSelect = false;
@@ -201,91 +223,30 @@
             this.panel1.Size = new System.Drawing.Size(1008, 126);
             this.panel1.TabIndex = 44;
             // 
-            // expensePaidAmountLabel
-            // 
-            expensePaidAmountLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            expensePaidAmountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            expensePaidAmountLabel.Location = new System.Drawing.Point(328, 52);
-            expensePaidAmountLabel.Name = "expensePaidAmountLabel";
-            expensePaidAmountLabel.Size = new System.Drawing.Size(160, 22);
-            expensePaidAmountLabel.TabIndex = 7;
-            expensePaidAmountLabel.Text = "Expense Paid Amount:";
-            expensePaidAmountLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // expensePaidAmountTextBox
             // 
-            this.expensePaidAmountTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.expensePaymentBindingSource, "ExpensePaidAmount", true));
             this.expensePaidAmountTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.expensePaidAmountTextBox.Location = new System.Drawing.Point(494, 52);
             this.expensePaidAmountTextBox.Name = "expensePaidAmountTextBox";
             this.expensePaidAmountTextBox.Size = new System.Drawing.Size(200, 22);
             this.expensePaidAmountTextBox.TabIndex = 8;
             // 
-            // expensePaymentNameLabel
-            // 
-            expensePaymentNameLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            expensePaymentNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            expensePaymentNameLabel.Location = new System.Drawing.Point(317, 90);
-            expensePaymentNameLabel.Name = "expensePaymentNameLabel";
-            expensePaymentNameLabel.Size = new System.Drawing.Size(171, 22);
-            expensePaymentNameLabel.TabIndex = 11;
-            expensePaymentNameLabel.Text = "Expense Payment Name:";
-            expensePaymentNameLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // expensePaymentNameTextBox
             // 
-            this.expensePaymentNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.expensePaymentBindingSource, "ExpensePaymentName", true));
             this.expensePaymentNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.expensePaymentNameTextBox.Location = new System.Drawing.Point(494, 90);
             this.expensePaymentNameTextBox.Name = "expensePaymentNameTextBox";
             this.expensePaymentNameTextBox.Size = new System.Drawing.Size(200, 22);
             this.expensePaymentNameTextBox.TabIndex = 12;
             // 
-            // expensePaymentDateLabel
-            // 
-            expensePaymentDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            expensePaymentDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            expensePaymentDateLabel.Location = new System.Drawing.Point(314, 14);
-            expensePaymentDateLabel.Name = "expensePaymentDateLabel";
-            expensePaymentDateLabel.Size = new System.Drawing.Size(174, 22);
-            expensePaymentDateLabel.TabIndex = 9;
-            expensePaymentDateLabel.Text = "Expense Payment Date:";
-            expensePaymentDateLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
             // expensePaymentDateDateTimePicker
             // 
-            this.expensePaymentDateDateTimePicker.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.expensePaymentBindingSource, "ExpensePaymentDate", true));
             this.expensePaymentDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.expensePaymentDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.expensePaymentDateDateTimePicker.Location = new System.Drawing.Point(494, 14);
             this.expensePaymentDateDateTimePicker.Name = "expensePaymentDateDateTimePicker";
             this.expensePaymentDateDateTimePicker.Size = new System.Drawing.Size(200, 22);
             this.expensePaymentDateDateTimePicker.TabIndex = 10;
-            // 
-            // expensePaymentNameDataGridViewTextBoxColumn
-            // 
-            this.expensePaymentNameDataGridViewTextBoxColumn.DataPropertyName = "ExpensePaymentName";
-            this.expensePaymentNameDataGridViewTextBoxColumn.HeaderText = "ExpensePaymentName";
-            this.expensePaymentNameDataGridViewTextBoxColumn.Name = "expensePaymentNameDataGridViewTextBoxColumn";
-            this.expensePaymentNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // expensePaidAmountDataGridViewTextBoxColumn
-            // 
-            this.expensePaidAmountDataGridViewTextBoxColumn.DataPropertyName = "ExpensePaidAmount";
-            this.expensePaidAmountDataGridViewTextBoxColumn.HeaderText = "ExpensePaidAmount";
-            this.expensePaidAmountDataGridViewTextBoxColumn.Name = "expensePaidAmountDataGridViewTextBoxColumn";
-            this.expensePaidAmountDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // expensePaymentDateDataGridViewTextBoxColumn
-            // 
-            this.expensePaymentDateDataGridViewTextBoxColumn.DataPropertyName = "ExpensePaymentDate";
-            this.expensePaymentDateDataGridViewTextBoxColumn.HeaderText = "ExpensePaymentDate";
-            this.expensePaymentDateDataGridViewTextBoxColumn.Name = "expensePaymentDateDataGridViewTextBoxColumn";
-            this.expensePaymentDateDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // expensePaymentBindingSource
-            // 
-            this.expensePaymentBindingSource.DataSource = typeof(ChMME.BO.ExpensePayment);
             // 
             // frmExpensePmt
             // 
@@ -307,7 +268,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.grdSearch)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.expensePaymentBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -327,11 +287,8 @@
         private System.Windows.Forms.DataGridView grdSearch;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.TextBox expensePaidAmountTextBox;
-        private System.Windows.Forms.BindingSource expensePaymentBindingSource;
         private System.Windows.Forms.TextBox expensePaymentNameTextBox;
         private System.Windows.Forms.DateTimePicker expensePaymentDateDateTimePicker;
-        private System.Windows.Forms.DataGridViewTextBoxColumn expensePaymentNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn expensePaidAmountDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn expensePaymentDateDataGridViewTextBoxColumn;
     }
 }

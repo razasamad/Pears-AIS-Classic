@@ -45,11 +45,6 @@
             this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
             this.gbSearchResult = new System.Windows.Forms.GroupBox();
             this.grdSearch = new System.Windows.Forms.DataGridView();
-            this.employeeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.salaryPaymentDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.salaryOfMonthDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.paidSalaryAmountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.totalBalanceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.salaryPaymentBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel1 = new System.Windows.Forms.Panel();
             this.policyNumberComboBox = new System.Windows.Forms.ComboBox();
@@ -59,6 +54,10 @@
             this.paidSalaryAmountTextBox = new System.Windows.Forms.TextBox();
             this.salaryOfMonthDateTimePicker = new System.Windows.Forms.DateTimePicker();
             this.salaryPaymentDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
+            this.employeeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.salaryOfMonthDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.paidSalaryAmountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.totalBalanceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             policyNumberLabel = new System.Windows.Forms.Label();
             employeeNameLabel = new System.Windows.Forms.Label();
             paidSalaryAmountLabel = new System.Windows.Forms.Label();
@@ -240,7 +239,6 @@
             this.grdSearch.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.grdSearch.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.employeeNameDataGridViewTextBoxColumn,
-            this.salaryPaymentDateDataGridViewTextBoxColumn,
             this.salaryOfMonthDataGridViewTextBoxColumn,
             this.paidSalaryAmountDataGridViewTextBoxColumn,
             this.totalBalanceDataGridViewTextBoxColumn});
@@ -254,41 +252,6 @@
             this.grdSearch.Size = new System.Drawing.Size(984, 414);
             this.grdSearch.TabIndex = 110;
             this.grdSearch.CellMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.grdSearch_CellMouseClick);
-            // 
-            // employeeNameDataGridViewTextBoxColumn
-            // 
-            this.employeeNameDataGridViewTextBoxColumn.DataPropertyName = "EmployeeName";
-            this.employeeNameDataGridViewTextBoxColumn.HeaderText = "EmployeeName";
-            this.employeeNameDataGridViewTextBoxColumn.Name = "employeeNameDataGridViewTextBoxColumn";
-            this.employeeNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // salaryPaymentDateDataGridViewTextBoxColumn
-            // 
-            this.salaryPaymentDateDataGridViewTextBoxColumn.DataPropertyName = "SalaryPaymentDate";
-            this.salaryPaymentDateDataGridViewTextBoxColumn.HeaderText = "SalaryPaymentDate";
-            this.salaryPaymentDateDataGridViewTextBoxColumn.Name = "salaryPaymentDateDataGridViewTextBoxColumn";
-            this.salaryPaymentDateDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // salaryOfMonthDataGridViewTextBoxColumn
-            // 
-            this.salaryOfMonthDataGridViewTextBoxColumn.DataPropertyName = "SalaryOfMonth";
-            this.salaryOfMonthDataGridViewTextBoxColumn.HeaderText = "SalaryOfMonth";
-            this.salaryOfMonthDataGridViewTextBoxColumn.Name = "salaryOfMonthDataGridViewTextBoxColumn";
-            this.salaryOfMonthDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // paidSalaryAmountDataGridViewTextBoxColumn
-            // 
-            this.paidSalaryAmountDataGridViewTextBoxColumn.DataPropertyName = "PaidSalaryAmount";
-            this.paidSalaryAmountDataGridViewTextBoxColumn.HeaderText = "PaidSalaryAmount";
-            this.paidSalaryAmountDataGridViewTextBoxColumn.Name = "paidSalaryAmountDataGridViewTextBoxColumn";
-            this.paidSalaryAmountDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // totalBalanceDataGridViewTextBoxColumn
-            // 
-            this.totalBalanceDataGridViewTextBoxColumn.DataPropertyName = "TotalBalance";
-            this.totalBalanceDataGridViewTextBoxColumn.HeaderText = "TotalBalance";
-            this.totalBalanceDataGridViewTextBoxColumn.Name = "totalBalanceDataGridViewTextBoxColumn";
-            this.totalBalanceDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // salaryPaymentBindingSource
             // 
@@ -381,6 +344,34 @@
             this.salaryPaymentDateDateTimePicker.Size = new System.Drawing.Size(200, 22);
             this.salaryPaymentDateDateTimePicker.TabIndex = 25;
             // 
+            // employeeNameDataGridViewTextBoxColumn
+            // 
+            this.employeeNameDataGridViewTextBoxColumn.DataPropertyName = "EmployeeName";
+            this.employeeNameDataGridViewTextBoxColumn.HeaderText = "EmployeeName";
+            this.employeeNameDataGridViewTextBoxColumn.Name = "employeeNameDataGridViewTextBoxColumn";
+            this.employeeNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // salaryOfMonthDataGridViewTextBoxColumn
+            // 
+            this.salaryOfMonthDataGridViewTextBoxColumn.DataPropertyName = "SalaryOfMonth";
+            this.salaryOfMonthDataGridViewTextBoxColumn.HeaderText = "SalaryOfMonth";
+            this.salaryOfMonthDataGridViewTextBoxColumn.Name = "salaryOfMonthDataGridViewTextBoxColumn";
+            this.salaryOfMonthDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // paidSalaryAmountDataGridViewTextBoxColumn
+            // 
+            this.paidSalaryAmountDataGridViewTextBoxColumn.DataPropertyName = "PaidSalaryAmount";
+            this.paidSalaryAmountDataGridViewTextBoxColumn.HeaderText = "PaidSalaryAmount";
+            this.paidSalaryAmountDataGridViewTextBoxColumn.Name = "paidSalaryAmountDataGridViewTextBoxColumn";
+            this.paidSalaryAmountDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // totalBalanceDataGridViewTextBoxColumn
+            // 
+            this.totalBalanceDataGridViewTextBoxColumn.DataPropertyName = "TotalBalance";
+            this.totalBalanceDataGridViewTextBoxColumn.HeaderText = "TotalBalance";
+            this.totalBalanceDataGridViewTextBoxColumn.Name = "totalBalanceDataGridViewTextBoxColumn";
+            this.totalBalanceDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
             // frmSalaryPmt
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -432,7 +423,6 @@
         private System.Windows.Forms.DateTimePicker salaryOfMonthDateTimePicker;
         private System.Windows.Forms.DateTimePicker salaryPaymentDateDateTimePicker;
         private System.Windows.Forms.DataGridViewTextBoxColumn employeeNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn salaryPaymentDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn salaryOfMonthDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn paidSalaryAmountDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn totalBalanceDataGridViewTextBoxColumn;

@@ -51,7 +51,7 @@
             // 
             // ExpenseBindingSource
             // 
-            this.ExpenseBindingSource.DataSource = typeof(ChMME.BO.Expense);
+            this.ExpenseBindingSource.DataSource = typeof(ChMME.BO.ExpensePayment);
             // 
             // rptvBilling
             // 

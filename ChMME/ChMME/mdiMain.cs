@@ -27,27 +27,12 @@ namespace ChMME
         {
             MdiInformer.OpenForm(new frmEmployee(), MdiInformer.Windows.Employee, this);
         }
-
-        private void miSalaryRpt_Click(object sender, EventArgs e)
-        {
-            //MdiInformer.OpenForm(new rptSalary(), MdiInformer.Windows.SalaryReport, this);
-        }
-
+        
         private void miProduction_Click(object sender, EventArgs e)
         {
             MdiInformer.OpenForm(new frmProduction(), MdiInformer.Windows.Production, this);
         }
-
-        private void miProductionRpt_Click(object sender, EventArgs e)
-        {
-            MdiInformer.OpenForm(new rptProduction(), MdiInformer.Windows.ProductionReport, this);
-        }
-
-        private void miExpenseRpt_Click(object sender, EventArgs e)
-        {
-            //MdiInformer.OpenForm(new rptExpense(), MdiInformer.Windows.ExpenseReport, this);
-        }
-
+        
         private void miCostCalculation_Click(object sender, EventArgs e)
         {
             MdiInformer.OpenForm(new frmCostCalculation(), MdiInformer.Windows.CostCalculation, this);
@@ -80,17 +65,32 @@ namespace ChMME
 
         private void miExpensePmt_Click(object sender, EventArgs e)
         {
-            //MdiInformer.OpenForm(new frmExpensePmt(), MdiInformer.Windows.ExpensePayment, this);
+            MdiInformer.OpenForm(new frmExpensePmt(), MdiInformer.Windows.ExpensePayment, this);
         }
 
         private void miSalaryPmt_Click(object sender, EventArgs e)
         {
-            //MdiInformer.OpenForm(new frmSalaryPmt(), MdiInformer.Windows.SalaryPayment, this);
+            MdiInformer.OpenForm(new frmSalaryPmt(), MdiInformer.Windows.SalaryPayment, this);
         }
 
         private void miReceivePmt_Click(object sender, EventArgs e)
         {
-            //MdiInformer.OpenForm(new frmReceivePmt(), MdiInformer.Windows.ReceivePayment, this);
+            MdiInformer.OpenForm(new frmReceivePmt(), MdiInformer.Windows.ReceivePayment, this);
+        }
+
+        private void miSalaryRpt_Click(object sender, EventArgs e)
+        {
+            //MdiInformer.OpenForm(new rptSalary(), MdiInformer.Windows.SalaryReport, this);
+        }
+
+        private void miProductionRpt_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new rptProduction(), MdiInformer.Windows.ProductionReport, this);
+        }
+
+        private void miExpenseRpt_Click(object sender, EventArgs e)
+        {
+            //MdiInformer.OpenForm(new rptExpense(), MdiInformer.Windows.ExpenseReport, this);
         }
 
         private void miOrderRpt_Click(object sender, EventArgs e)

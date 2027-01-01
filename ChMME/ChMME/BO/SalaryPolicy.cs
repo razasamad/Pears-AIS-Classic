@@ -10,6 +10,7 @@ namespace ChMME.BO
 {
     class SalaryPolicy
     {
+        #region Member Variables
         string _PolicyNumber;
         public string PolicyNumber
         {
@@ -17,82 +18,32 @@ namespace ChMME.BO
             set { _PolicyNumber = value; }
         }
 
-        int _FkEmployeeID;
-        public int FkEmployeeID
+        DateTime _PolicyImplementDate;
+        public DateTime PolicyImplementDate
         {
-            get { return _FkEmployeeID; }
-            set { _FkEmployeeID = value; }
+            get { return _PolicyImplementDate; }
+            set { _PolicyImplementDate = value; }
         }
 
-        int _MonthlySalaryAmount;
-        public int MonthlySalaryAmount
+        bool _IsImplemented;
+        public bool IsImplemented
         {
-            get { return _MonthlySalaryAmount; }
-            set { _MonthlySalaryAmount = value; }
+            get { return _IsImplemented; }
+            set { _IsImplemented = value; }
         }
 
-        List<string> _EmployeeName = new List<string>();
-        List<string> _EmployeeSalary = new List<string>();
-
-        public List<string> EmployeeName
+        int _PkSalaryPolicy;
+        public int PkSalaryPolicy
         {
-            get { return _EmployeeName; }
-            set { _EmployeeName = value; }
+            get { return _PkSalaryPolicy; }
+            set { _PkSalaryPolicy = value; }
         }
 
-        public List<string> EmployeeSalary
+        List<SalaryPolicyLine> _SalaryPolicyLine;
+        public List<SalaryPolicyLine> SalaryPolicyLine
         {
-            get { return _EmployeeSalary; }
-            set { _EmployeeSalary = value; }
-        }
-
-        #region Methods
-        public String SetSalaryPolicy(DataGridView grdEmployeeSalary)
-        {
-            //EmployeeSalaryPolicy list = new EmployeeSalaryPolicy();
-            //int index = 0;
-
-            //foreach (DataGridViewRow row in grdEmployeeSalary.Rows)
-            //{
-            //    list.EmployeeName[index] = Convert.ToString(row.Cells["EmployeeNameColumn"].Value);
-            //    list.EmployeeSalary[index] = Convert.ToString(row.Cells["EmployeeSalaryColumn"].Value);
-
-            //    index++;
-            //}
-
-            XElement list = new XElement("policies");
-
-            foreach (DataGridViewRow row in grdEmployeeSalary.Rows)
-            {
-                string empId = Convert.ToString(row.Cells["EmployeeNameColumn"].Value);
-                string sal = Convert.ToString(row.Cells["EmployeeSalaryColumn"].Value);
-
-                if (!string.IsNullOrEmpty(empId) && !string.IsNullOrEmpty(sal))
-                {
-                    XElement policy = new XElement("policy",
-                                            new XAttribute("EmployeeID", empId),
-                                            new XAttribute("SalaryAmount", sal),
-                                            new XAttribute("PolicyID", string.Empty),
-                                            new XAttribute("LastUpdatedDate", string.Empty));
-
-                    list.Add(policy);
-                }
-            }
-
-            return list.ToString(SaveOptions.DisableFormatting);
-        }
-
-        public DataTable GetSalaryPolicy(SalaryPolicy employeeSalary)
-        {
-            DataTable list = new DataTable();
-            int index = 0;
-
-            foreach (string record in employeeSalary.EmployeeName)
-            {
-                list.Rows.Add(record, employeeSalary.EmployeeSalary[index++]);
-            }
-
-            return list;
+            get { return _SalaryPolicyLine; }
+            set { _SalaryPolicyLine = value; }
         }
         #endregion
     }
