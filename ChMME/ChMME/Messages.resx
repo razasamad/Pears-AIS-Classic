@@ -126,6 +126,9 @@
   <data name="103" xml:space="preserve">
     <value>Do you want to delete it ?</value>
   </data>
+  <data name="192" xml:space="preserve">
+    <value>Trail Version has been expired</value>
+  </data>
   <data name="500" xml:space="preserve">
     <value>Retype your password to confirmed it.</value>
   </data>

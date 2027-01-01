@@ -32,59 +32,75 @@ CREATE PROCEDURE [dbo].[usp_Generate_Salary]
 	@rdtProductionDate	datetime
 AS
 BEGIN
-	Declare	@lastMonth datetime,
+	Declare	@salaryDate datetime,
 			@salaryAmount money,
-			@PerStitch int = 1000000,
-			@remainingStitch bigint;
+			
+			@PerStitch int = 100000,
+			
+			@remainingStitch bigint,
+			@insProductionDate datetime,
+			@insEmployeeId int,
+			@insStitchCount int,
+			@currentProductionMonth datetime;
 	
+	Select	@insProductionDate = @rdtProductionDate,
+			@insStitchCount = @rbiStitchCount,
+			@insEmployeeId = @riEmployeeId
+
 	Select	Top 1
-			@lastMonth = [SalaryMonth],
+			@salaryDate = [SalaryMonth],
 			@salaryAmount = [SalaryAmount],
 			@remainingStitch = [RemainingStitch]
 	From	[Salary]
-	Where	[FkEmployeeId] = @riEmployeeId
+	Where	[FkEmployeeId] = @insEmployeeId
 	Order by [SalaryMonth] Desc;
 	
-	
-	-- if employee salary exist in some month
-	If @lastMonth is not Null
+
+	-- if employee salary exist in same month
+	If @salaryDate is not Null
 	Begin
+	
+		Set @salaryDate = DATEADD(Day, -DAY(@salaryDate)+1, @salaryDate);
+		Set @currentProductionMonth = DATEADD(Day, -DAY(@insProductionDate)+1, @insProductionDate);
+	
 		-- for same month
-		-- compare first date of this production month (get only date with removing time)
-		If ( DATEADD(Day, -DAY(Convert(Date, @lastMonth))+1, Convert(Date, @lastMonth)) =
-			 DATEADD(Day, -DAY(Convert(Date, @rdtProductionDate))+1, Convert(Date, @rdtProductionDate)) )
+		-- compare first date of this production month
+		If ( @salaryDate = @currentProductionMonth )
 		Begin
-			Set @salaryAmount = @salaryAmount + (((@remainingStitch + @rbiStitchCount) / @PerStitch) * 120)
-			Set @remainingStitch = (@remainingStitch + @rbiStitchCount) % @PerStitch
+			Set @salaryAmount = @salaryAmount + (((@remainingStitch + @insStitchCount) / @PerStitch) * 120)
+			Set @remainingStitch = (@remainingStitch + @insStitchCount) % @PerStitch
+			Set @insStitchCount = ((@remainingStitch + @insStitchCount) / @PerStitch) * @PerStitch
 			
 			Update	[Salary]
 			Set		[SalaryAmount] = @salaryAmount,
-					[SalaryMonth] = @rdtProductionDate,
-					[RemainingStitch] = @remainingStitch
-			Where	fkEmployeeId = @riEmployeeId
+					[SalaryMonth] = @insProductionDate,
+					[RemainingStitch] = @remainingStitch,
+					[StitchQuantity] = @insStitchCount
+			Where	fkEmployeeId = @insEmployeeId
 		End
 		-- for new month
 		-- compare first days of these months
-		Else If ( DATEADD(Day, -DAY(Convert(Date, @lastMonth))+1, Convert(Date, @lastMonth)) <
-				  DATEADD(Day, -DAY(Convert(Date, @rdtProductionDate))+1, Convert(Date, @rdtProductionDate)) )
+		Else If ( @salaryDate < @currentProductionMonth )
 		Begin
-			Set @salaryAmount = ((@remainingStitch + @rbiStitchCount) / @PerStitch) * 120
-			Set @remainingStitch = (@remainingStitch + @rbiStitchCount) % @PerStitch
-			
-			Insert	[Salary]([fkEmployeeId], [RemainingStitch], [SalaryAmount], [SalaryMonth])
-			Values	(@riEmployeeId, @remainingStitch, @salaryAmount, @rdtProductionDate)
+			Set @salaryAmount = ((@remainingStitch + @insStitchCount) / @PerStitch) * 120
+			Set @remainingStitch = (@remainingStitch + @insStitchCount) % @PerStitch
+			Set @insStitchCount = ((@remainingStitch + @insStitchCount) / @PerStitch) * @PerStitch
+
+			Insert	[Salary]([fkEmployeeId], [RemainingStitch], [StitchQuantity], [SalaryAmount], [SalaryMonth])
+			Values	(@insEmployeeId, @remainingStitch, @insStitchCount, @salaryAmount, @insProductionDate)
 		End
 	End
 	Else
 	Begin
-		Set @salaryAmount = ((@rbiStitchCount) / @PerStitch) * 120;
-		Set @remainingStitch = @rbiStitchCount % @PerStitch;
+		Set @salaryAmount = ((@insStitchCount) / @PerStitch) * 120;
+		Set @remainingStitch = @insStitchCount % @PerStitch;
+		Set @insStitchCount = (@insStitchCount / @PerStitch) * @PerStitch
 		
-		Insert	[Salary]([fkEmployeeId], [RemainingStitch], [SalaryAmount], [SalaryMonth])
-		Values	(@riEmployeeId, @remainingStitch, @salaryAmount, @rdtProductionDate)
+		Insert	[Salary]([fkEmployeeId], [RemainingStitch], [StitchQuantity], [SalaryAmount], [SalaryMonth])
+		Values	(@insEmployeeId, @remainingStitch, @insStitchCount, @salaryAmount, @insProductionDate)
 	End
 
 	-- if this is the day of salary generation
-	If( Day(@rdtProductionDate) = 28 )
-		exec [dbo].[usp_Set_FixSalary] @rdtProductionDate
+	--If( Day(@rdtProductionDate) = 28 )
+	--	exec [dbo].[usp_Set_FixSalary] @rdtProductionDate
 END

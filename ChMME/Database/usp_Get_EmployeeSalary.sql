@@ -33,8 +33,8 @@ BEGIN
 		Select	[SalaryMonth], [EmployeeName] + ' (E)' as 'EmployeeName', s.[SalaryAmount]
 		From	[Employee] e
 		Inner Join [Salary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
-		Where	(s.[SalaryMonth] >= DATEADD(Day, -DAY(Convert(Date, @rdtFromDate))+1, @rdtFromDate))
-		And		(s.[SalaryMonth] <= DATEADD(Day, -DAY(Convert(Date, @rdtToDate))+1, @rdtToDate))
+		Where	(s.[SalaryMonth] >= @rdtFromDate)
+		And		(s.[SalaryMonth] <= @rdtToDate)
 		Order By [EmployeeName]
 	End
 	-- get this employee expense only
@@ -44,8 +44,8 @@ BEGIN
 		From	[Employee] e
 		Inner Join [Salary] s	On s.[fkEmployeeId] = e.[PkEmployeeId]
 		Where	e.[PkEmployeeId] = s.[FkEmployeeId]		
-		And		(s.[SalaryMonth] >= DATEADD(Day, -DAY(Convert(Date, @rdtFromDate))+1, @rdtFromDate))
-		And		(s.[SalaryMonth] <= DATEADD(Day, -DAY(Convert(Date, @rdtToDate))+1, @rdtToDate))
+		And		(s.[SalaryMonth] >= @rdtFromDate)
+		And		(s.[SalaryMonth] <= @rdtToDate)
 		Order By [EmployeeName]
 	End
 END

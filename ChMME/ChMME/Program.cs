@@ -52,17 +52,36 @@ namespace ChMME
                 return;
             }
             */
-            frmLogin login = new frmLogin();
 
-            while (!MdiInformer.IsLogin && login.DialogResult != DialogResult.Cancel)
+            object reader = BaseBusiness.ChocosDb.ExecuteScalar(SPsName.Is_TrailExpired, DateTime.Now);
+            
+            // if 10days passed
+            if (reader.ToString() == "1")
             {
-                login.ShowDialog();
+                MessageBox.Show(HelperFunction.GetMessageById(192));
+                Application.Exit();
+                return;
             }
 
-            if (MdiInformer.IsLogin)
-                Application.Run(new mdiMain());
+            else
+            {
+                frmLogin login = new frmLogin();
 
-            //Application.Run(new Form1());
+                while (!MdiInformer.IsLogin && login.DialogResult != DialogResult.Cancel)
+                {
+                    login.ShowDialog();
+                }
+
+                if (MdiInformer.IsLogin)
+                {
+                    try
+                    {
+                        Application.Run(new mdiMain());
+                    }
+                    catch (Exception exp)
+                    { MessageBox.Show(exp.Message); }
+                }
+            }
         }
     }
 }

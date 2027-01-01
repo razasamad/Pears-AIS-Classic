@@ -30,9 +30,6 @@ AS
 BEGIN
 	Declare	@monthRange int
 	
-	-- count months difference
-	Set @monthRange = DATEDIFF(Month, Convert(Date, @rdtFromDate), Convert(Date, @rdtToDate))
-	
 	-- get fix expense only
 	If ( @rbFixExpenseOnly = 1 )
 		Select * From [dbo].[udf_Get_FixExpense](@rdtFromDate, @rdtToDate)

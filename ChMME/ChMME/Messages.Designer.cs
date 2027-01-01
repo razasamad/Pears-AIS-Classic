@@ -88,6 +88,15 @@ namespace ChMME {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Trail Version has been expired.
+        /// </summary>
+        public static string _192 {
+            get {
+                return ResourceManager.GetString("192", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Retype your password to confirmed it..
         /// </summary>
         public static string _500 {

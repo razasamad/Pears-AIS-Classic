@@ -83,7 +83,7 @@ namespace ChMME
                         emp.IsHelper = bool.Parse(row["IsHelper"].ToString());
 
                         if (EmployeeBusiness.SaveEmployee(emp))
-                            MessageBox.Show(HelperFunction.GetMessageById(990), HelperFunction.GetMessageById(100));
+                            MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
                     }
                     // insert
                     else
@@ -100,7 +100,7 @@ namespace ChMME
                         emp.IsHelper = rbtnYes.Checked;
 
                         if (EmployeeBusiness.SaveEmployee(emp))
-                            MessageBox.Show(HelperFunction.GetMessageById(990), HelperFunction.GetMessageById(100));
+                            MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
 
                         tsbtnAdd_Click(sender, e);
                     }

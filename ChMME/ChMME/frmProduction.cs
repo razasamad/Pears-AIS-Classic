@@ -32,16 +32,16 @@ namespace ChMME
 
             try
             {
-                DataTable helperTable = EmployeeBusiness.GetEmployees();
+                DataTable helperTable = EmployeeBusiness.GetEmployees(employeeType: 1);
                 DataRow row = helperTable.NewRow();
                 row["pkEmployeeId"] = -1;
                 row["EmployeeName"] = "[No]";
                 helperTable.Rows.InsertAt(row, 0);
 
-                DataTable operatorTable = EmployeeBusiness.GetEmployees();
+                DataTable operatorTable = EmployeeBusiness.GetEmployees(employeeType: 0);
                 row = operatorTable.NewRow();
                 row["pkEmployeeId"] = -1;
-                row["EmployeeName"] = "[All]";
+                row["EmployeeName"] = "[Select Operator]";
                 operatorTable.Rows.InsertAt(row, 0);
 
                 helperBindingSource.DataSource = helperTable;
@@ -125,7 +125,7 @@ namespace ChMME
                     production.TotalAmount = decimal.Parse(lblTotalAmount.Text);
 
                     if (ProductionBusiness.SaveProduction(production))
-                        MessageBox.Show(HelperFunction.GetMessageById(990), HelperFunction.GetMessageById(100));
+                        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
                 }
                 // insert
                 else
@@ -155,7 +155,7 @@ namespace ChMME
                     production.Shift = (shiftRadioButton.Enabled == true) ? true : false;
 
                     if (ProductionBusiness.SaveProduction(production))
-                        MessageBox.Show(HelperFunction.GetMessageById(990), HelperFunction.GetMessageById(100));
+                        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
 
                     tsbtnAdd_Click(sender, e);
                 }
@@ -390,11 +390,14 @@ namespace ChMME
         private void SetTotal()
         {
             long a = (currentStitchTextBox.Text.Trim() != string.Empty) ? long.Parse(currentStitchTextBox.Text) : 0;
+            
             long b = (previousStitchTextBox.Text.Trim() != string.Empty) ? long.Parse(previousStitchTextBox.Text) : 0;
 
             totalStitchTextBox.Text = (a + b).ToString();
 
-            decimal total = (decimal.Parse(totalStitchTextBox.Text) / int.Parse(lblXYZ.Text)) * decimal.Parse(lblCostPerXYZstitches.Text);
+            //decimal total = (decimal.Parse(totalStitchTextBox.Text) / int.Parse(lblXYZ.Text)) * decimal.Parse(lblCostPerXYZstitches.Text);
+
+            decimal total = (Convert.ToDecimal(a) / int.Parse(lblXYZ.Text)) * decimal.Parse(lblCostPerXYZstitches.Text);
             lblTotalAmount.Text = decimal.Round(total, 2).ToString();
         }
     }

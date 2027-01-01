@@ -22,10 +22,10 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static DataTable GetEmployees(string employeeCode = "", string employeeName = "")
+        public static DataTable GetEmployees(string employeeCode = "", string employeeName = "", int employeeType = -1)
         {
             DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_Employee, employeeCode.Trim(), employeeName.Trim()).Tables[0];
+                ChocosDb.ExecuteDataSet(SPsName.Get_Employee, employeeCode.Trim(), employeeName.Trim(), employeeType).Tables[0];
 
             return table;
         }

@@ -23,11 +23,13 @@ Who            Date           Description
 -- Procedure Block
 CREATE PROCEDURE [dbo].[usp_Get_Employee]
 		@rvcEmployeeCode	varchar(8),
-		@rvcEmployeeName	varchar(50)
+		@rvcEmployeeName	varchar(50),		
+		@riEmployeeType		int
 AS
 BEGIN
 	Select	*
 	From	[Employee]
 	Where	(@rvcEmployeeCode = '' Or [EmployeeCode] like '%' + @rvcEmployeeCode)
 	And		(@rvcEmployeeName = '' Or [EmployeeName] like '%' + @rvcEmployeeName + '%')
+	And		(@riEmployeeType = -1 Or [IsHelper] = @riEmployeeType)
 END

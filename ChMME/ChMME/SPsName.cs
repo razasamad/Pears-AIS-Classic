@@ -35,6 +35,7 @@ namespace ChMME
         /// </summary>
         public const string Get_SystemInstallation = "usp_Get_SystemInstallation";
         public const string Set_SystemInstallation = "usp_Set_SystemInstallation";
+        public const string Is_TrailExpired = "usp_TrailExpired";
 
         /// <summary>
         /// Login

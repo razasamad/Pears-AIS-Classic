@@ -20,6 +20,7 @@ namespace ChMME
             }
             else
             {
+                _openWindows[windowName].Refresh();
                 _openWindows[windowName].Activate();
             }
         }

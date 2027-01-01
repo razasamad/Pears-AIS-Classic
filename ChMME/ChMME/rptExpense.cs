@@ -20,8 +20,8 @@ namespace ChMME
         private void rptExpense_Load(object sender, EventArgs e)
         {
             WindowState = FormWindowState.Maximized;
-            dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
-            dtpkrToDate.Text = DateTime.Now.ToString();
+            //dtpkrFromDate.Text = DateTime.Now.AddDays(-30).ToString();
+            dtpkrToDate.Text = dtpkrFromDate.Text = DateTime.Now.ToString();
 
             FillExpense();
         }
@@ -56,6 +56,12 @@ namespace ChMME
         private List<Expense> ReportSource(bool GetEmployeeSalaryOnly = false)
         {
             List<Expense> list = null;
+            DateTime fromDate = dtpkrFromDate.Value.AddDays(-dtpkrFromDate.Value.Day + 1);
+
+            DateTime tmpMonth = dtpkrToDate.Value.AddMonths(1);
+            tmpMonth = tmpMonth.AddDays(-tmpMonth.Day);
+
+            DateTime toDate = tmpMonth;
 
             // get selected employee salary record
             if (GetEmployeeSalaryOnly)
@@ -67,11 +73,11 @@ namespace ChMME
                 if (tscboExpense.SelectedIndex > 2)
                     expense = int.Parse(employeeList[tscboExpense.SelectedIndex - 3].ToString());
 
-                list = ExpenseBusiness.GetEmployeeSalaryPrint(dtpkrFromDate.Value, dtpkrToDate.Value, expense);
+                list = ExpenseBusiness.GetEmployeeSalaryPrint(fromDate, toDate, expense);
             }
             else
             {
-                list = ExpenseBusiness.GetAllExpensePrint(dtpkrFromDate.Value, dtpkrToDate.Value, tscboExpense.SelectedIndex == 1);
+                list = ExpenseBusiness.GetAllExpensePrint(fromDate, toDate, tscboExpense.SelectedIndex == 1);
             }
 
             return list;
@@ -79,17 +85,17 @@ namespace ChMME
 
         private void FillExpense()
         {
-            DataTable table = EmployeeBusiness.GetEmployees();
+            //DataTable table = EmployeeBusiness.GetEmployees();
 
             tscboExpense.Items.Add("All Expenses");
             tscboExpense.Items.Add("All Fix Expenses");
             tscboExpense.Items.Add("All Employee Salary");
 
-            foreach (DataRow row in table.Rows)
-            {
-                tscboExpense.Items.Add(row["EmployeeName"].ToString());
-                employeeList.Add(row["pkEmployeeId"].ToString());
-            }
+            //foreach (DataRow row in table.Rows)
+            //{
+            //    tscboExpense.Items.Add(row["EmployeeName"].ToString());
+            //    employeeList.Add(row["pkEmployeeId"].ToString());
+            //}
 
             tscboExpense.SelectedIndex = 0;
         }
