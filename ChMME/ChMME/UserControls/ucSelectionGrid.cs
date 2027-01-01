@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using System.Drawing;
 using WinFrm = System.Windows.Forms;
 
 namespace ChMME.UserControls
@@ -9,14 +10,14 @@ namespace ChMME.UserControls
         // an event to handle above delegate
         public event CallBackEvent ParentMethodCall;
 
-        public enum ControlType { PartyDesign, OrderStitch, Normal };
+        public enum ControlType { PartyDesign, OrderStitch, Normal, DataEntry };
         private DataTable _DataSource;
         private int _SelectedKeyID;
         private string _KeyColumnName;
         private object[] _Stitches;
         private double _Rates;
         private ControlType _CurrentUseAs;
-        
+
         public double Rates
         {
             get { return _Rates; }
@@ -47,8 +48,14 @@ namespace ChMME.UserControls
             _CurrentUseAs = ControlType.Normal;
         }
 
-        public ucSelectionGrid(ControlType usingAs)
+        public ucSelectionGrid(string controlTitle)
             : this()
+        {
+            tslblControlName.Text = controlTitle;
+        }
+
+        public ucSelectionGrid(ControlType usingAs, string controlTitle)
+            : this(controlTitle)
         {
             _CurrentUseAs = usingAs;
         }
@@ -56,6 +63,16 @@ namespace ChMME.UserControls
         public WinFrm.DataGridView Grid
         {
             get { return grdPartyDesignList; }
+        }
+
+        public void LoadIntoParent(WinFrm.Control parentControl)
+        {
+            parentControl.Controls.Clear();
+            parentControl.Controls.Add(this);
+            Grid.ClearSelection();
+            Size = new Size(parentControl.Size.Width, parentControl.Size.Height);
+            //Dock = WinFrm.DockStyle.Fill;
+            Show();
         }
 
         private void ucPartyDesign_Load(object sender, EventArgs e)
@@ -80,7 +97,7 @@ namespace ChMME.UserControls
 
         public void grdPartyDesignList_CellMouseClick(object sender, WinFrm.DataGridViewCellMouseEventArgs e)
         {
-            if (grdPartyDesignList.Rows.Count > 0 && e.RowIndex >= 0)
+            if (_CurrentUseAs != ControlType.DataEntry && grdPartyDesignList.Rows.Count > 0 && e.RowIndex >= 0)
             {
                 _SelectedKeyID = Convert.ToInt32(grdPartyDesignList.Rows[e.RowIndex].Cells[_KeyColumnName].Value);
 

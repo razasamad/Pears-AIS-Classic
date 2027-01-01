@@ -22,9 +22,10 @@ Who            Date           Description
 ****************************************************************/ 
 -- Procedure Block
 CREATE PROCEDURE usp_Get_ReceivePayment
-	  @riInvoiceNumber	varchar(10),
-      @rdtFromDate		datetime,
-      @rdtToDate		datetime
+	  @riReceivingNumber	varchar(10),
+      @rdtFromDate			datetime,
+      @rdtToDate			datetime,
+      @riPartyID			int
 AS
 BEGIN
 	-- get only date part from DateTime
@@ -38,19 +39,24 @@ BEGIN
 	
 	
 	-- get all employee expense
-	If @riInvoiceNumber = ''
+	If @riReceivingNumber = ''
 	Begin
 	
-		Select	RP.[PkReceivePaymentID],I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],
-				Cast(RP.[ReceivedAmount] as decimal(10,2)) 'ReceivedAmount',
-				RP.[ReceivingDate],
-				Cast(RP.[ReceivingBalance] as decimal(10,2)) 'ReceivingBalance'
+		Select	RP.[PkReceivePaymentID]
+				, P.[PartyName], RP.[ReceivingNumber]
+				, Cast(RP.[ReceivedAmount] as decimal(10,2)) 'ReceivedAmount',
+				RP.[ReceivingDate]
 		From	[ReceivePayment] RP
-		Inner Join	[Invoice] I	On I.[PkInvoiceID] = RP.[FkInvoiceID]
-		Inner Join	[Order] O	On O.[PkOrderID] = I.[FkOrderID]
-		Inner Join	[Party] P	On P.[PkPartyID] = O.[FkPartyID]
+		
+		Inner Join	[PartyBalance] PB	On PB.[FkReceivePaymentID] = RP.[PkReceivePaymentID]
+		Inner Join	[ReceivePaymentLines] RPL	On RPL.[FkReceivePaymentID] = RP.[PkReceivePaymentID]
+		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesignID] = PB.[FkPartyDesignID]
+		Inner Join	[Party] P	On P.[PkPartyID] = PD.[FkPartyID]
+		
 		Where	(Convert(datetime, cast(RP.[ReceivingDate] as CHAR(11))) >= @dtFromDate)
 		And		(Convert(datetime, cast(RP.[ReceivingDate] as CHAR(11))) <= @dtToDate)
+		And		P.[PkPartyID] = @riPartyID
+		
 		Order By P.[PartyName]
 		
 	End
@@ -58,15 +64,20 @@ BEGIN
 	Else
 	Begin
 	
-		Select	RP.[PkReceivePaymentID],I.[InvoiceNumber],O.[OrderNumber],P.[PartyName],
-				Cast(RP.[ReceivedAmount] as decimal(10,2)) 'ReceivedAmount',
-				RP.[ReceivingDate],
-				Cast(RP.[ReceivingBalance] as decimal(10,2)) 'ReceivingBalance'
+		Select	RP.[PkReceivePaymentID]
+				, P.[PartyName], RP.[ReceivingNumber]
+				, Cast(RP.[ReceivedAmount] as decimal(10,2)) 'ReceivedAmount',
+				RP.[ReceivingDate]
 		From	[ReceivePayment] RP
-		Inner Join	[Invoice] I	On I.[PkInvoiceID] = RP.[FkInvoiceID]
-		Inner Join	[Order] O	On O.[PkOrderID] = I.[FkOrderID]
-		Inner Join	[Party] P	On P.[PkPartyID] = O.[FkPartyID]
-		Where	I.[InvoiceNumber] = @riInvoiceNumber
+		
+		Inner Join	[PartyBalance] PB	On PB.[FkReceivePaymentID] = RP.[PkReceivePaymentID]
+		Inner Join	[ReceivePaymentLines] RPL	On RPL.[FkReceivePaymentID] = RP.[PkReceivePaymentID]
+		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesignID] = PB.[FkPartyDesignID]
+		Inner Join	[Party] P	On P.[PkPartyID] = PD.[FkPartyID]
+		
+		Where	RP.[ReceivingNumber] = @riReceivingNumber
+		And		P.[PkPartyID] = @riPartyID
+		
 		Order By P.[PartyName]
 		
 	End

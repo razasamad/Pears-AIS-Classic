@@ -1,0 +1,45 @@
+﻿using System;
+using System.Data;
+using System.Windows.Forms;
+using ChMME.BLL;
+
+namespace ChMME
+{
+    public partial class frmCostCalculation : Form
+    {
+        public frmCostCalculation()
+        {
+            InitializeComponent();
+        }
+
+        private void frmCostCalculation_Load(object sender, EventArgs e)
+        {
+            WindowState = FormWindowState.Maximized;
+        }
+
+        private void frmCostCalculation_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            MdiInformer.CloseWindow(MdiInformer.Windows.CostCalculation);
+        }
+
+        private void btnFind_Click(object sender, EventArgs e)
+        {
+            DataTable table = ProductionBusiness.GetCostCalculation(productionTextBox.Text);
+            costCalculationPrintBindingSource.DataSource = table;
+
+            if (table.Rows.Count > 0)
+            {
+                lblNoRecord.Visible = false;
+                productionDateTextBox.DataBindings[0].FormatString = "dd MMM, yyyy";
+
+                totalCostTextBox.Text = (Convert.ToInt32(consumedThreadCostTextBox.Text)
+                                        + Convert.ToInt32(consumedZariCostTextBox.Text)
+                                        + Convert.ToInt32(consumedSequenceCostTextBox.Text)).ToString();
+            }
+            else
+            {
+                lblNoRecord.Visible = true;
+            }
+        }
+    }
+}

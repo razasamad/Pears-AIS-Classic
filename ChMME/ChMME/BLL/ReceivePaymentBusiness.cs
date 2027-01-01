@@ -27,9 +27,9 @@ namespace ChMME.BLL
             return receive;
         }
 
-        public static DataTable GetReceivePayment(DateTime fromDate, DateTime toDate, string invoiceNumber = "")
+        public static DataTable GetReceivePayment(DateTime fromDate, DateTime toDate, string receivingNumber = "", int partyID = -1)
         {
-            return ChocosDb.ExecuteDataSet(SPsName.Get_ReceivePayment, invoiceNumber, fromDate, toDate).Tables[0];
+            return ChocosDb.ExecuteDataSet(SPsName.Get_ReceivePayment, receivingNumber, fromDate, toDate, partyID).Tables[0];
         }
 
         public static DataTable GetReceivePaymentLines(int partyID)
@@ -37,9 +37,9 @@ namespace ChMME.BLL
             return ChocosDb.ExecuteDataSet(SPsName.Get_ReceivePaymentLines, partyID).Tables[0];
         }
 
-        public static DataTable GetParty(string partyName)
+        public static DataTable GetParty(string partyName, int partyID = -1)
         {
-            return ChocosDb.ExecuteDataSet(CommandType.Text, string.Format(SQLQuries.Get_Party, partyName)).Tables[0];
+            return ChocosDb.ExecuteDataSet(CommandType.Text, string.Format(SQLQuries.Get_Party, partyName, partyID)).Tables[0];
         }
 
         public static DataTable GetReceivePaymentBalanceSheet(string invoiceNumber = "")

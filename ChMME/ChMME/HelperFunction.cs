@@ -1,17 +1,33 @@
-﻿using System.Text;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Drawing.Printing;
 using System.Reflection;
 using System.Resources;
-using System.Windows.Forms;
-using Microsoft.Reporting.WinForms;
-using System.Drawing.Printing;
-using System.Text;
-using System;
 using System.Security.Cryptography;
+using System.Text;
+using System.Windows.Forms;
+using ChMME.BLL;
+using ChMME.UserControls;
+using Microsoft.Reporting.WinForms;
 
 namespace ChMME
 {
-    abstract class HelperFunction
+    class HelperFunction
     {
+        #region Members
+        private List<Control> _ControlList = new List<Control>();
+        #endregion
+
+        #region Properties
+        public List<Control> ControlList
+        {
+            get { return _ControlList; }
+            set { _ControlList = value; }
+        }
+        #endregion
+
+        #region Static Methods
         public static string GetSHA1(string text)
         {
             UnicodeEncoding UE = new UnicodeEncoding();
@@ -158,5 +174,118 @@ namespace ChMME
         {
             return Convert.ToDouble((totalStitch / 1000) * rate) * 2.77;
         }
+        #endregion
+
+        #region Class Methods
+        /// <summary>
+        /// Clear registered controls' value
+        /// </summary>
+        public void ClearControls()
+        {
+            foreach (Control c in _ControlList)
+            {
+                try
+                {
+                    switch (c.GetType().Name)
+                    {
+                        case "TextBox":
+                            c.Text = string.Empty;
+                            break;
+                        case "ComboBox":
+                            (c as ComboBox).SelectedIndex = 0;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                catch (Exception excep)
+                {
+                    MessageBox.Show(excep.Message);
+                }
+            }
+        }
+
+        public void RegisterControls(Control panelControl)
+        {
+            foreach (Control c in panelControl.Controls)
+            {
+                try
+                {
+                    switch (c.GetType().Name)
+                    {
+                        case "TextBox":
+                            ControlList.Add(c);
+                            break;
+                        case "ComboBox":
+                            ControlList.Add(c);
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                catch (Exception excep)
+                {
+                    MessageBox.Show(excep.Message);
+                }
+            }
+        }
+
+        public void TrimAllText()
+        {
+            foreach (Control c in _ControlList)
+            {
+                try
+                {
+                    c.Text = c.Text.Trim();
+                }
+                catch (Exception excep)
+                {
+                    MessageBox.Show(excep.Message);
+                }
+            }
+        }
+        #endregion
+
+        /* Business Calculations */
+        #region Business Calculations
+        public static DataTable ShowOrderGrid(ucSelectionGrid ucPartyDesign, ucSelectionGrid ucOrderStitch)
+        {
+            DataTable table = new DataTable();
+
+            if (ucPartyDesign.DataSource.Rows.Count > 0)
+            {
+                table = OrderBusiness.GetOrder(PartyDesignID: ucPartyDesign.SelectedKeyID);
+                int[] stitchColumn = new int[6];
+                int count = 0;
+
+                // get required column list
+                foreach (DataColumn col in table.Columns)
+                {
+                    if (col.ColumnName.ToLower().EndsWith("stitch") || col.ColumnName.ToLower().StartsWith("stitch"))
+                    {
+                        stitchColumn[count] = table.Columns.IndexOf(col.ColumnName);
+
+                        table.Columns[stitchColumn[count]].ColumnName =
+                            (table.Columns[stitchColumn[count]].ColumnName == "StitchQuantity") ?
+                            "TotalStitch" :
+                            col.ColumnName.Replace("Stitch", string.Empty);
+
+                        count++;
+                    }
+                }
+                int index = table.Columns.Count;
+                // remove non-required columns
+                for (count = index - 1; count < index && count >= 0; count--)
+                {
+                    if (!table.Columns[count].ColumnName.ToLower().StartsWith("pk") && Array.BinarySearch(stitchColumn, count) < 0)
+                        table.Columns.RemoveAt(count);
+
+                    index = table.Columns.Count;
+                }
+            }
+
+            return table;
+        }
+        #endregion
     }
 }

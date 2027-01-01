@@ -156,88 +156,89 @@
     <Compile Include="Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmCostCalculation.cs">
+    <Compile Include="Forms\Screen\frmPurchasePrice.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmCostCalculation.Designer.cs">
+    <Compile Include="Forms\Screen\frmPurchasePrice.Designer.cs">
+      <DependentUpon>frmPurchasePrice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formulae.cs" />
+    <Compile Include="Forms\Screen\frmCostCalculation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Screen\frmCostCalculation.Designer.cs">
       <DependentUpon>frmCostCalculation.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmEmployee.cs">
+    <Compile Include="Forms\Screen\frmEmployee.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmEmployee.Designer.cs">
+    <Compile Include="Forms\Screen\frmEmployee.Designer.cs">
       <DependentUpon>frmEmployee.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmExpensePmt.cs">
+    <Compile Include="Forms\Screen\frmExpensePmt.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmExpensePmt.Designer.cs">
+    <Compile Include="Forms\Screen\frmExpensePmt.Designer.cs">
       <DependentUpon>frmExpensePmt.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmInvoice.cs">
+    <Compile Include="Forms\Screen\frmInvoice.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInvoice.Designer.cs">
+    <Compile Include="Forms\Screen\frmInvoice.Designer.cs">
       <DependentUpon>frmInvoice.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmInvoiceBalanceSheet.cs">
+    <Compile Include="Forms\Screen\frmOrderBalanceSheet.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInvoiceBalanceSheet.Designer.cs">
-      <DependentUpon>frmInvoiceBalanceSheet.cs</DependentUpon>
+    <Compile Include="Forms\Screen\frmOrderBalanceSheet.Designer.cs">
+      <DependentUpon>frmOrderBalanceSheet.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmLogin.cs">
+    <Compile Include="Forms\Screen\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmLogin.Designer.cs">
+    <Compile Include="Forms\Screen\frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmNewPassword.cs">
+    <Compile Include="Forms\Screen\frmNewPassword.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmNewPassword.Designer.cs">
+    <Compile Include="Forms\Screen\frmNewPassword.Designer.cs">
       <DependentUpon>frmNewPassword.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmOrder.cs">
+    <Compile Include="Forms\Screen\frmOrder.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmOrder.Designer.cs">
+    <Compile Include="Forms\Screen\frmOrder.Designer.cs">
       <DependentUpon>frmOrder.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmReceivingBalanceSheet.cs">
+    <Compile Include="Forms\Screen\frmPaidSalaryBalanceSheet.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmReceivingBalanceSheet.Designer.cs">
-      <DependentUpon>frmReceivingBalanceSheet.cs</DependentUpon>
-    </Compile>
-    <Compile Include="frmPaidSalaryBalanceSheet.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmPaidSalaryBalanceSheet.Designer.cs">
+    <Compile Include="Forms\Screen\frmPaidSalaryBalanceSheet.Designer.cs">
       <DependentUpon>frmPaidSalaryBalanceSheet.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmSalaryPaymentPolicy.cs">
+    <Compile Include="Forms\Screen\frmSalaryPaymentPolicy.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSalaryPaymentPolicy.Designer.cs">
+    <Compile Include="Forms\Screen\frmSalaryPaymentPolicy.Designer.cs">
       <DependentUpon>frmSalaryPaymentPolicy.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmProduction.cs">
+    <Compile Include="Forms\Screen\frmProduction.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmProduction.Designer.cs">
+    <Compile Include="Forms\Screen\frmProduction.Designer.cs">
       <DependentUpon>frmProduction.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmReceivePmt.cs">
+    <Compile Include="Forms\Screen\frmReceivePmt.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmReceivePmt.Designer.cs">
+    <Compile Include="Forms\Screen\frmReceivePmt.Designer.cs">
       <DependentUpon>frmReceivePmt.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmSalaryPmt.cs">
+    <Compile Include="Forms\Screen\frmSalaryPmt.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSalaryPmt.Designer.cs">
+    <Compile Include="Forms\Screen\frmSalaryPmt.Designer.cs">
       <DependentUpon>frmSalaryPmt.cs</DependentUpon>
     </Compile>
     <Compile Include="HelperFunction.cs" />
@@ -253,6 +254,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Messages.resx</DependentUpon>
     </Compile>
+    <Compile Include="Conventions.cs" />
     <Compile Include="Program.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -262,52 +264,52 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="rptCostCal.cs">
+    <Compile Include="Forms\Report\rptCostCal.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="rptCostCal.Designer.cs">
+    <Compile Include="Forms\Report\rptCostCal.Designer.cs">
       <DependentUpon>rptCostCal.cs</DependentUpon>
     </Compile>
-    <Compile Include="rptExpense.cs">
+    <Compile Include="Forms\Report\rptExpense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="rptExpense.Designer.cs">
+    <Compile Include="Forms\Report\rptExpense.Designer.cs">
       <DependentUpon>rptExpense.cs</DependentUpon>
     </Compile>
-    <Compile Include="rptInvoice.cs">
+    <Compile Include="Forms\Report\rptInvoice.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="rptInvoice.Designer.cs">
+    <Compile Include="Forms\Report\rptInvoice.Designer.cs">
       <DependentUpon>rptInvoice.cs</DependentUpon>
     </Compile>
-    <Compile Include="rptInvoiceBalance.cs">
+    <Compile Include="Forms\Report\rptInvoiceBalance.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="rptInvoiceBalance.Designer.cs">
+    <Compile Include="Forms\Report\rptInvoiceBalance.Designer.cs">
       <DependentUpon>rptInvoiceBalance.cs</DependentUpon>
     </Compile>
-    <Compile Include="rptOrder.cs">
+    <Compile Include="Forms\Report\rptOrder.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="rptOrder.Designer.cs">
+    <Compile Include="Forms\Report\rptOrder.Designer.cs">
       <DependentUpon>rptOrder.cs</DependentUpon>
     </Compile>
-    <Compile Include="rptPaidSalaryBalanceSheet.cs">
+    <Compile Include="Forms\Report\rptPaidSalaryBalanceSheet.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="rptPaidSalaryBalanceSheet.Designer.cs">
+    <Compile Include="Forms\Report\rptPaidSalaryBalanceSheet.Designer.cs">
       <DependentUpon>rptPaidSalaryBalanceSheet.cs</DependentUpon>
     </Compile>
-    <Compile Include="rptProduction.cs">
+    <Compile Include="Forms\Report\rptProduction.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="rptProduction.Designer.cs">
+    <Compile Include="Forms\Report\rptProduction.Designer.cs">
       <DependentUpon>rptProduction.cs</DependentUpon>
     </Compile>
-    <Compile Include="rptReceivingBalance.cs">
+    <Compile Include="Forms\Report\rptReceivingBalance.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="rptReceivingBalance.Designer.cs">
+    <Compile Include="Forms\Report\rptReceivingBalance.Designer.cs">
       <DependentUpon>rptReceivingBalance.cs</DependentUpon>
     </Compile>
     <Compile Include="SPsName.cs" />
@@ -317,6 +319,18 @@
     </Compile>
     <Compile Include="UserControls\ControlBO\DesignItem.cs" />
     <Compile Include="UserControls\ControlBO\DesignList.cs" />
+    <Compile Include="Forms\frmSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSearch.Designer.cs">
+      <DependentUpon>frmSearch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTopControlsStrip.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\ucTopControlsStrip.Designer.cs">
+      <DependentUpon>ucTopControlsStrip.cs</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\ucDesignDescription.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -329,88 +343,88 @@
     <Compile Include="UserControls\ucSelectionGrid.Designer.cs">
       <DependentUpon>ucSelectionGrid.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="rptCostCal.resx">
+    <EmbeddedResource Include="Forms\Screen\frmPurchasePrice.resx">
+      <DependentUpon>frmPurchasePrice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Report\rptCostCal.resx">
       <DependentUpon>rptCostCal.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptInvoiceBalanceSheet.rdlc" />
-    <EmbeddedResource Include="rptExpense.rdlc">
+    <EmbeddedResource Include="Reports\rptInvoiceBalanceSheet.rdlc" />
+    <EmbeddedResource Include="Reports\rptExpense.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptExpense.resx">
+    <EmbeddedResource Include="Forms\Report\rptExpense.resx">
       <DependentUpon>rptExpense.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptInvoiceBalance.resx">
+    <EmbeddedResource Include="Forms\Report\rptInvoiceBalance.resx">
       <DependentUpon>rptInvoiceBalance.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptMonthlySalarySheet.rdlc" />
+    <EmbeddedResource Include="Reports\rptMonthlySalarySheet.rdlc" />
     <EmbeddedResource Include="dlgAbout.resx">
       <DependentUpon>dlgAbout.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmCostCalculation.resx">
+    <EmbeddedResource Include="Forms\Screen\frmCostCalculation.resx">
       <DependentUpon>frmCostCalculation.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmEmployee.resx">
+    <EmbeddedResource Include="Forms\Screen\frmEmployee.resx">
       <DependentUpon>frmEmployee.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmExpensePmt.resx">
+    <EmbeddedResource Include="Forms\Screen\frmExpensePmt.resx">
       <DependentUpon>frmExpensePmt.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInvoice.resx">
+    <EmbeddedResource Include="Forms\Screen\frmInvoice.resx">
       <DependentUpon>frmInvoice.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInvoiceBalanceSheet.resx">
-      <DependentUpon>frmInvoiceBalanceSheet.cs</DependentUpon>
+    <EmbeddedResource Include="Forms\Screen\frmOrderBalanceSheet.resx">
+      <DependentUpon>frmOrderBalanceSheet.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmLogin.resx">
+    <EmbeddedResource Include="Forms\Screen\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmNewPassword.resx">
+    <EmbeddedResource Include="Forms\Screen\frmNewPassword.resx">
       <DependentUpon>frmNewPassword.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmOrder.resx">
+    <EmbeddedResource Include="Forms\Screen\frmOrder.resx">
       <DependentUpon>frmOrder.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmReceivingBalanceSheet.resx">
-      <DependentUpon>frmReceivingBalanceSheet.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmPaidSalaryBalanceSheet.resx">
+    <EmbeddedResource Include="Forms\Screen\frmPaidSalaryBalanceSheet.resx">
       <DependentUpon>frmPaidSalaryBalanceSheet.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSalaryPaymentPolicy.resx">
+    <EmbeddedResource Include="Forms\Screen\frmSalaryPaymentPolicy.resx">
       <DependentUpon>frmSalaryPaymentPolicy.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmProduction.resx">
+    <EmbeddedResource Include="Forms\Screen\frmProduction.resx">
       <DependentUpon>frmProduction.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmReceivePmt.resx">
+    <EmbeddedResource Include="Forms\Screen\frmReceivePmt.resx">
       <DependentUpon>frmReceivePmt.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSalaryPmt.resx">
+    <EmbeddedResource Include="Forms\Screen\frmSalaryPmt.resx">
       <DependentUpon>frmSalaryPmt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="mdiMain.resx">
       <DependentUpon>mdiMain.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptPaidSalaryBalanceSheet.rdlc" />
-    <EmbeddedResource Include="rptInvoice.rdlc" />
-    <EmbeddedResource Include="rptCostCalculation.rdlc">
+    <EmbeddedResource Include="Reports\rptPaidSalaryBalanceSheet.rdlc" />
+    <EmbeddedResource Include="Reports\rptInvoice.rdlc" />
+    <EmbeddedResource Include="Reports\rptCostCalculation.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptInvoice.resx">
+    <EmbeddedResource Include="Forms\Report\rptInvoice.resx">
       <DependentUpon>rptInvoice.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptPaidSalaryBalanceSheet.resx">
+    <EmbeddedResource Include="Forms\Report\rptPaidSalaryBalanceSheet.resx">
       <DependentUpon>rptPaidSalaryBalanceSheet.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptProduction.rdlc">
+    <EmbeddedResource Include="Reports\rptProduction.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptOrder.rdlc" />
-    <EmbeddedResource Include="rptOrder.resx">
+    <EmbeddedResource Include="Reports\rptOrder.rdlc" />
+    <EmbeddedResource Include="Forms\Report\rptOrder.resx">
       <DependentUpon>rptOrder.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptProduction.resx">
+    <EmbeddedResource Include="Forms\Report\rptProduction.resx">
       <DependentUpon>rptProduction.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Messages.resx">
@@ -423,17 +437,20 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="rptReceivingBalance.rdlc">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="rptReceivingBalance.resx">
+    <EmbeddedResource Include="Forms\Report\rptReceivingBalance.resx">
       <DependentUpon>rptReceivingBalance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSearch.resx">
+      <DependentUpon>frmSearch.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\ucDesignDescription.resx">
       <DependentUpon>ucDesignDescription.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\ucSelectionGrid.resx">
       <DependentUpon>ucSelectionGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\ucTopControlsStrip.resx">
+      <DependentUpon>ucTopControlsStrip.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="app.config" />
     <None Include="dsInvoiceReport.xsc">
@@ -563,11 +580,7 @@
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Forms\Report\" />
-    <Folder Include="Forms\Screen\" />
-    <Folder Include="Reports\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

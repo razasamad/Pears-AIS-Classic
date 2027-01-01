@@ -1,0 +1,194 @@
+﻿namespace ChMME
+{
+    partial class frmOrderBalanceSheet
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.tsStandardBar = new System.Windows.Forms.ToolStrip();
+            this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
+            this.grdSearchResult = new System.Windows.Forms.DataGridView();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.pnlPartyNames = new System.Windows.Forms.Panel();
+            this.btnFind = new System.Windows.Forms.Button();
+            this.pnlDesigns = new System.Windows.Forms.Panel();
+            this.lblNoRecord = new System.Windows.Forms.Label();
+            this.tsStandardBar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.grdSearchResult)).BeginInit();
+            this.panel1.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // tsStandardBar
+            // 
+            this.tsStandardBar.BackColor = System.Drawing.Color.Transparent;
+            this.tsStandardBar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.tsStandardBar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            this.tsStandardBar.ImageScalingSize = new System.Drawing.Size(32, 32);
+            this.tsStandardBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tslblFormName});
+            this.tsStandardBar.Location = new System.Drawing.Point(0, 0);
+            this.tsStandardBar.Name = "tsStandardBar";
+            this.tsStandardBar.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
+            this.tsStandardBar.Size = new System.Drawing.Size(1008, 36);
+            this.tsStandardBar.TabIndex = 46;
+            this.tsStandardBar.Text = "toolStrip1";
+            // 
+            // tslblFormName
+            // 
+            this.tslblFormName.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.tslblFormName.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tslblFormName.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.tslblFormName.Name = "tslblFormName";
+            this.tslblFormName.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
+            this.tslblFormName.Size = new System.Drawing.Size(224, 28);
+            this.tslblFormName.Text = "Order Balance Sheet";
+            // 
+            // grdSearchResult
+            // 
+            this.grdSearchResult.AllowUserToAddRows = false;
+            this.grdSearchResult.AllowUserToDeleteRows = false;
+            this.grdSearchResult.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.grdSearchResult.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.grdSearchResult.BackgroundColor = System.Drawing.Color.White;
+            this.grdSearchResult.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Sunken;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.LightGray;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.grdSearchResult.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.grdSearchResult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.grdSearchResult.DefaultCellStyle = dataGridViewCellStyle2;
+            this.grdSearchResult.EnableHeadersVisualStyles = false;
+            this.grdSearchResult.Location = new System.Drawing.Point(12, 244);
+            this.grdSearchResult.MultiSelect = false;
+            this.grdSearchResult.Name = "grdSearchResult";
+            this.grdSearchResult.ReadOnly = true;
+            this.grdSearchResult.RowHeadersVisible = false;
+            this.grdSearchResult.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            this.grdSearchResult.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            this.grdSearchResult.Size = new System.Drawing.Size(984, 315);
+            this.grdSearchResult.TabIndex = 53;
+            // 
+            // panel1
+            // 
+            this.panel1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.panel1.Controls.Add(this.pnlPartyNames);
+            this.panel1.Controls.Add(this.btnFind);
+            this.panel1.Controls.Add(this.pnlDesigns);
+            this.panel1.Controls.Add(this.lblNoRecord);
+            this.panel1.Location = new System.Drawing.Point(92, 39);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(825, 186);
+            this.panel1.TabIndex = 52;
+            // 
+            // pnlPartyNames
+            // 
+            this.pnlPartyNames.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.pnlPartyNames.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlPartyNames.Location = new System.Drawing.Point(29, 39);
+            this.pnlPartyNames.Name = "pnlPartyNames";
+            this.pnlPartyNames.Size = new System.Drawing.Size(330, 100);
+            this.pnlPartyNames.TabIndex = 54;
+            // 
+            // btnFind
+            // 
+            this.btnFind.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnFind.Location = new System.Drawing.Point(309, 147);
+            this.btnFind.Name = "btnFind";
+            this.btnFind.Size = new System.Drawing.Size(50, 22);
+            this.btnFind.TabIndex = 1;
+            this.btnFind.Text = "Find!";
+            this.btnFind.UseVisualStyleBackColor = true;
+            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
+            // 
+            // pnlDesigns
+            // 
+            this.pnlDesigns.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.pnlDesigns.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlDesigns.Location = new System.Drawing.Point(375, 39);
+            this.pnlDesigns.Name = "pnlDesigns";
+            this.pnlDesigns.Size = new System.Drawing.Size(420, 130);
+            this.pnlDesigns.TabIndex = 55;
+            // 
+            // lblNoRecord
+            // 
+            this.lblNoRecord.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.lblNoRecord.BackColor = System.Drawing.Color.White;
+            this.lblNoRecord.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNoRecord.ForeColor = System.Drawing.Color.Maroon;
+            this.lblNoRecord.Location = new System.Drawing.Point(26, 14);
+            this.lblNoRecord.Name = "lblNoRecord";
+            this.lblNoRecord.Size = new System.Drawing.Size(140, 16);
+            this.lblNoRecord.TabIndex = 0;
+            this.lblNoRecord.Text = "No Record Found!";
+            this.lblNoRecord.Visible = false;
+            // 
+            // frmOrderBalanceSheet
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.White;
+            this.ClientSize = new System.Drawing.Size(1008, 702);
+            this.Controls.Add(this.grdSearchResult);
+            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.tsStandardBar);
+            this.Name = "frmOrderBalanceSheet";
+            this.Text = "OrderBalanceSheet";
+            this.Load += new System.EventHandler(this.frmOrderBalanceSheet_Load);
+            this.tsStandardBar.ResumeLayout(false);
+            this.tsStandardBar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.grdSearchResult)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.ToolStrip tsStandardBar;
+        private System.Windows.Forms.ToolStripLabel tslblFormName;
+        private System.Windows.Forms.DataGridView grdSearchResult;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Button btnFind;
+        private System.Windows.Forms.Label lblNoRecord;
+        private System.Windows.Forms.Panel pnlPartyNames;
+        private System.Windows.Forms.Panel pnlDesigns;
+
+    }
+}

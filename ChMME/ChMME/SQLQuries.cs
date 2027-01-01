@@ -6,7 +6,7 @@ namespace ChMME
     {
         StringBuilder cmd = new StringBuilder();
 
-        public const string Get_Party = "Select PkPartyID, PartyName From Party Where '{0}' = '' Or PartyName like '{0}'";
+        public const string Get_Party = "Select PkPartyID, PartyName From Party Where '{0}' = '' Or PartyName like '{0}' And {1} <= 0 Or PkPartyID = {1}";
 
         public const string Get_OrderInvoice =
                                         "Select Odr.OrderCost, IsNull(SUM(Inv.InvoiceAmount),0) 'PrevInvoiceAmt' " +

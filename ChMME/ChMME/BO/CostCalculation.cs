@@ -35,25 +35,11 @@ namespace ChMME.BO
             set { _ConsumedSequenceCost = value; }
         }
 
-        double _ThreadPurchasePrice;
-        public double ThreadPurchasePrice
+        int _FkPurchasePriceID;
+        public int FkPurchasePriceID
         {
-            get { return _ThreadPurchasePrice; }
-            set { _ThreadPurchasePrice = value; }
-        }
-
-        double _ZariPurchasePrice;
-        public double ZariPurchasePrice
-        {
-            get { return _ZariPurchasePrice; }
-            set { _ZariPurchasePrice = value; }
-        }
-
-        double _SequencePurchasePrice;
-        public double SequencePurchasePrice
-        {
-            get { return _SequencePurchasePrice; }
-            set { _SequencePurchasePrice = value; }
+            get { return _FkPurchasePriceID; }
+            set { _FkPurchasePriceID = value; }
         }
 
         int _ConsumedThreadCones;

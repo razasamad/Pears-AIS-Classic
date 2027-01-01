@@ -43,11 +43,11 @@ BEGIN
 	Left Join	Invoice Inv	On Inv.[PkInvoiceID] = PB.[FkInvoiceID]
 	Left Join
 				(
-					Select	RPL.PkReceivePaymentLinesID, RPL.ReceiveAmount
+					Select	RP.PkReceivePaymentID, RPL.ReceiveAmount
 					From	ReceivePaymentLines RPL
 					Inner Join ReceivePayment RP	On RP.[PkReceivePaymentID] = RPL.[FkReceivePaymentID]
 				)[Paid]
-				On	Paid.PkReceivePaymentLinesID = PB.FkReceivePaymentLinesID
+				On	Paid.PkReceivePaymentID = PB.FkReceivePaymentID
 				
 	Where	Pty.[PkPartyID] = @riPartyID
 	Group By PD.[PkPartyDesignID], D.[DesignName], D.[DesignNumber], PD.[CostPerMStitches]

@@ -24,13 +24,15 @@ Who            Date           Description
 CREATE PROCEDURE usp_Get_Order
 		@rvcOrderNumber	varchar(10),
 		@rvcPartyName	varchar(50),
-		@riPartyDesignID int
+		@riPartyDesignID int,
+		@riOrderID	int
 AS
 BEGIN
 
 	Select	[PkOrderID],[OrderNumber],[OrderDate],P.[PartyName],[FkFabricID],F.[FabricName],[FabricLength],
-			D.[DesignNumber],D.[DesignName],[FabricColorQty],[StitchQuantity],O.[FkPartyDesignID],
+			D.[DesignNumber],D.[DesignName],[FabricColorQty],O.[FkPartyDesignID],
 			O.[FrontStitch],O.[BackStitch],O.[DamanStitch],O.[GalaStitch],O.[DopattaStitch],
+			[StitchQuantity],
 			Cast(PD.[CostPerMStitches] as decimal(12,2)) as CostPerMStitches,
 			Cast(O.[CostPerYard] as decimal(12,2)) as CostPerYard,
 			Cast(O.[CostPerRound] as decimal(12,2)) as CostPerRound,
@@ -42,8 +44,10 @@ BEGIN
 	Inner Join	[Party]		P	On P.[PkPartyID] = PD.[FkPartyID]
 	Inner Join	[Fabric]	F	On F.[PkFabricID] = O.[FkFabricID]
 	Inner Join	[Design]	D	On D.[PkDesignID] = PD.[FkDesignID]
+	
 	Where	(@rvcOrderNumber = '' Or O.[OrderNumber] like '%' + @rvcOrderNumber)
 	And		(@rvcPartyName = '' Or P.[PartyName] like '%' + @rvcPartyName + '%')
 	And		(@riPartyDesignID = 0 Or PD.PkPartyDesignID = @riPartyDesignID)
+	And		(@riOrderID <= 0 Or O.PkOrderID = @riOrderID)
 	
 END

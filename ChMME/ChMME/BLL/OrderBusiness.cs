@@ -1,5 +1,5 @@
-﻿using System.Data;
-using System;
+﻿using System;
+using System.Data;
 using ChMME.BO;
 
 namespace ChMME.BLL
@@ -29,10 +29,19 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static DataTable GetOrder(string orderNumber = "", string partyName = "", int PartyDesignID = 0)
+        public static DataTable GetOrder(string orderNumber = "", string partyName = "", int PartyDesignID = 0, int orderID = -1)
         {
             DataTable table =
-                ChocosDb.ExecuteDataSet(SPsName.Get_Order, orderNumber.Trim(), partyName.Trim(), PartyDesignID).Tables[0];
+                ChocosDb.ExecuteDataSet(SPsName.Get_Order, orderNumber.Trim(), partyName.Trim(), PartyDesignID, orderID).Tables[0];
+
+            return table;
+        }
+
+
+        public static DataTable GetOrderSheet(int partyDesignID)
+        {
+            DataTable table =
+                ChocosDb.ExecuteDataSet(SPsName.Get_PartyBalanceSheet, partyDesignID).Tables[0];
 
             return table;
         }

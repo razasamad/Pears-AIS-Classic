@@ -63,7 +63,7 @@ BEGIN
 		
 	/* begin HAS BEEN USED IN PRODUCTION */
 	If Exists (	Select	1	From	Production Pdt
-				Where	Pdt.FkExtensionOfProductionID = @riProductionID )
+				Where	Pdt.[FkMergedProductionID] = @riProductionID )
 	Begin
 		RaisError('This Production cannot be deleted. This Production is in use.',16,1)
 		Return

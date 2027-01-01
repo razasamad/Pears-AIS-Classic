@@ -10,6 +10,10 @@ namespace ChMME
     // with no parameter
     // and no return type
     public delegate void CallBackEvent();
+    public delegate bool DeleteRecord(int recordID);
+    public delegate void SaveRecord();
+    public delegate void SearchRecord();
+    public delegate void AddRecord();
 
     static class Program
     {
@@ -82,7 +86,7 @@ namespace ChMME
                     }
 
                     if (MdiInformer.IsLogin)*/
-                        Application.Run(new mdiMain());/*
+            Application.Run(new mdiMain());/*
                 }
             }
             catch (Exception exp)

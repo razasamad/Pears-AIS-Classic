@@ -49,11 +49,11 @@ BEGIN
 	Left Join	[Invoice] Inv On Inv.[PkInvoiceID] = PB.[FkInvoiceID]
 	Left Join	
 			(
-				Select	RP.[ReceivingNumber], RPL.[ReceiveAmount], RPL.[PkReceivePaymentLinesID]
+				Select	RP.[ReceivingNumber], RPL.[ReceiveAmount], RP.[PkReceivePaymentID]
 				From	[ReceivePayment] RP
 				Inner Join	[ReceivePaymentLines] RPL	On RPL.[FkReceivePaymentID] = RP.[PkReceivePaymentID]				
 			)
-			[Rcv] On [Rcv].[PkReceivePaymentLinesID] = PB.[FkReceivePaymentLinesID]
+			[Rcv] On [Rcv].[PkReceivePaymentID] = PB.[FkReceivePaymentID]
 			
 	Where	(@riPartyDesignID = 0 Or PD.[PkPartyDesignID] = @riPartyDesignID)
 	And		(@riPartyID = 0 Or PD.[FkPartyID] = @riPartyID)

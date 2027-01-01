@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Xml.Linq;
 
 namespace ChMME.BO
 {
@@ -32,6 +33,13 @@ namespace ChMME.BO
             set { _FkOrderID = value; }
         }
 
+        int _FkPartyDesignID;
+        public int FkPartyDesignID
+        {
+            get { return _FkPartyDesignID; }
+            set { _FkPartyDesignID = value; }
+        }
+
         DateTime _ProductionDate;
         public DateTime ProductionDate
         {
@@ -53,25 +61,18 @@ namespace ChMME.BO
             set { _ProductionNumber = value; }
         }
 
-        int _FkExtensionOfProductionID;
-        public int FkExtensionOfProductionID
+        int _FkMergedProductionID;
+        public int FkMergedProductionID
         {
-            get { return _FkExtensionOfProductionID; }
-            set { _FkExtensionOfProductionID = value; }
+            get { return _FkMergedProductionID; }
+            set { _FkMergedProductionID = value; }
         }
 
-        int _ExtensionOfProductionNumber;
-        public int ExtensionOfProductionNumber
+        int _MergedProductionNumber;
+        public int MergedProductionNumber
         {
-            get { return _ExtensionOfProductionNumber; }
-            set { _ExtensionOfProductionNumber = value; }
-        }
-
-        string _DesignDescription;
-        public string DesignDescription
-        {
-            get { return _DesignDescription; }
-            set { _DesignDescription = value; }
+            get { return _MergedProductionNumber; }
+            set { _MergedProductionNumber = value; }
         }
 
         int _CurrentStitch;
@@ -107,13 +108,6 @@ namespace ChMME.BO
         {
             get { return _MachineNumber; }
             set { _MachineNumber = value; }
-        }
-
-        int _NumberOfSuits;
-        public int NumberOfSuits
-        {
-            get { return _NumberOfSuits; }
-            set { _NumberOfSuits = value; }
         }
 
         int _SequenceQty;
@@ -156,6 +150,92 @@ namespace ChMME.BO
         {
             get { return _ColorShades; }
             set { _ColorShades = value; }
+        }
+
+        /* xml */
+        /// <summary>
+        /// Return a Production XML, but params must be passed in similar order
+        /// </summary>
+        /// <param name="paramList">
+        /// ProductionID, OperatorID, HelperID, OrderID, PartyDesignID, MergedProductionID,
+        /// ProductionDate, ProductionNumber, Shift
+        /// StitchPerYard, CurrentStitch, PreviousStitch, TotalStitch,
+        /// MachineNumber, HeadOff, CompletedNumberOfRounds, TotalYardsPrint,
+        /// SequenceQty, ZariQty,
+        /// Front, Back, Daman, Gala, Dopatta,
+        /// ColorShades in Sequence
+        /// ShadeQty in Sequence
+        /// <br/>
+        /// ConsumedThreadCost
+        /// ConsumedZariCost
+        /// ConsumedSequenceCost
+        /// ConsumedThreadQty
+        /// ConsumedZariQty
+        /// ConsumedSequenceQty
+        /// </param>
+        /// <returns>XML String</returns>
+        public static string GetProductionXml(params object[] paramList)
+        {
+            XElement production = new XElement("Production",
+                                    new XElement("ProductionID", paramList[0]),
+                                    new XElement("OperatorID", paramList[1]),
+                                    new XElement("HelperID", paramList[2]),
+                                    new XElement("OrderID", paramList[3]),
+                                    new XElement("PartyDesignID", paramList[4]),
+                                    new XElement("MergedProductionID", paramList[5]),
+
+                                    new XElement("ProductionDate", paramList[6]),
+                                    new XElement("ProductionNumber", paramList[7]),
+                                    new XElement("Shift", paramList[8]),
+
+                                    new XElement("StitchPerYard", paramList[9]),
+                                    new XElement("CurrentStitch", paramList[10]),
+                                    new XElement("PreviousStitch", paramList[11]),
+
+                                    new XElement("MachineNumber", paramList[12]),
+                                    new XElement("HeadOff", paramList[13]),
+                                    new XElement("CompletedNumberOfRounds", paramList[14]),
+                                    new XElement("TotalYardsPrint", paramList[15]),
+
+                                    new XElement("SequenceQty", paramList[16]),
+                                    new XElement("ZariQty", paramList[17]),
+
+                                    new XElement("Front", paramList[18]),
+                                    new XElement("Back", paramList[19]),
+                                    new XElement("Daman", paramList[20]),
+                                    new XElement("Gala", paramList[21]),
+                                    new XElement("Dopatta", paramList[22]),
+
+                                    new XElement("FrontRound", paramList[23]),
+                                    new XElement("BackRound", paramList[24]),
+                                    new XElement("DamanRound", paramList[25]),
+                                    new XElement("GalaRound", paramList[26]),
+                                    new XElement("DopattaRound", paramList[27]),
+
+                                    new XElement("ColorShade1", paramList[28]),
+                                    new XElement("ColorShade2", paramList[29]),
+                                    new XElement("ColorShade3", paramList[30]),
+                                    new XElement("ColorShade4", paramList[31]),
+                                    new XElement("ColorShade5", paramList[32]),
+
+                                    new XElement("Shade1Qty", paramList[33]),
+                                    new XElement("Shade2Qty", paramList[34]),
+                                    new XElement("Shade3Qty", paramList[35]),
+                                    new XElement("Shade4Qty", paramList[36]),
+                                    new XElement("Shade5Qty", paramList[37]),
+
+                                    new XElement("Cost",
+                                            new XElement("PurchasePriceID", paramList[38]),
+                                            new XElement("ConsumedThreadCost", paramList[39]),
+                                            new XElement("ConsumedZariCost", paramList[40]),
+                                            new XElement("ConsumedSequenceCost", paramList[41]),
+                                            new XElement("ConsumedThreadQty", paramList[42]),
+                                            new XElement("ConsumedZariQty", paramList[43]),
+                                            new XElement("ConsumedSequenceQty", paramList[44])
+                                        )
+                                    );
+
+            return production.ToString(SaveOptions.DisableFormatting);
         }
     }
 }

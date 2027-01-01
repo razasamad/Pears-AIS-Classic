@@ -98,12 +98,7 @@ namespace ChMME
         #region Sheets
         private void miInvoiceBalSheet_Click(object sender, EventArgs e)
         {
-            MdiInformer.OpenForm(new frmInvoiceBalanceSheet(), MdiInformer.Windows.InvoiceBalanceSheet, this);
-        }
-
-        private void miReceivingBalSheet_Click(object sender, EventArgs e)
-        {
-            MdiInformer.OpenForm(new frmReceivingBalanceSheet(), MdiInformer.Windows.ReceivePaymentBalanceSheet, this);
+            MdiInformer.OpenForm(new frmOrderBalanceSheet(), MdiInformer.Windows.InvoiceBalanceSheet, this);
         }
 
         private void miSalarySheet_Click(object sender, EventArgs e)
@@ -145,7 +140,7 @@ namespace ChMME
 
         private void miReceiveRpt_Click(object sender, EventArgs e)
         {
-            MdiInformer.OpenForm(new rptReceivingBalance(), MdiInformer.Windows.ReceivingBalanceReport, this);
+            //MdiInformer.OpenForm(new rptReceivingBalance(), MdiInformer.Windows.ReceivingBalanceReport, this);
         }
 
         private void miPaidSalBalRpt_Click(object sender, EventArgs e)

@@ -12,8 +12,15 @@ namespace ChMME.BLL
         {
             get
             {
-                return new SqlDatabase(ConfigurationManager.AppSettings["SQLEXPRESS2008"].ToString());
+                return new SqlDatabase(ConfigurationManager.AppSettings["PearsDatabase"].ToString());
             }
+        }
+
+        public static bool DeleteRecord(string tableName, int recordID)
+        {
+            int deleteCount = ChocosDb.ExecuteNonQuery(SPsName.Del_Record, tableName);
+
+            return deleteCount > 0;
         }
 
         public static string GetLastID(string tableName)

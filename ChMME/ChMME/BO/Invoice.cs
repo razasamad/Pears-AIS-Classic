@@ -11,8 +11,8 @@ namespace ChMME.BO
         int _PkInvoiceID;
         public int PkInvoiceID
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _PkInvoiceID; }
+            set { _PkInvoiceID = value; }
         }
 
         string _InvoiceNumber;
@@ -39,71 +39,71 @@ namespace ChMME.BO
         int _FkPartyDesignID;
         public int FkPartyDesignID
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _FkPartyDesignID; }
+            set { _FkPartyDesignID = value; }
         }
         
         int _BackDeliveredYards;
         public int BackDeliveredYards
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _BackDeliveredYards; }
+            set { _BackDeliveredYards = value; }
         }
         
         int _DamanDeliveredYards;
         public int DamanDeliveredYards
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _DamanDeliveredYards; }
+            set { _DamanDeliveredYards = value; }
         }
         
         int _GalaDeliveredYards;
         public int GalaDeliveredYards
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _GalaDeliveredYards; }
+            set { _GalaDeliveredYards = value; }
         }
         
         int _DopattaDeliveredYards;
         public int DopattaDeliveredYards
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _DopattaDeliveredYards; }
+            set { _DopattaDeliveredYards = value; }
         }
         
         int _FrontDeliveredYards;
         public int FrontDeliveredYards
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _FrontDeliveredYards; }
+            set { _FrontDeliveredYards = value; }
         }
         
         int _BackDeliveryCost;
         public int BackDeliveryCost
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _BackDeliveryCost; }
+            set { _BackDeliveryCost = value; }
         }
         
         int _DamanDeliveredCost;
         public int DamanDeliveredCost
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _DamanDeliveredCost; }
+            set { _DamanDeliveredCost = value; }
         }
         
         int _GalaDeliveredCost;
         public int GalaDeliveredCost
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _GalaDeliveredCost; }
+            set { _GalaDeliveredCost = value; }
         }
         
         int _DopattaDeliveredCost;
         public int DopattaDeliveredCost
         {
-            get { return _FrontDeliveredCost; }
-            set { _FrontDeliveredCost = value; }
+            get { return _DopattaDeliveredCost; }
+            set { _DopattaDeliveredCost = value; }
         }
         
         int _FrontDeliveredCost;

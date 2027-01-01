@@ -51,15 +51,18 @@ BEGIN
 		Select	Inv.[PkInvoiceID],
 				Inv.[InvoiceNumber],Inv.[InvoiceDate],Inv.[FkPartyDesignID],
 				Pty.[PartyName],
-				Inv.[BackDeliveredYards],Inv.[BackDeliveryCost],Inv.[DamanDeliveredCost],Inv.[DamanDeliveredYards],
+				Inv.[BackDeliveredYards],Inv.[BackDeliveredCost],Inv.[DamanDeliveredCost],Inv.[DamanDeliveredYards],
 				Inv.[DopattaDeliveredCost],Inv.[DopattaDeliveredYards],Inv.[FrontDeliveredCost],Inv.[FrontDeliveredYards],
 				Inv.[GalaDeliveredCost],Inv.[GalaDeliveredYards],
 				Cast(Inv.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
 		From	[Invoice] Inv
-		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesign] = Inv.[FkPartyDesignID]
+		
+		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesignID] = Inv.[FkPartyDesignID]
 		Inner Join	[Party] Pty	On Pty.[PkPartyID] = PD.[FkPartyID]
+		
 		Where	(@dtFromDate = '' Or Convert(datetime, cast(Inv.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
 		And		(@dtToDate = '' Or Convert(datetime, cast(Inv.[InvoiceDate] as CHAR(11))) <= @dtToDate)
+		
 		Order By Inv.[InvoiceDate] Desc
 		
 	End
@@ -70,16 +73,19 @@ BEGIN
 		Select	Inv.[PkInvoiceID],
 				Inv.[InvoiceNumber],Inv.[InvoiceDate],Inv.[FkPartyDesignID],
 				Pty.[PartyName],
-				Inv.[BackDeliveredYards],Inv.[BackDeliveryCost],Inv.[DamanDeliveredCost],Inv.[DamanDeliveredYards],
+				Inv.[BackDeliveredYards],Inv.[BackDeliveredCost],Inv.[DamanDeliveredCost],Inv.[DamanDeliveredYards],
 				Inv.[DopattaDeliveredCost],Inv.[DopattaDeliveredYards],Inv.[FrontDeliveredCost],Inv.[FrontDeliveredYards],
 				Inv.[GalaDeliveredCost],Inv.[GalaDeliveredYards],
 				Cast(Inv.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
 		From	[Invoice] Inv
-		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesign] = Inv.[FkPartyDesignID]
+		
+		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesignID] = Inv.[FkPartyDesignID]
 		Inner Join	[Party] Pty	On Pty.[PkPartyID] = PD.[FkPartyID]
+		
 		Where	(@dtFromDate = '' Or Convert(datetime, cast(Inv.[InvoiceDate] as CHAR(11))) >= @dtFromDate)
 		And		(@dtToDate = '' Or Convert(datetime, cast(Inv.[InvoiceDate] as CHAR(11))) <= @dtToDate)
 		And		Inv.[InvoiceNumber] like @riInvoiceNumber + '%'
+		
 		Order By Inv.[InvoiceDate] Desc
 		
 	End
