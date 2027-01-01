@@ -118,10 +118,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="100" xml:space="preserve">
-    <value>Employee record has been saved successfully</value>
+    <value>Record has been saved successfully</value>
   </data>
   <data name="101" xml:space="preserve">
-    <value>Employee record delete successfully</value>
+    <value>Record delete successfully</value>
   </data>
   <data name="103" xml:space="preserve">
     <value>Do you want to delete it ?</value>

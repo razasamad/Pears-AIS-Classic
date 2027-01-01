@@ -47,11 +47,18 @@ BEGIN
 
 
 	-- get all fixed values into a temp table
-	Select	PB.[ProcessDate]
-			, Ord.[OrderNumber],Ord.[OrderCost], cast(0 as money) RemOrder, cast(0 as money) NetOrderCost, cast(0 as money) AccOrderCost
+	Select	Ord.[OrderNumber],Ord.[OrderCost], cast(0 as money) RemOrder, cast(0 as money) NetOrderCost, cast(0 as money) AccOrderCost
 			, Inv.[InvoiceNumber],Inv.[InvoiceAmount], cast(0 as money) AccInvoiceAmt
 			, cast(0 as money) OrderBalance
 			, Paid.[ReceivingNumber],Paid.[ReceivedAmount], cast(0 as money) Balance, cast(0 as money) AccRcvAmt
+			, (
+				Select	
+						Case
+							When Ord.[OrderDate] is Null And Inv.[InvoiceDate] is Null Then Paid.[ReceivingDate]
+							When Ord.[OrderDate] is Null And Paid.[ReceivingDate] is Null Then Inv.[InvoiceDate]
+							When Paid.[ReceivingDate] is Null And Inv.[InvoiceDate] is Null Then Ord.[OrderDate]
+						End		
+			) 'ProcessDate'
 	Into	#PartyBalance
 	From	PartyBalance PB
 	

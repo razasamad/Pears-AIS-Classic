@@ -40,7 +40,7 @@ namespace ChMME
         private string Col_ZariPrice = "ZariPrice";
         private string Col_SequencePrice = "SequencePrice";
 
-        private string Col_TotalDesignStitch = "TotalStitch";
+        private string Col_TotalDesignStitch = "StitchQuantity";
         #endregion
 
         public frmProduction()
@@ -291,7 +291,7 @@ namespace ChMME
         {
             try
             {
-                _TotalDesignStitch = Convert.ToInt32(_ucOrderStitch.Grid.SelectedRows[0].Cells["TotalStitch"].Value);
+                _TotalDesignStitch = Convert.ToInt32(_ucOrderStitch.Grid.SelectedRows[0].Cells[Col_TotalDesignStitch].Value);
 
                 _ucDesignDesc.RoundCalculation(_ucOrderStitch, out _CurPro_TotSt);
 

@@ -25,12 +25,13 @@ As
 	SELECT	Odr.[OrderDate], Odr.[OrderNumber], Pty.[PartyName], Fab.[FabricName]
 		  , Odr.[FabricLength], Dgn.[DesignNumber], Dgn.[DesignName], Odr.[FabricColorQty],
 			(
-				Select	'Fr: ' + Cast([FrontStitch] as varchar)
-					  + 'Bk: ' + Cast([BackStitch] as varchar)
-					  + 'Dm: ' + Cast([DamanStitch] as varchar)
-					  + 'Ga: ' + Cast([GalaStitch] as varchar)
-					  + 'Dp: ' + Cast([DopattaStitch] as varchar)
-				From	[Order]
+				Select	'Fr: ' + Cast(SubOdr.[FrontStitch] as varchar)
+					  + 'Bk: ' + Cast(SubOdr.[BackStitch] as varchar)
+					  + 'Dm: ' + Cast(SubOdr.[DamanStitch] as varchar)
+					  + 'Ga: ' + Cast(SubOdr.[GalaStitch] as varchar)
+					  + 'Dp: ' + Cast(SubOdr.[DopattaStitch] as varchar)
+				From	[Order] SubOdr
+				Where	SubOdr.[PkOrderID] = Odr.[PkOrderID]
 			) as 'DesignDescription'
 		  , Odr.[StitchQuantity]
 		  , Cast(PDgn.[CostPerMStitches] as decimal(12,2)) as CostPer1KStitch

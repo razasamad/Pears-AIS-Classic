@@ -178,6 +178,13 @@ namespace ChMME
 
         public static void SetReportPrint(ReportViewer reportViewer, ReportDataSource sourceData, string reportName, params ReportParameter[] param)
         {
+            if (reportName.Equals("rptInvoiceBill") && param == null)
+            {
+                MessageBox.Show("No record found.");
+
+                return;
+            }
+
             reportName = string.Format("ChMME.Reports.{0}.rdlc", reportName);
 
             //reset the report viewer
@@ -302,7 +309,7 @@ namespace ChMME
 
                         table.Columns[stitchColumn[count]].ColumnName =
                             (table.Columns[stitchColumn[count]].ColumnName == "StitchQuantity") ?
-                            "TotalStitch" :
+                            "StitchQuantity" :
                             col.ColumnName.Replace("Stitch", string.Empty);
 
                         count++;

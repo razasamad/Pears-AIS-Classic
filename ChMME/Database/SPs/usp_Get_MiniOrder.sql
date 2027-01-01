@@ -27,13 +27,14 @@ CREATE PROCEDURE usp_Get_MiniOrder
 AS
 BEGIN
 
-	Select	Odr.[PkOrderID]
+	Select	Top(1)
+			Odr.[PkOrderID]
 		  , Odr.[FrontStitch] 'Front'
 		  , Odr.[BackStitch] 'Back'
 		  , Odr.[DamanStitch] 'Daman'
 		  , Odr.[GalaStitch] 'Gala'
 		  , Odr.[DopattaStitch] 'Dopatta'
-		  , Prod.[TotalStitch]
+		  , Odr.[StitchQuantity]
 			
 	From	[Order] Odr	
 	Inner Join	[Production] Prod	On Prod.[FkOrderID] = Odr.[PkOrderID]

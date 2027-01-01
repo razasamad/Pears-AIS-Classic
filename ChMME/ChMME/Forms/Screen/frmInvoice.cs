@@ -112,12 +112,21 @@ namespace ChMME
                     _ucOrderStitch.Grid.DataSource = ProductionBusiness.GetProductionOrderSearch(orderID: KeyID);
                     _ucOrderStitch.SelectedKeyID = KeyID;
 
+                    // fill design stitch
                     FillSelectedValues(_ucOrderStitch.RefreshOrderStitches());
                     _ucOrderStitch.Grid.ClearSelection();
+                    _ucPartyDesign.Grid.ClearSelection();
 
                     _ucPartyDesign.RefreshDesignRates();
 
-                    btnCalculate_Click(null, null);
+
+                    double prevInvoiceAmt = 0;
+                    double orderCost = GetOrderCost(out prevInvoiceAmt);
+                    double currentInvoiceAmt = CalculateInvoiceAmount();
+
+                    invoiceAmountTextBox.Text = HelperFunction.GetUpto2Decimals(currentInvoiceAmt).ToString();
+                    prevInvoiceTotalTextbox.Text = prevInvoiceAmt.ToString();
+                    orderCostTextBox.Text = orderCost.ToString();
                 }
             }
             catch (Exception exp)
@@ -149,18 +158,49 @@ namespace ChMME
             double prevInvoiceAmt = 0;
             double currentInvoiceAmt = 0;
 
+            orderCost = GetOrderCost(out prevInvoiceAmt);
+            currentInvoiceAmt = CalculateInvoiceAmount();
+
+            invoiceAmountTextBox.Text = HelperFunction.GetUpto2Decimals(currentInvoiceAmt).ToString();
+            prevInvoiceTotalTextbox.Text = prevInvoiceAmt.ToString();
+            orderCostTextBox.Text = orderCost.ToString();
+
+            _isAllowedToSave = true;
+
+            // Check, Is values exceeding??
+            if (orderCost > 0 && orderCost < (prevInvoiceAmt + currentInvoiceAmt))
+            {
+                _isAllowedToSave = false;
+                MessageBox.Show("Invoice Amount is exceeding by Order Cost.");
+
+                return;
+            }
+        }
+
+        private void frmInvoice_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            MdiInformer.CloseWindow(MdiInformer.Windows.InvoiceBill);
+        }
+
+        private void frmInvoice_Load(object sender, EventArgs e)
+        {
+            helpHandler.ClearControls();
+            HelperFunction.SetSearchControlColor(invoiceNumberTextBox);
+
+            btnPick.Enabled = false;
+            pnlOrderStitch.Visible = false;
+
+            WindowState = FormWindowState.Maximized;
+        }
+        #endregion
+
+        #region Methods
+        private double CalculateInvoiceAmount()
+        {
+            double invoiceAmount = 0;
+
             try
             {
-                // check is invoice exceeding by Order Cost
-                using (IDataReader reader = OrderBusiness.GetOrderInvoice(_ucOrderStitch.SelectedKeyID))
-                {
-                    while (reader.Read())
-                    {
-                        orderCost = Convert.ToDouble(reader["OrderCost"]);
-                        prevInvoiceAmt = Convert.ToDouble(reader["PrevInvoiceAmt"]);
-                    }
-                }
-
                 double front = Convert.ToInt32(frontTextBox.Text);
                 double back = Convert.ToInt32(backTextBox.Text);
                 double daman = Convert.ToInt32(damanTextBox.Text);
@@ -210,56 +250,46 @@ namespace ChMME
 
 
                 // get total delivery Amount
-                double invoiceAmount = HelperFunction.GetUpto2Decimals(
+                invoiceAmount = HelperFunction.GetUpto2Decimals(
                                                 (front * frontYard) +
                                                 (back * backYard) +
                                                 (daman * damanYard) +
                                                 (dopatta * dopattaYard) +
                                                 (gala * galaYard));
+            }
+            catch (Exception excp)
+            {
+                MessageBox.Show(excp.Message);
+            }
 
-                invoiceAmountTextBox.Text = invoiceAmount.ToString();
+            return invoiceAmount;
+        }
 
+        private double GetOrderCost(out double prevInvoiceAmt)
+        {
+            double orderCost = 0;
+            prevInvoiceAmt = 0;
 
-                // Check, Is values exceeding??
-                currentInvoiceAmt = HelperFunction.GetUpto2Decimals(invoiceAmountTextBox.Text);
-
-                prevInvoiceTotalTextbox.Text = prevInvoiceAmt.ToString();
-                orderCostTextBox.Text = orderCost.ToString();
-
-                _isAllowedToSave = true;
-
-                if (orderCost > 0 && orderCost < (prevInvoiceAmt + currentInvoiceAmt))
+            try
+            {
+                // check is invoice exceeding by Order Cost
+                using (IDataReader reader = OrderBusiness.GetOrderInvoice(_ucOrderStitch.SelectedKeyID))
                 {
-                    _isAllowedToSave = false;
-                    MessageBox.Show("Invoice Amount is exceeding by Order Cost.");
-
-                    return;
+                    while (reader.Read())
+                    {
+                        orderCost = Convert.ToDouble(reader["OrderCost"]);
+                        prevInvoiceAmt = Convert.ToDouble(reader["PrevInvoiceAmt"]);
+                    }
                 }
             }
             catch (Exception excp)
             {
                 MessageBox.Show(excp.Message);
             }
+
+            return orderCost;
         }
 
-        private void frmInvoice_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            MdiInformer.CloseWindow(MdiInformer.Windows.InvoiceBill);
-        }
-
-        private void frmInvoice_Load(object sender, EventArgs e)
-        {
-            helpHandler.ClearControls();
-            HelperFunction.SetSearchControlColor(invoiceNumberTextBox);
-
-            btnPick.Enabled = false;
-            pnlOrderStitch.Visible = false;
-
-            WindowState = FormWindowState.Maximized;
-        }
-        #endregion
-
-        #region Methods
         public void ShowOrderGrid()
         {
             pnlOrderStitch.Visible = true;

@@ -31,6 +31,7 @@ BEGIN
 		  , Pro.[ProductionDate]
 		  , Pro.[Shift]
 		  , Pro.[ProductionNumber]
+		  , Pro.[StitchPerYard]
 		  
 		  ,	ExtPro.[ProductionNumber] as MergedProductionNumber
 		  , Pro.[CurrentStitch]

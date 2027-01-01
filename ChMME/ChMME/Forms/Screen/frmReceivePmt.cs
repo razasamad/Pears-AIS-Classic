@@ -153,11 +153,7 @@ namespace ChMME
 
             _ucInvoiceLines = new ucSelectionGrid("Invoice Lines");
             _ucInvoiceLines.DataSource = ReceivePaymentBusiness.GetReceivePaymentLines(_ucParties.SelectedKeyID);
-            pnlInvoiceLines.Controls.Clear();
-            pnlInvoiceLines.Controls.Add(_ucInvoiceLines);
-            _ucInvoiceLines.Size = new System.Drawing.Size(pnlInvoiceLines.Size.Width, pnlPartyNames.Size.Height);
-            _ucInvoiceLines.Grid.ClearSelection();
-            _ucInvoiceLines.Show();
+            _ucInvoiceLines.LoadIntoParent(pnlInvoiceLines);
         }
 
         private void btnPaid_Click(object sender, EventArgs e)
