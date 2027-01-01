@@ -28,11 +28,23 @@ CREATE PROCEDURE [dbo].[usp_Get_BillingView]
 		@rdtToDate		datetime
 AS
 BEGIN
-	Select	[BillNumber],[BillingDate],[PartyName],[FabricName],[FabricLength],[DesignNumber],[DesignName],[DesignColor]
-			,[DesignDescription],[StitchQuantity],[CostPerStitch],[CostPerYard],[TotalRounds],[TotalCost]
+	Select	[BillNumber]
+      ,[BillingDate]
+      ,[PartyName]
+      ,[FabricName]
+      ,[FabricLength]
+      ,[DesignNumber]
+      ,[DesignName]
+      ,[DesignColor]
+      ,[DesignDescription]
+      ,[StitchQuantity]
+      ,[CostPerStitch]
+      ,[CostPerYard]
+      ,[TotalRounds]
+      ,[TotalCost]
 	From	vwBilling
 	Where	(@rvcBillNumber = '' Or [BillNumber] like '%' + @rvcBillNumber)
 	And		(@rvcPartyName = '' Or [PartyName] like '%' + @rvcPartyName + '%')
-	And		Convert(datetime, cast([BillingDate] as char(11))) >= Convert(datetime, cast(@rdtFromDate as char(11)))
-	And		Convert(datetime, cast([BillingDate] as char(11))) <= Convert(datetime, cast(@rdtToDate as char(11)))
+	And		[BillingDate] >= @rdtFromDate
+	And		[BillingDate] <= @rdtToDate
 END

@@ -54,14 +54,10 @@ namespace ChMME
         {
             List<Expense> list = null;
 
-            DateTime fromDate = dtpkrFromDate.Value;
-            DateTime toDate = dtpkrToDate.Value;
+            DateTime baseDate = dtpkrFromDate.Value;
 
-            // from day of From-Month
-            fromDate = fromDate.AddDays(-fromDate.Day + 1);
-
-            // to last day of To-Month
-            toDate = toDate.AddMonths(1).AddDays(-toDate.Day);
+            DateTime fromDate = baseDate.AddDays(-baseDate.Day + 1);
+            DateTime toDate = baseDate.AddMonths(1).AddDays(-baseDate.Day);
 
 
             list = ExpenseBusiness.GetAllExpensePrint(fromDate, toDate);

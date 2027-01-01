@@ -114,7 +114,7 @@ namespace ChMME
         {
             try
             {
-                ExpenseBusiness.DeleteExpense(selectedValue);
+                ExpenseBusiness.DeleteSalary(selectedValue);
                 selectedValue = 0;
                 grdSearch.Rows.RemoveAt(grdSearch.SelectedRows[0].Index);
             }

@@ -29,14 +29,30 @@ CREATE PROCEDURE [dbo].[usp_Get_ProductionView]
       @rdtToDate		datetime
 AS
 BEGIN
-
-	Select	[ProductionNumber],[BillNumber],[MachineNumber],[Operator],[Helper],[Shift],[ProductionDate],[PartyName],[ColorCode],[DesignDescription]
-			,[Zari],[Sequence],[NumberOfRounds],[CurrentStitch],[HeadOff],[NumberOfSuits],[TotalYard] 
+	Select	
+      [ProductionNumber]
+      ,[BillNumber]
+      ,[MachineNumber]
+      ,[Operator]
+      ,[Helper]
+      ,[Shift]
+      ,[ProductionDate]
+      ,[PartyName]
+      ,[ColorCode]
+      ,[DesignDescription]
+      ,[Zari]
+      ,[Sequence]
+      ,[NumberOfRounds]
+      ,[CurrentStitch]
+      ,[HeadOff]
+      ,[NumberOfSuits]
+      ,[TotalYard]
+      
 	From	[vwProduction] p
 	Where	(@rvcOperator = '' Or p.[Operator] like '%' + @rvcOperator + '%')
 	And		(@rvcHelper = '' Or p.[Helper] like '%' + @rvcHelper + '%')
 	And		(@rvcPartyName = '' Or p.[PartyName] like '%' + @rvcPartyName + '%')
-	And		Convert(datetime, cast([ProductionDate] as char(11))) >= Convert(datetime, cast(@rdtFromDate as char(11)))
-	And		Convert(datetime, cast([ProductionDate] as char(11))) <= Convert(datetime, cast(@rdtToDate as char(11)))
+	And		[ProductionDate] >= @rdtFromDate
+	And		[ProductionDate] <= @rdtToDate
 	
 END

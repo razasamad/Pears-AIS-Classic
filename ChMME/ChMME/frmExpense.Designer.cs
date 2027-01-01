@@ -45,9 +45,9 @@
             this.grdSearch = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
             this.expenseDateDateTimePicker = new System.Windows.Forms.DateTimePicker();
-            this.inAccountOfTextBox = new System.Windows.Forms.TextBox();
             this.expenseAmountTextBox = new System.Windows.Forms.TextBox();
             this.salariedEmployeeBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.inAccountOfTextBox = new System.Windows.Forms.TextBox();
             operatorNameLabel = new System.Windows.Forms.Label();
             productionDateLabel = new System.Windows.Forms.Label();
             label1 = new System.Windows.Forms.Label();
@@ -72,12 +72,12 @@
             // productionDateLabel
             // 
             productionDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            productionDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            productionDateLabel.Location = new System.Drawing.Point(330, 32);
+            productionDateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            productionDateLabel.Location = new System.Drawing.Point(342, 32);
             productionDateLabel.Name = "productionDateLabel";
-            productionDateLabel.Size = new System.Drawing.Size(119, 16);
+            productionDateLabel.Size = new System.Drawing.Size(107, 16);
             productionDateLabel.TabIndex = 49;
-            productionDateLabel.Text = "Expense Date:";
+            productionDateLabel.Text = "Production Date:";
             productionDateLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // label1
@@ -228,22 +228,12 @@
             // expenseDateDateTimePicker
             // 
             this.expenseDateDateTimePicker.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.expenseDateDateTimePicker.CalendarMonthBackground = System.Drawing.Color.Khaki;
             this.expenseDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.expenseDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.expenseDateDateTimePicker.Location = new System.Drawing.Point(465, 32);
             this.expenseDateDateTimePicker.Name = "expenseDateDateTimePicker";
             this.expenseDateDateTimePicker.Size = new System.Drawing.Size(202, 22);
             this.expenseDateDateTimePicker.TabIndex = 50;
-            // 
-            // inAccountOfTextBox
-            // 
-            this.inAccountOfTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.inAccountOfTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.inAccountOfTextBox.Location = new System.Drawing.Point(465, 71);
-            this.inAccountOfTextBox.Name = "inAccountOfTextBox";
-            this.inAccountOfTextBox.Size = new System.Drawing.Size(202, 22);
-            this.inAccountOfTextBox.TabIndex = 52;
             // 
             // expenseAmountTextBox
             // 
@@ -257,6 +247,15 @@
             // salariedEmployeeBindingSource
             // 
             this.salariedEmployeeBindingSource.DataSource = typeof(ChMME.BO.Employee);
+            // 
+            // inAccountOfTextBox
+            // 
+            this.inAccountOfTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.inAccountOfTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.inAccountOfTextBox.Location = new System.Drawing.Point(465, 71);
+            this.inAccountOfTextBox.Name = "inAccountOfTextBox";
+            this.inAccountOfTextBox.Size = new System.Drawing.Size(202, 22);
+            this.inAccountOfTextBox.TabIndex = 52;
             // 
             // frmExpense
             // 
