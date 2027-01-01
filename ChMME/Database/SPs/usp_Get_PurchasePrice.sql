@@ -28,7 +28,7 @@ BEGIN
 
 	Select	*
 	From	[PurchasePrice]
-	Where	(@riPurchasePrice <= 0 Or [PkPurchaseProductionID] = @riPurchasePrice)			
-	Order By PkPurchaseProductionID
+	Where	(@riPurchasePrice <= 0 Or [PkPurchasePriceID] = @riPurchasePrice)			
+	Order By [PkPurchasePriceID]
 	
 END

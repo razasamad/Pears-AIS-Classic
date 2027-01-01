@@ -237,5 +237,23 @@ namespace ChMME.BO
 
             return production.ToString(SaveOptions.DisableFormatting);
         }
+
+
+        /// <summary>
+        /// Return a Purchase Price XML, but params must be passed in similar order
+        /// </summary>
+        /// <param name="paramList">ThreadPrice, ZariPrice, SequencePrice, Date</param>
+        /// <returns>XML String</returns>
+        public static string GetPurchasePriceXml(params object[] paramList)
+        {
+            XElement purchasePrice = new XElement("PurchasePrice",
+                                    new XAttribute("ThreadPrice", paramList[0]),
+                                    new XAttribute("ZariPrice", paramList[1]),
+                                    new XAttribute("SequencePrice", paramList[2]),
+                                    new XAttribute("Date", paramList[3])
+                                    );
+
+            return purchasePrice.ToString(SaveOptions.DisableFormatting);
+        }
     }
 }

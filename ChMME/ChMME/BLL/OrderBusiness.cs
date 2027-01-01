@@ -22,13 +22,6 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static bool DeleteOrder(int orderID)
-        {
-            int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Del_Order, orderID);
-
-            return affectedRows > 0;
-        }
-
         public static DataTable GetOrder(string orderNumber = "", string partyName = "", int PartyDesignID = 0, int orderID = -1)
         {
             DataTable table =

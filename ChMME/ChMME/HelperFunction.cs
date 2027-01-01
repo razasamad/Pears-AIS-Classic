@@ -192,7 +192,9 @@ namespace ChMME
                             c.Text = string.Empty;
                             break;
                         case "ComboBox":
-                            (c as ComboBox).SelectedIndex = 0;
+                            ComboBox cmb = (c as ComboBox);
+                            if (cmb.Items.Count > 0)
+                                (cmb).SelectedIndex = 0;
                             break;
                         default:
                             break;

@@ -44,7 +44,7 @@
             // 
             // InvoiceBalanceSheetPrintBindingSource
             // 
-            this.InvoiceBalanceSheetPrintBindingSource.DataSource = typeof(ChMME.BO.InvoiceBalanceSheetPrint);
+            this.InvoiceBalanceSheetPrintBindingSource.DataSource = typeof(ChMME.BO.OrderBalanceSheetPrint);
             // 
             // tslblReport
             // 

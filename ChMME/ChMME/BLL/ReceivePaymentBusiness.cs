@@ -54,13 +54,5 @@ namespace ChMME.BLL
 
             return result > 0;
         }
-
-        public static bool DeleteReceivePayment(int receivePaymentId)
-        {
-            int result = -1;
-            result = ChocosDb.ExecuteNonQuery(SPsName.Del_ReceivePayment, receivePaymentId);
-
-            return result > 0;
-        }
     }
 }

@@ -26,5 +26,10 @@ namespace ChMME
         {
 
         }
+
+        protected virtual void SyncRecord()
+        {
+
+        }
     }
 }

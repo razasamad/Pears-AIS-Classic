@@ -46,6 +46,7 @@
             System.Windows.Forms.Label label1;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmOrder));
             this.pnlBody = new System.Windows.Forms.Panel();
+            this.btnCalculate = new System.Windows.Forms.Button();
             this.pnlDesignDesc = new System.Windows.Forms.Panel();
             this.orderNumberTextBox = new System.Windows.Forms.TextBox();
             this.orderBindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -251,6 +252,7 @@
             // 
             // pnlBody
             // 
+            this.pnlBody.Controls.Add(this.btnCalculate);
             this.pnlBody.Controls.Add(this.pnlDesignDesc);
             this.pnlBody.Controls.Add(this.orderNumberTextBox);
             this.pnlBody.Controls.Add(this.partyNameTextBox);
@@ -284,8 +286,20 @@
             this.pnlBody.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlBody.Location = new System.Drawing.Point(0, 44);
             this.pnlBody.Name = "pnlBody";
-            this.pnlBody.Size = new System.Drawing.Size(1008, 354);
+            this.pnlBody.Size = new System.Drawing.Size(1008, 382);
             this.pnlBody.TabIndex = 0;
+            // 
+            // btnCalculate
+            // 
+            this.btnCalculate.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnCalculate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCalculate.Location = new System.Drawing.Point(381, 337);
+            this.btnCalculate.Name = "btnCalculate";
+            this.btnCalculate.Size = new System.Drawing.Size(72, 23);
+            this.btnCalculate.TabIndex = 114;
+            this.btnCalculate.Text = "Calculate";
+            this.btnCalculate.UseVisualStyleBackColor = true;
+            this.btnCalculate.Click += new System.EventHandler(this.btnCalculate_Click);
             // 
             // pnlDesignDesc
             // 
@@ -293,7 +307,7 @@
             this.pnlDesignDesc.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlDesignDesc.Location = new System.Drawing.Point(293, 204);
             this.pnlDesignDesc.Name = "pnlDesignDesc";
-            this.pnlDesignDesc.Size = new System.Drawing.Size(160, 134);
+            this.pnlDesignDesc.Size = new System.Drawing.Size(160, 127);
             this.pnlDesignDesc.TabIndex = 9;
             // 
             // orderNumberTextBox
@@ -435,9 +449,10 @@
             // orderDateDateTimePicker
             // 
             this.orderDateDateTimePicker.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.orderDateDateTimePicker.CustomFormat = "MMM dd, yyyy";
             this.orderDateDateTimePicker.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.orderBindingSource, "OrderDate", true));
             this.orderDateDateTimePicker.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.orderDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.orderDateDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.orderDateDateTimePicker.Location = new System.Drawing.Point(293, 52);
             this.orderDateDateTimePicker.Name = "orderDateDateTimePicker";
             this.orderDateDateTimePicker.Size = new System.Drawing.Size(160, 22);
@@ -511,6 +526,7 @@
         private System.Windows.Forms.TextBox partyNameTextBox;
         private System.Windows.Forms.Panel pnlDesignDesc;
         private System.Windows.Forms.Panel pnlTopControls;
+        private System.Windows.Forms.Button btnCalculate;
 
 
     }

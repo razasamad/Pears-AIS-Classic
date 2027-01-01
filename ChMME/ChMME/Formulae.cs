@@ -8,6 +8,9 @@ namespace ChMME
 {
     public class Formulae
     {
+        private const double PerRound = 7.5;
+        private const double StandardRound = 2.77;
+
         /// <summary>
         /// ParamList must be passed in similar order
         /// </summary>
@@ -118,7 +121,7 @@ namespace ChMME
 
             // (stitch per yard = design stitich / 7.5)            
             int.TryParse(designStitch.ToString(), out designSt);
-            spy = designSt / 7.5;
+            spy = designSt / PerRound;
 
             return spy;
         }
@@ -177,6 +180,44 @@ namespace ChMME
             double approximateCompletedRounds = Formulae.GetApproximateTotalRounds(designStitch, 0, stitchQuantity);
 
             return Convert.ToInt32(Math.Floor(approximateCompletedRounds));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="costPerMStitches">Cost Per 1000 Stitches</param>
+        /// <param name="totalStitch">Total Design Stitch of Order</param>
+        /// <returns>Cost Per Yard</returns>
+        public static double GetCostPerYard(double costPerMStitches, int totalStitch)
+        {
+            // cost per yard
+            // ( CPY = (Total Stitch / 1000) * CostPer1000Stitch * 2.77 )
+            // or
+            // ( CPY = Total Stitch * Rate * 2.77 )
+            return Convert.ToDouble((totalStitch / 1000) * costPerMStitches) * StandardRound;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fabricLength">Total Fabric Length</param>
+        /// <param name="designCount">Total Design Stitch</param>
+        /// <returns>Total Number of Rounds in Order</returns>
+        public static int GetCompletedRounds(double fabricLength, int designCount)
+        {
+            // total rounds (fabric length / 7.5 yards * fabric len * design count)
+            return Convert.ToInt32(Math.Floor(fabricLength / PerRound) * designCount);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="CostPerYard"></param>
+        /// <returns></returns>
+        public static double GetCostPerRound(double CostPerYard)
+        {
+            // cost per round (1 round = 7.5 yards)                
+            return CostPerYard * PerRound;
         }
     }
 }

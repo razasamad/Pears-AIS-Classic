@@ -19,6 +19,10 @@ namespace ChMME
         int totalRounds;
         int totalStitch;
         int designCount;
+
+        Order order = new Order();
+
+        ucDesignDescription _ucDesignDesc;
         #endregion
 
         public frmOrder()
@@ -27,13 +31,15 @@ namespace ChMME
             FormClosing += new FormClosingEventHandler(frmOrder_FormClosing);
 
             _ucControlStrip = new ucTopControlsStrip("Place an Order", AddRecord, SaveRecord, SearchRecord, pnlTopControls);
-            helpHandler.RegisterControls(pnlBody);
         }
 
         protected override void AddRecord()
         {
             orderBindingSource.SuspendBinding();
             helpHandler.ClearControls();
+
+            _ucDesignDesc = new ucDesignDescription(true);
+            _ucDesignDesc.LoadIntoParent(pnlDesignDesc);
 
             orderNumberTextBox.Text = BaseBusiness.GenerateCode("00", "Order");
 
@@ -44,16 +50,6 @@ namespace ChMME
         {
             try
             {
-                helpHandler.TrimAllText();
-                Order order = new Order();
-                ucDesignDescription designControl = (ucDesignDescription)pnlDesignDesc.Controls.Find("ucDesignDescription", false)[0];
-
-                order.DesignList = designControl.DesignListObj.SetDesignList(designControl.GridDesignList);
-
-                totalStitch = order.DesignList.GetTotalStitch(out designCount);
-
-                SetOrder();
-
                 // save value for DB
                 order.CostPerMStitches = HelperFunction.GetUpto2Decimals(Convert.ToDouble(costPerMStitchesTextBox.Text));
                 order.FabricColorQty = Convert.ToInt32(fabricColorQtyTextBox.Text);
@@ -79,12 +75,6 @@ namespace ChMME
 
                     tran.Complete();
                 }
-
-                costPerRoundTextBox.Text = cpr.ToString();
-                costPerYardTextBox.Text = cpy.ToString();
-                orderCostTextBox.Text = totalCost.ToString();
-                totalRoundsTextBox.Text = totalRounds.ToString();
-                stitchQuantityTextBox.Text = totalStitch.ToString();
             }
             catch (Exception exp)
             {
@@ -100,7 +90,7 @@ namespace ChMME
 
             try
             {
-                frmSearch searchWindow = new frmSearch("Place an Order", OrderBusiness.GetOrder(orderNumberTextBox.Text, partyNameTextBox.Text), OrderBusiness.DeleteOrder);
+                frmSearch searchWindow = new frmSearch("Place an Order", OrderBusiness.GetOrder(orderNumberTextBox.Text, partyNameTextBox.Text), BusinessGenerics.enmDBTable.Order);
                 searchWindow.ShowDialog();
 
 
@@ -132,35 +122,44 @@ namespace ChMME
             helpHandler.ClearControls();
             AutoCompleteBindings();
 
-            pnlDesignDesc.Controls.Add(new ucDesignDescription(true));
-            pnlDesignDesc.Controls[0].Dock = DockStyle.Fill;
-            pnlDesignDesc.Show();
-
             WindowState = FormWindowState.Maximized;
         }
 
-        private void tsbtnClear_Click(object sender, EventArgs e)
+        private void btnCalculate_Click(object sender, EventArgs e)
         {
-            helpHandler.ClearControls();
+            try
+            {
+                helpHandler.TrimAllText();
+
+                order.DesignList = _ucDesignDesc.DesignList.SetDesignList(_ucDesignDesc.DesignGrid);
+                totalStitch = _ucDesignDesc.DesignList.SetDesignList(_ucDesignDesc.DesignGrid).GetTotalStitch(out designCount);
+
+                SetOrder();
+
+                costPerRoundTextBox.Text = cpr.ToString();
+                costPerYardTextBox.Text = cpy.ToString();
+                orderCostTextBox.Text = totalCost.ToString();
+                totalRoundsTextBox.Text = totalRounds.ToString();
+                stitchQuantityTextBox.Text = totalStitch.ToString();
+            }
+            catch (Exception excp)
+            {
+                MessageBox.Show(excp.Message);
+            }
         }
         #endregion
 
         #region Method
         private void SetOrder()
         {
-            // cost per yard
-            double rate = double.Parse(costPerMStitchesTextBox.Text);
-            cpy = Convert.ToDouble((totalStitch / 1000) * rate) * 2.77;
+            double fabLen = double.Parse(fabricLengthTextBox.Text);
 
-            // cost per round (1 round = 7.5 yards)                
-            cpr = cpy * 7.5;
+            cpy = Formulae.GetCostPerYard(double.Parse(costPerMStitchesTextBox.Text), totalStitch);
+            cpr = Formulae.GetCostPerRound(cpy);
+            //_ucDesignDesc.RoundCalculation
+            totalRounds = Formulae.GetCompletedRounds(fabLen, designCount);
 
-            // total rounds (fabric length / 7.5 yards * fabric len * design count)
-            double fabLen = 0;
-            double.TryParse(fabricLengthTextBox.Text, out fabLen);
-            totalRounds = Convert.ToInt32(Math.Floor(fabLen / 7.5) * designCount);
-
-            // total cost (cpy * fabric length * design count)
+            // total cost = (cpy * fabric length * design count)
             totalCost = cpy * fabLen * designCount;
 
             cpr = HelperFunction.GetUpto2Decimals(cpr);

@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
+using System.Transactions;
 using System.Windows.Forms;
+using ChMME.BLL;
+using ChMME.BO;
+using ChMME.UserControls;
 
 namespace ChMME.Forms.Screen
 {
@@ -14,26 +14,71 @@ namespace ChMME.Forms.Screen
         public frmPurchasePrice()
         {
             InitializeComponent();
+            FormClosing += new FormClosingEventHandler(frmPurchasePrice_FormClosing);
+
+            ucTopControlsStrip _ucControlStrip = new ucTopControlsStrip("Purchase Price", AddRecord, SaveRecord, SearchRecord, pnlTopControls);
         }
 
-        private void tsbtnSave_Click(object sender, EventArgs e)
+        private void frmPurchasePrice_FormClosing(object sender, FormClosingEventArgs e)
         {
-
+            MdiInformer.CloseWindow(MdiInformer.Windows.PurchasePrice);
         }
 
-        private void tsbtnAdd_Click(object sender, EventArgs e)
+        protected override void AddRecord()
         {
-
+            helpHandler.ClearControls();
         }
 
-        private void tsbtnSearch_Click(object sender, EventArgs e)
+        protected override void SearchRecord()
         {
+            helpHandler.ClearControls();
 
+            try
+            {
+                frmSearch searchWindow = new frmSearch(
+                                                "Purchase Price",
+                                                ProductionBusiness.GetPurchasePrice(),
+                                                BusinessGenerics.enmDBTable.PurchasePrice);
+                searchWindow.ShowDialog();
+            }
+            catch (Exception exp)
+            {
+                MessageBox.Show(exp.Message);
+            }
         }
 
-        private void tsbtnClear_Click(object sender, EventArgs e)
+        protected override void SaveRecord()
         {
-            
+            try
+            {
+                // get Purchase Price record in XML Format
+                string xmlPurchasePrice =
+                    Production.GetPurchasePriceXml(
+                        threadCostTextBox.Text,
+                        zariPriceTextBox.Text,
+                        sequencePriceTextBox.Text,
+                        purchaseDateDateTimePicker.Value
+                        );
+
+                using (TransactionScope tran = new TransactionScope())
+                {
+                    if (ProductionBusiness.SavePurchasePrice(xmlPurchasePrice))
+                    {
+                        tran.Complete();
+
+                        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+                    }
+                }
+            }
+            catch (Exception exp)
+            {
+                MessageBox.Show(exp.Message);
+            }
+        }
+        
+        private void frmPurchasePrice_Load(object sender, EventArgs e)
+        {
+            WindowState = FormWindowState.Maximized;
         }
     }
 }

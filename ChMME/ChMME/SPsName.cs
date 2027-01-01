@@ -13,16 +13,14 @@ namespace ChMME
         /// Employee
         /// </summary>
         public const string Get_Employee = "usp_Get_Employee";
-        public const string Del_Employee = "usp_Del_Employee";
         public const string Save_Employee = "usp_Save_Employee";
-        
+
         /// <summary>
         /// Order
         /// </summary>
         public const string Get_Order = "usp_Get_Order";
         public const string Get_PartyBalanceSheet = "usp_Get_PartyBalanceSheet";
         public const string Get_OrderReport = "usp_Get_OrderReport";
-        public const string Del_Order = "usp_Del_Order";
         public const string Save_Order = "usp_Save_Order";
 
         /// <summary>
@@ -31,13 +29,12 @@ namespace ChMME
         public const string Get_Production = "usp_Get_Production";
         public const string Get_ProductionSearch = "usp_Get_ProductionSearch";
         public const string Get_ProductionReport = "usp_Get_ProductionReport";
-        public const string Del_Production = "usp_Del_Production";
         public const string Save_Production = "usp_Save_Production";
+        public const string Del_Production = "usp_Del_Production";
         public const string Save_CostCalculation = "usp_Save_CostCalculation";
         public const string Get_CostCalculation = "usp_Get_CostCalculation";
         public const string Get_CostCalculationReport = "usp_Get_CostCalculationPrint";
         public const string Get_PurchasePrice = "usp_Get_PurchasePrice";
-        public const string Del_PurchasePrice = "usp_Del_PurchasePrice";
         public const string Save_PurchasePrice = "usp_Save_PurchasePrice";
 
         /// <summary>
@@ -58,7 +55,6 @@ namespace ChMME
         /// </summary>
         public const string Get_ExpensePayment = "usp_Get_ExpensePayment";
         public const string Save_ExpensePayment = "usp_Save_ExpensePayment";
-        public const string Del_ExpensePayment = "usp_Del_ExpensePayment";
 
         /// <summary>
         /// SalaryPayment
@@ -75,7 +71,6 @@ namespace ChMME
         public const string Get_ReceivePayment = "usp_Get_ReceivePayment";
         public const string Get_ReceivePaymentLines = "usp_Get_ReceivePaymentLines";
         public const string Save_ReceivePayment = "usp_Save_ReceivePayment";
-        public const string Del_ReceivePayment = "usp_Del_ReceivePayment";
 
         /// <summary>
         /// SalaryPaymentPolicy
@@ -92,7 +87,6 @@ namespace ChMME
         public const string Get_Invoice = "usp_Get_Invoice";
         public const string Get_InvoicePrint = "usp_Get_InvoicePrint";
         public const string Save_Invoice = "usp_Save_Invoice";
-        public const string Del_Invoice = "usp_Del_Invoice";
 
         /// <summary>
         /// Sheets

@@ -68,6 +68,7 @@
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.miPurchasePrice = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
             this.SuspendLayout();
@@ -130,6 +131,7 @@
             // mnuProduction
             // 
             this.mnuProduction.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.miPurchasePrice,
             this.miProduction,
             this.miCostCalculation});
             this.mnuProduction.Image = global::ChMME.Properties.Resources.product;
@@ -381,6 +383,13 @@
             this.toolStripStatusLabel.Size = new System.Drawing.Size(39, 17);
             this.toolStripStatusLabel.Text = "Status";
             // 
+            // miPurchasePrice
+            // 
+            this.miPurchasePrice.Name = "miPurchasePrice";
+            this.miPurchasePrice.Size = new System.Drawing.Size(185, 22);
+            this.miPurchasePrice.Text = "P&urchase Price";
+            this.miPurchasePrice.Click += new System.EventHandler(this.miPurchasePrice_Click);
+            // 
             // mdiMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -450,6 +459,7 @@
         private System.Windows.Forms.ToolStripMenuItem miCloseAllOpen;
         private System.Windows.Forms.ToolStripMenuItem miInvoiceBalRpt;
         private System.Windows.Forms.ToolStripSeparator miReportsSep3;
+        private System.Windows.Forms.ToolStripMenuItem miPurchasePrice;
     }
 }
 

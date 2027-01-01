@@ -14,7 +14,6 @@ namespace ChMME
             InitializeComponent();
 
             _ucControlStrip = new ucTopControlsStrip("Employee", AddRecord, SaveRecord, SearchRecord, pnlTopControls);
-            helpHandler.RegisterControls(pnlBody);
         }
 
         private void frmEmployee_FormClosing(object sender, FormClosingEventArgs e)
@@ -95,7 +94,7 @@ namespace ChMME
 
             try
             {
-                frmSearch searchWindow = new frmSearch("Employee", EmployeeBusiness.GetEmployees(-1, employeeCodeTextBox.Text, employeeNameTextBox.Text), EmployeeBusiness.DeleteEmployee);
+                frmSearch searchWindow = new frmSearch("Employee", EmployeeBusiness.GetEmployees(-1, employeeCodeTextBox.Text, employeeNameTextBox.Text), BusinessGenerics.enmDBTable.Employee);
                 searchWindow.ShowDialog();
 
 

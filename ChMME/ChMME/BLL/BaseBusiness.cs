@@ -1,6 +1,7 @@
 ﻿using System.Configuration;
 using System.Data.SqlClient;
 using System;
+using ChMME;
 
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 
@@ -18,7 +19,7 @@ namespace ChMME.BLL
 
         public static bool DeleteRecord(string tableName, int recordID)
         {
-            int deleteCount = ChocosDb.ExecuteNonQuery(SPsName.Del_Record, tableName);
+            int deleteCount = ChocosDb.ExecuteNonQuery(SPsName.Del_Record, tableName, recordID);
 
             return deleteCount > 0;
         }
@@ -30,16 +31,12 @@ namespace ChMME.BLL
 
         public static string GenerateCode(string codePrefix, string tableName)
         {
-            string code = BaseBusiness.GetLastID(tableName);
+            string lastID = BaseBusiness.GetLastID(tableName);
 
-            if (string.IsNullOrEmpty(code))
-            {
-                code = "0";
-            }
+            // this will be new ID
+            lastID = String.Format("{0}{1}", codePrefix, Convert.ToInt32(lastID) + 1);
 
-            code = String.Format("{0}{1}", codePrefix, Convert.ToInt32(code) + 1);
-
-            return code.ToString();
+            return lastID.ToString();
         }
     }
 }

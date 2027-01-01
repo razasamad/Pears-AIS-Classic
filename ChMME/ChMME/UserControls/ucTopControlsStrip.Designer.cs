@@ -35,6 +35,8 @@
             this.tsbtnSearch = new System.Windows.Forms.ToolStripButton();
             this.tslblFormName = new System.Windows.Forms.ToolStripLabel();
             this.tsbtnClear = new System.Windows.Forms.ToolStripButton();
+            this.tsbtnSync = new System.Windows.Forms.ToolStripButton();
+            this.tsSep2 = new System.Windows.Forms.ToolStripSeparator();
             this.tsStandardBar.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -50,7 +52,9 @@
             this.tssep1,
             this.tsbtnSearch,
             this.tslblFormName,
-            this.tsbtnClear});
+            this.tsbtnClear,
+            this.tsSep2,
+            this.tsbtnSync});
             this.tsStandardBar.Location = new System.Drawing.Point(0, 0);
             this.tsStandardBar.Name = "tsStandardBar";
             this.tsStandardBar.Size = new System.Drawing.Size(753, 44);
@@ -114,6 +118,23 @@
             this.tsbtnClear.Text = "&Clear";
             this.tsbtnClear.Click += new System.EventHandler(this.tsbtnClear_Click);
             // 
+            // tsbtnSync
+            // 
+            this.tsbtnSync.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.tsbtnSync.Image = global::ChMME.Properties.Resources.sync;
+            this.tsbtnSync.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.tsbtnSync.Name = "tsbtnSync";
+            this.tsbtnSync.Padding = new System.Windows.Forms.Padding(10, 5, 10, 0);
+            this.tsbtnSync.Size = new System.Drawing.Size(56, 41);
+            this.tsbtnSync.Text = "&Sync";
+            this.tsbtnSync.Visible = false;
+            this.tsbtnSync.Click += new System.EventHandler(this.tsbtnSync_Click);
+            // 
+            // tsSep2
+            // 
+            this.tsSep2.Name = "tsSep2";
+            this.tsSep2.Size = new System.Drawing.Size(6, 44);
+            // 
             // ucTopControlsStrip
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -140,5 +161,7 @@
         private System.Windows.Forms.ToolStripButton tsbtnSearch;
         private System.Windows.Forms.ToolStripLabel tslblFormName;
         private System.Windows.Forms.ToolStripButton tsbtnClear;
+        private System.Windows.Forms.ToolStripSeparator tsSep2;
+        private System.Windows.Forms.ToolStripButton tsbtnSync;
     }
 }

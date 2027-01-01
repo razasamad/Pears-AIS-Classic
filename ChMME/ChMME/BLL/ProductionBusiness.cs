@@ -13,6 +13,13 @@ namespace ChMME.BLL
             return rowsAffected > 0;
         }
 
+        public static bool SavePurchasePrice(string xmlPurchasePrice)
+        {
+            int rowsAffected = ChocosDb.ExecuteNonQuery(SPsName.Save_PurchasePrice, xmlPurchasePrice);
+
+            return rowsAffected > 0;
+        }
+
         public static bool DeleteProduction(int productionId)
         {
             int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Del_Production, productionId);

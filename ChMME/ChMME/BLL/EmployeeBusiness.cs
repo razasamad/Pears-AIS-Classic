@@ -20,13 +20,6 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static bool DeleteEmployee(int employeeId)
-        {
-            int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Del_Employee, employeeId);
-
-            return affectedRows > 0;
-        }
-
         /// <summary>
         /// Get Employee Records
         /// </summary>

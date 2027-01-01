@@ -20,6 +20,7 @@ namespace ChMME.UserControls
         }
 
         private string _TitleHeading;
+        private string _DeleteFromTable = string.Empty;
 
         private DeleteRecord _DeleteThisRecord;
         private ucSelectionGrid _ucSearchGrid;
@@ -60,6 +61,12 @@ namespace ChMME.UserControls
         /// <param name="titleHeading">Search Box Name</param>
         /// <param name="dataSource">DataSource of Selection Grid</param>
         /// <param name="businessClass">A BusinessClass (i.e: OrderBusiness, InvoiceBusiness, etc.) name to use method from that class to delete the record</param>
+        internal frmSearch(string titleHeading, DataTable dataSource, BusinessGenerics.enmDBTable tableName)
+            : this(titleHeading, dataSource)
+        {
+            _DeleteFromTable = BusinessGenerics.DBTables[tableName];
+        }
+
         public frmSearch(string titleHeading, DataTable dataSource, DeleteRecord methodUseToDelete)
             : this(titleHeading, dataSource)
         {
@@ -95,23 +102,38 @@ namespace ChMME.UserControls
 
         private void tsbtnDelete_Click(object sender, EventArgs e)
         {
-            if (_ucSearchGrid.SelectedKeyID > 0 && _ucSearchGrid.Grid.SelectedRows.Count > 0)
+            try
             {
-                try
+                if (_ucSearchGrid.SelectedKeyID > 0 && _ucSearchGrid.Grid.SelectedRows.Count > 0)
                 {
                     int rowIndex = _ucSearchGrid.Grid.SelectedRows[0].Index;
+                    bool isDeleted = false;
 
-                    if (MessageBox.Show(HelperFunction.GetMessageById(103), HelperFunction.GetMessageById(993), MessageBoxButtons.YesNo) == DialogResult.Yes &&
-                        _DeleteThisRecord(Convert.ToInt32(_ucSearchGrid.SelectedKeyID)))
+                    if (MessageBox.Show(HelperFunction.GetMessageById(103), HelperFunction.GetMessageById(993), MessageBoxButtons.YesNo) == DialogResult.Yes)
                     {
-                        _ucSearchGrid.Grid.Rows.RemoveAt(rowIndex);
-                        MessageBox.Show(HelperFunction.GetMessageById(101), HelperFunction.GetMessageById(991));
+                        // if any method is registered to delete
+                        // then use Registered Method for delete record
+                        if (_DeleteThisRecord != null)
+                        {
+                            isDeleted = _DeleteThisRecord(Convert.ToInt32(_ucSearchGrid.SelectedKeyID));
+                        }
+                        else
+                        {
+                            isDeleted = BaseBusiness.DeleteRecord(_DeleteFromTable, Convert.ToInt32(_ucSearchGrid.SelectedKeyID));
+                        }
+
+                        if (isDeleted)
+                        {
+                            _ucSearchGrid.Grid.Rows.RemoveAt(rowIndex);
+                            _ucSearchGrid.SelectedKeyID = -1;
+                            MessageBox.Show(HelperFunction.GetMessageById(101), HelperFunction.GetMessageById(991));
+                        }
                     }
                 }
-                catch (Exception exp)
-                {
-                    MessageBox.Show(exp.Message);
-                }
+            }
+            catch (Exception exp)
+            {
+                MessageBox.Show(exp.Message);
             }
         }
     }

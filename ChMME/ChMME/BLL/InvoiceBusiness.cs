@@ -13,13 +13,6 @@ namespace ChMME.BLL
             return affectedRows > 0;
         }
 
-        public static bool DeleteInvoice(int invoiceID)
-        {
-            int affectedRows = ChocosDb.ExecuteNonQuery(SPsName.Del_Invoice, invoiceID);
-
-            return affectedRows > 0;
-        }
-
         public static DataTable GetInvoice(Nullable<DateTime> fromDate, Nullable<DateTime> toDate, string invoiceNumber = "")
         {
             return ChocosDb.ExecuteDataSet(SPsName.Get_Invoice, invoiceNumber.Trim(), fromDate, toDate).Tables[0];

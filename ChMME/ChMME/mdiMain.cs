@@ -9,6 +9,7 @@
  ***********************************************************
  */
 using System;
+using ChMME.Forms.Screen;
 using System.Windows.Forms;
 
 namespace ChMME
@@ -27,6 +28,11 @@ namespace ChMME
         private void miEmployee_Click(object sender, EventArgs e)
         {
             MdiInformer.OpenForm(new frmEmployee(), MdiInformer.Windows.Employee, this);
+        }
+
+        private void miPurchasePrice_Click(object sender, EventArgs e)
+        {
+            MdiInformer.OpenForm(new frmPurchasePrice(), MdiInformer.Windows.PurchasePrice, this);
         }
 
         private void miProduction_Click(object sender, EventArgs e)

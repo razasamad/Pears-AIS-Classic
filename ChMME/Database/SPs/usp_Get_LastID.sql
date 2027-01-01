@@ -4,7 +4,7 @@ If Exists (Select *
            Where  SPECIFIC_SCHEMA = 'dbo'
            And	  SPECIFIC_NAME = 'usp_Get_LastID')
 	
-	Drop Procedure dbo.usp_Get_LastID
+	Drop Procedure usp_Get_LastID
 Go
 Set ANSI_NULLS On
 Go
@@ -21,7 +21,7 @@ Who            Date           Description
 
 ***************************************************************/ 
 -- Procedure Block
-CREATE PROCEDURE [dbo].[usp_Get_LastID]
+CREATE PROCEDURE usp_Get_LastID
 		@rvcTable	varchar(max)
 AS
 BEGIN
@@ -31,7 +31,7 @@ BEGIN
 
 	Set @vcColumnName = 'Pk' + @rvcTable + 'ID'
 
-	Select	@vcSql = 'Select Max(' + @vcColumnName + ') From [' + @rvcTable + ']'
+	Select	@vcSql = 'Select IsNull(Max(' + @vcColumnName + '),0) From [' + @rvcTable + ']'
 	Exec	(@vcSql)
 	
 END

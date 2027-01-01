@@ -39,8 +39,6 @@ namespace ChMME
         private string Col_SequencePrice = "SequencePrice";
 
         private string Col_TotalDesignStitch = "TotalStitch";
-
-        private Dictionary<int, int> _OrderStitchList = new Dictionary<int, int>();
         #endregion
 
         public frmProduction()
@@ -48,10 +46,7 @@ namespace ChMME
             InitializeComponent();
             FormClosing += new FormClosingEventHandler(frmProduction_FormClosing);
 
-            ucTopControlsStrip _ucControlStrip = new ucTopControlsStrip("Record Production", AddRecord, SaveRecord, SearchRecord, pnlTopControls);
-
-            helpHandler = new HelperFunction();
-            helpHandler.RegisterControls(this.pnlBody);
+            _ucControlStrip = new ucTopControlsStrip("Record Production", AddRecord, SaveRecord, SearchRecord, pnlTopControls);
         }
 
         #region Events
@@ -95,7 +90,7 @@ namespace ChMME
                 MessageBox.Show(exp.Message);
             }
 
-            ClearFields(true);
+            helpHandler.ClearControls();
         }
 
         protected override void AddRecord()
@@ -149,17 +144,17 @@ namespace ChMME
                             stitchPerYardTextBox.Text, _Current, _CurPro_PrevSt, machineNumberComboBox.Text, headOffTextBox.Text,
                             _CompletedRounds, _TotalYards, sequenceQtyTextBox.Text, zariQtyTextBox.Text,
 
-                            _ucDesignDesc.GridDesignList[1, 0].Value,
-                            _ucDesignDesc.GridDesignList[1, 1].Value,
-                            _ucDesignDesc.GridDesignList[1, 2].Value,
-                            _ucDesignDesc.GridDesignList[1, 3].Value,
-                            _ucDesignDesc.GridDesignList[1, 4].Value,
+                            _ucDesignDesc.DesignGrid[1, 0].Value,
+                            _ucDesignDesc.DesignGrid[1, 1].Value,
+                            _ucDesignDesc.DesignGrid[1, 2].Value,
+                            _ucDesignDesc.DesignGrid[1, 3].Value,
+                            _ucDesignDesc.DesignGrid[1, 4].Value,
 
-                            _ucDesignDesc.GridDesignList[2, 0].Value,
-                            _ucDesignDesc.GridDesignList[2, 1].Value,
-                            _ucDesignDesc.GridDesignList[2, 2].Value,
-                            _ucDesignDesc.GridDesignList[2, 3].Value,
-                            _ucDesignDesc.GridDesignList[2, 4].Value,
+                            _ucDesignDesc.DesignGrid[2, 0].Value,
+                            _ucDesignDesc.DesignGrid[2, 1].Value,
+                            _ucDesignDesc.DesignGrid[2, 2].Value,
+                            _ucDesignDesc.DesignGrid[2, 3].Value,
+                            _ucDesignDesc.DesignGrid[2, 4].Value,
 
                             p.ColorShades.ShadeName[0],
                             p.ColorShades.ShadeName[1],
@@ -266,7 +261,7 @@ namespace ChMME
 
 
                     _ucOrderStitch.Grid.DataSource = OrderBusiness.GetOrder(orderID: orderID);
-                    _ucDesignDesc.GridDesignList.DataSource = operatorDesign;
+                    _ucDesignDesc.DesignGrid.DataSource = operatorDesign;
 
                     DataRowView selectedProduction = productionBindingSource.Current as DataRowView;
 
@@ -283,85 +278,16 @@ namespace ChMME
             }
         }
 
-        private void tsbtnClear_Click(object sender, EventArgs e)
-        {
-            helpHandler.ClearControls();
-        }
-
-        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
-        {/*
-            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
-            {
-                productionBindingSource.Position = grdSearch.SelectedRows[0].Index;
-
-                if (productionBindingSource.Position >= 0)
-                {
-                    DataRowView selectedProduction = productionBindingSource.Current as DataRowView;
-
-                    SelectCombos(selectedProduction);
-                    SetProductionGrid(selectedProduction);
-
-                    // set design description boxes
-                    //HelperFunction.GetDesignDescription(selectedProduction.Row["DesignDescription"].ToString(),
-                    //    frontRadBtn, backRadBtn, galaRadBtn, damanRadBtn, dopattaRadBtn);
-
-                    // set shade box
-                    colorShadeBindingSource.DataSource = ColorShade.GetColorShades(selectedProduction);
-
-                    // set cost price
-                    costCalculationBindingSource.DataSource = ProductionBusiness.GetCostCalculation(selectedProduction.Row["ProductionNumber"].ToString());
-                }
-
-                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
-                    true, true, true, true, true, true, true, true, true);
-
-                SetButtonsEnable(search: true, add: true, save: false, remove: true);
-            }*/
-        }
-
         private void btnCalculate_Click(object sender, EventArgs e)
         {
             try
             {
-                int index = 0;
-                int rounds = 0;
-                _OrderStitchList.Clear();
-                _CompletedRounds = 0;
-                _CurPro_TotSt = 0;
                 _TotalDesignStitch = Convert.ToInt32(_ucOrderStitch.Grid.SelectedRows[0].Cells["TotalStitch"].Value);
 
-
-                foreach (DataGridViewCell val in _ucOrderStitch.Grid.SelectedRows[0].Cells)
-                {
-                    if (val.ColumnIndex > 0 && val.ColumnIndex < (_ucOrderStitch.Grid.ColumnCount - 1))
-                    {
-                        _OrderStitchList.Add(index, Convert.ToInt32(val.Value));
-
-                        index++;
-                    }
-                }
-
-                if (_ucDesignDesc.GridDesignList.Columns.Count < 3)
-                {
-                    _ucDesignDesc.GridDesignList.Columns.Add(new DataGridViewTextBoxColumn() { Name = "Rounds" });
-                    _ucDesignDesc.GridDesignList.Columns[2].ReadOnly = true;
-                }
-
-                index = 0;
-
-                foreach (DataGridViewRow row in _ucDesignDesc.GridDesignList.Rows)
-                {
-                    _CurPro_TotSt += Convert.ToInt32(row.Cells[1].Value);
-                    rounds = Formulae.GetCompletedRounds(_OrderStitchList[index], Convert.ToInt32(_ucDesignDesc.GridDesignList[1, index].Value));
-
-                    _CompletedRounds += rounds;
-
-                    row.Cells[2].Value = rounds;
-
-                    index++;
-                }
+                _ucDesignDesc.RoundCalculation(_ucOrderStitch, out _CurPro_TotSt);
 
                 totalStitchTextBox.Text = _CurPro_TotSt.ToString();
+
 
                 /* set values global values for Current Production */
                 _FkOrderID = _ucOrderStitch.SelectedKeyID;
@@ -381,10 +307,10 @@ namespace ChMME
                 Formulae.SetResultantValues(_TotalDesignStitch, _CurPro_TotSt, _CurPro_CurSt, out _SPY, out _TotalYards, out _ExactTotalRounds, true);
 
                 totalYardsPrintTextBox.Text = _TotalYards.ToString();
-                completedNumberOfRoundsTextBox.Text = _CompletedRounds.ToString();
+                completedNumberOfRoundsTextBox.Text = _ucDesignDesc.CompletedRounds.ToString();
                 stitchPerYardTextBox.Text = _SPY.ToString();
 
-                _ucDesignDesc.GridDesignList.AutoResizeColumns();
+                _ucDesignDesc.DesignGrid.AutoResizeColumns();
             }
             catch (Exception excp)
             {
@@ -430,10 +356,7 @@ namespace ChMME
         private void FillOperatorStitchGrid()
         {
             _ucDesignDesc = new ucDesignDescription(true);
-            pnlDesignDesc.Controls.Add(_ucDesignDesc);
-            pnlDesignDesc.Controls[0].Dock = DockStyle.Fill;
-            _ucDesignDesc.GridDesignList.RefreshEdit();
-            pnlDesignDesc.Show();
+            _ucDesignDesc.LoadIntoParent(pnlDesignDesc);
         }
 
         private DataTable AddEmptyColorShades()
@@ -562,57 +485,6 @@ namespace ChMME
             extensionOfProduction.AutoCompleteSource = AutoCompleteSource.CustomSource;
             extensionOfProduction.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             extensionOfProduction.AutoCompleteCustomSource.AddRange(BusinessGenerics.GetAutoComleteList(BusinessGenerics.AutoCompleteList.ProductionNumber));
-        }
-
-
-
-        private void ClearFields(bool isClearAll = false)
-        {/*
-            // search fields
-            if (isClearAll)
-            {
-                operatorComboBox.SelectedIndex =
-                helperComboBox.SelectedIndex =
-                orderNumberComboBox.SelectedIndex = 0;
-            }
-
-            productionNumberTextBox.Text =
-            extensionOfProduction.Text =
-            conePurchasePriceTextBox.Text =
-            zariPurchasePriceTextBox.Text =
-            sequncePurchasePriceTextBox.Text =
-            productionDateDateTimePicker.Text =
-            headOffTextBox.Text =
-            numberOfSuitsTextBox.Text =
-            sequenceQtyTextBox.Text =
-            zariQtyTextBox.Text =
-            totalStitchTextBox.Text =
-            partyNameTextBox.Text =
-            designNumberTextBox.Text =
-            designNameTextBox.Text =
-            stitchQuantityTextBox.Text =
-            stitchPerYardTextBox.Text =
-            completedNumberOfRoundsTextBox.Text =
-            totalYardsPrintTextBox.Text =
-            string.Empty;
-
-            machineNumberComboBox.SelectedIndex = 0;
-
-            // shade box
-            foreach (DataGridViewRow row in grdColorShades.Rows)
-            {
-                row.SetValues(null, null);
-            }
-
-            // unchecked
-            dayRadioButton.Checked =
-            nightRadioButton.Checked =
-            frontRadBtn.Checked =
-            backRadBtn.Checked =
-            damanRadBtn.Checked =
-            galaRadBtn.Checked =
-            dopattaRadBtn.Checked =
-            false;*/
         }
         #endregion
     }

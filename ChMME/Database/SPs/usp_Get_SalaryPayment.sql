@@ -40,13 +40,14 @@ BEGIN
 	If @riEmployeeID <= 0
 	Begin
 	
-		Select	Paid.PkSalaryPaymentID, Paid.[SalaryOfMonth] as 'SalaryOfMonth',
-				Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ')' as 'EmployeeName',
-				Cast(Paid.[PaidSalaryAmount] as decimal(10,2)) 'PaidSalaryAmount',
-				Cast(Paid.[TotalBalance] as decimal(10,2)) 'TotalBalance',
-				Paid.[SalaryPaymentDate]
+		Select	Paid.PkSalaryPaymentID, Paid.[SalaryOfMonth] as 'SalaryOfMonth'
+			  , Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ')' as 'EmployeeName'
+			  , Cast(Paid.[PaidSalaryAmount] as decimal(10,2)) 'PaidSalaryAmount'
+			  , Paid.[SalaryPaymentDate]
 		From	[Employee] Emp
+		
 		Inner Join [SalaryPayment] Paid	On Paid.[FkEmployeeID] = Emp.[PkEmployeeID]
+		
 		Where	Emp.[PkEmployeeId] = Paid.[FkEmployeeId]		
 		And		(Convert(datetime, cast(Paid.[SalaryOfMonth] as CHAR(11))) >= @dtFromDate)
 		And		(Convert(datetime, cast(Paid.[SalaryOfMonth] as CHAR(11))) <= @dtToDate)
@@ -59,17 +60,19 @@ BEGIN
 	Else
 	Begin
 			
-		Select	Paid.PkSalaryPaymentID, Paid.[SalaryOfMonth] as 'SalaryOfMonth',
-				Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ')' as 'EmployeeName',
-				Cast(Paid.[PaidSalaryAmount] as decimal(10,2)) 'PaidSalaryAmount',
-				Cast(Paid.[TotalBalance] as decimal(10,2)) 'TotalBalance',
-				Paid.[SalaryPaymentDate]
+		Select	Paid.PkSalaryPaymentID, Paid.[SalaryOfMonth] as 'SalaryOfMonth'
+			  , Emp.[EmployeeName] + ' (' + cast(Emp.[Designation] as CHAR(2)) + ')' as 'EmployeeName'
+			  , Cast(Paid.[PaidSalaryAmount] as decimal(10,2)) 'PaidSalaryAmount'
+			  , Paid.[SalaryPaymentDate]
 		From	[Employee] Emp
+		
 		Inner Join [SalaryPayment] Paid	On Paid.[FkEmployeeID] = Emp.[PkEmployeeID]
+		
 		Where	Emp.[PkEmployeeId] = Paid.[FkEmployeeId]		
 		And		(Convert(datetime, cast(Paid.[SalaryOfMonth] as CHAR(11))) >= @dtFromDate)
 		And		(Convert(datetime, cast(Paid.[SalaryOfMonth] as CHAR(11))) <= @dtToDate)
 		And		Emp.[PkEmployeeID] = @riEmployeeID
+		
 		Order By Emp.[EmployeeName]
 		
 	End

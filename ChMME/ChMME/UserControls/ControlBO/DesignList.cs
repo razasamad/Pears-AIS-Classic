@@ -7,11 +7,14 @@ namespace ChMME.UserControls.ControlBO
 {
     class DesignList : List<DesignItem>
     {
+        #region Members
         private DataTable _DesignTable;
         private bool _RenderWithStitchCount;
         private DesignList _DesignList;
         private string[] _DesignNames = { "Front", "Back", "Daman", "Gala", "Dopatta" };
+        #endregion
 
+        #region Properties
         public DataTable DesignTable
         {
             get { return _DesignTable; }
@@ -20,6 +23,7 @@ namespace ChMME.UserControls.ControlBO
 
         public DesignList()
         { }
+        #endregion
 
         public DesignList(bool renderWithStitchCount)
         {
@@ -74,6 +78,7 @@ namespace ChMME.UserControls.ControlBO
             }
         }
 
+        #region Methods
         public int GetTotalStitch(out int designCount)
         {
             int totalStitch = 0;
@@ -95,8 +100,8 @@ namespace ChMME.UserControls.ControlBO
 
         public DesignList SetDesignList(DataGridView grdDesign)
         {
-            _DesignList = new DesignList();
             DesignItem listItem;
+            _DesignList = new DesignList();
 
             foreach (DataGridViewRow row in grdDesign.Rows)
             {
@@ -136,5 +141,6 @@ namespace ChMME.UserControls.ControlBO
 
             return _DesignList;
         }
+        #endregion
     }
 }

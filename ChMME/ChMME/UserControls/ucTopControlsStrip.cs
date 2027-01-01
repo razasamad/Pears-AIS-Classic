@@ -12,6 +12,10 @@ namespace ChMME.UserControls
 {
     public partial class ucTopControlsStrip : UserControl
     {
+        List<ToolStripButton> _EnabledTopStripItems;
+
+        private HelperFunction _HelpHandler;
+
         private SaveRecord _SaveUsingThisMethod;
         public SaveRecord SaveUsingThisMethod
         {
@@ -38,8 +42,11 @@ namespace ChMME.UserControls
             InitializeComponent();
         }
 
-        public ucTopControlsStrip(string titleHeading, AddRecord useMethodToAddRecord, SaveRecord useMethodToSaveRecord, SearchRecord useMethodToSearchRecord,
-            Control parentControlToIncorporate)
+        internal ucTopControlsStrip(
+            string titleHeading,
+            AddRecord useMethodToAddRecord, SaveRecord useMethodToSaveRecord, SearchRecord useMethodToSearchRecord,
+            Control parentControlToIncorporate,
+            bool CanSync = false)
             : this()
         {
             tslblFormName.Text = titleHeading;
@@ -48,41 +55,69 @@ namespace ChMME.UserControls
             _SearchUsingThisMethod += useMethodToSearchRecord;
             _AddUsingThisMethod += useMethodToAddRecord;
 
+            tsbtnSync.Visible = CanSync;
+
+            _EnabledTopStripItems = new List<ToolStripButton>();
+
+            // use method to Clear all controls,
+            // which are placing inside PanelBody
+            Form parentForm = (Form)parentControlToIncorporate.Parent;
+            _HelpHandler = parentForm.helpHandler;
+            _HelpHandler.RegisterControls(parentForm.Controls.Find("pnlBody", false)[0]);
+
+
             LoadIntoParent(parentControlToIncorporate);
         }
 
         #region Events
         private void ucTopControlsStrip_Load(object sender, EventArgs e)
         {
-            
+
         }
 
         private void tsbtnSave_Click(object sender, EventArgs e)
         {
-            SetButtonsEnable(search: true, add: true);
+            _EnabledTopStripItems.Clear();
+            _EnabledTopStripItems.Add(tsbtnSearch);
+            _EnabledTopStripItems.Add(tsbtnAdd);
+
+            SetButtonsStatus(search: true, add: true);
             _SaveUsingThisMethod();
         }
 
         private void tsbtnAdd_Click(object sender, EventArgs e)
         {
-            SetButtonsEnable(search: true, save: true);
+            _EnabledTopStripItems.Clear();
+            _EnabledTopStripItems.Add(tsbtnSearch);
+            _EnabledTopStripItems.Add(tsbtnSave);
+
+            SetButtonsStatus(search: true, save: true);
             _AddUsingThisMethod();
         }
 
         private void tsbtnSearch_Click(object sender, EventArgs e)
         {
-            SetButtonsEnable(search: true, add: true);
+            _EnabledTopStripItems.Clear();
+            _EnabledTopStripItems.Add(tsbtnSearch);
+            _EnabledTopStripItems.Add(tsbtnAdd);
+
+            SetButtonsStatus(search: true, add: true);
             _SearchUsingThisMethod();
         }
 
         private void tsbtnClear_Click(object sender, EventArgs e)
+        {
+            _HelpHandler.ClearControls();
+        }
+
+        private void tsbtnSync_Click(object sender, EventArgs e)
         {
 
         }
         #endregion
 
         #region Methods
-        private void SetButtonsEnable(bool add = false, bool save = false, bool search = false)
+        private void SetButtonsStatus(bool add = false, bool save = false, bool search = false)
         {
             tsbtnAdd.Enabled = add;
             tsbtnSave.Enabled = save;
@@ -97,6 +132,16 @@ namespace ChMME.UserControls
 
             //Size = new Size(parentControl.Size.Width, parentControl.Size.Height);
             Show();
+        }
+
+        public void RevertTopControlStatus()
+        {
+            SetButtonsStatus();
+
+            foreach (ToolStripButton button in _EnabledTopStripItems)
+            {
+                button.Enabled = true;
+            }
         }
         #endregion
     }

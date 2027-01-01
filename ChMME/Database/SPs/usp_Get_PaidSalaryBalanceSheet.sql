@@ -72,7 +72,7 @@ BEGIN
 				Emp.[EmployeeName],			
 				ISNULL(Sal.[TotalSalary], 0) TotalSalary,
 				ISNULL(Paid.[PaidSalaryAmount], 0) PaidSalary,
-				ISNULL(Paid.[TotalBalance], 0) BalanceSalary
+				(TotalSalary - PaidSalary) BalanceSalary
 				
 		From	Employee Emp
 		Left Join #TotalSalary Sal On Sal.[EmpID] = Emp.[PkEmployeeID]
@@ -83,7 +83,7 @@ BEGIN
 					And		MONTH([SalaryOfMonth]) = MONTH(@rdtSalaryOfMonth)
 				)[Paid]
 				On	Paid.[FkEmployeeID] = Emp.[PkEmployeeID]
-		Order By Emp.EmployeeName, Paid.TotalBalance Desc
+		Order By Emp.EmployeeName, Paid.SalaryPaymentDate Desc
 	)
 
 

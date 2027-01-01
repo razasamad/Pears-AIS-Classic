@@ -26,7 +26,6 @@ namespace ChMME
             FormClosing += new FormClosingEventHandler(frmReceivePmt_FormClosing);
 
             _ucControlStrip = new ucTopControlsStrip("Receive Payment", AddRecord, SaveRecord, SearchRecord, pnlTopControls);
-            helpHandler.RegisterControls(pnlBody);
         }
 
         private void frmReceivePmt_FormClosing(object sender, FormClosingEventArgs e)
@@ -87,8 +86,9 @@ namespace ChMME
 
             try
             {
-                frmSearch searchWindow = new frmSearch("Receive Payment", ReceivePaymentBusiness.GetReceivePayment(fromDate, toDate, receivingNumberTextBox.Text, _ucParties.SelectedKeyID),
-                    ReceivePaymentBusiness.DeleteReceivePayment);
+                frmSearch searchWindow = new frmSearch("Receive Payment",
+                    ReceivePaymentBusiness.GetReceivePayment(fromDate, toDate, receivingNumberTextBox.Text, _ucParties.SelectedKeyID),
+                    BusinessGenerics.enmDBTable.ReceivePayment);
 
                 searchWindow.ShowDialog();
 
@@ -108,27 +108,11 @@ namespace ChMME
         }
 
         #region Events
-        private void tsbtnClear_Click(object sender, EventArgs e)
-        {
-            helpHandler.ClearControls();
-        }
-
         private void frmReceivePmt_Load(object sender, EventArgs e)
         {
             helpHandler.ClearControls();
             WindowState = FormWindowState.Maximized;
             btnGetInvoice.Enabled = false;
-        }
-
-        private void grdSearch_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
-        {/*
-            if (grdSearch.SelectedRows.Count > 0 && e.RowIndex >= 0)
-            {
-                invoiceComboBox.SelectedIndex = invoiceComboBox.Items.IndexOf((receivePaymentBindingSource.Current as DataRowView)["InvoiceNumber"]);
-
-                SetFieldsEnable(true, true, true, true, true, true, true, true, true, true,
-                    true, true, true, true, true, true, true, true, true);
-            }*/
         }
 
         private void btnGet_Click(object sender, EventArgs e)

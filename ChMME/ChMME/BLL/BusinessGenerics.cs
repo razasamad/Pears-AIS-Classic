@@ -1,13 +1,52 @@
 ﻿using System;
-using System.Data;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System.Data;
 
 namespace ChMME.BLL
 {
     class BusinessGenerics
     {
+        /// <summary>
+        /// Tables of Database
+        /// </summary>
+        public static Dictionary<enmDBTable, string> DBTables =
+            new Dictionary<enmDBTable, string>() {
+
+                {enmDBTable.Design,  "Design"},
+                {enmDBTable.Employee,  "Employee"},
+                {enmDBTable.ExpensePayment,  "ExpensePayment"},
+
+                {enmDBTable.Fabric,  "Fabric"},
+                {enmDBTable.Invoice,  "Invoice"},
+                {enmDBTable.Login,  "Login"},
+
+                {enmDBTable.OperatorSalary,  "OperatorSalary"},
+                {enmDBTable.Order,  "Order"},
+                {enmDBTable.Party,  "Party"},
+
+                {enmDBTable.PartyBalance,  "PartyBalance"},
+                {enmDBTable.PartyDesign,  "PartyDesign"},
+                {enmDBTable.PolicyUsage,  "PolicyUsage"},
+
+                {enmDBTable.Production,  "Production"},
+                {enmDBTable.PurchasePrice,  "PurchasePrice"},
+                {enmDBTable.ReceivePayment,  "ReceivePayment"},
+
+                {enmDBTable.ReceivePaymentLines,  "ReceivePaymentLines"},
+                {enmDBTable.SalaryPayment,  "SalaryPayment"},
+                {enmDBTable.SalaryPaymentPolicy,  "SalaryPaymentPolicy"},
+
+                {enmDBTable.SalaryPaymentPolicyLine,  "SalaryPaymentPolicyLine"},
+                {enmDBTable.SystemInstallation,  "SystemInstallation"}
+            };
+        public enum enmDBTable
+        {
+            Employee, Design, Party, ReceivePayment, PurchasePrice, SalaryPaymentPolicy, Login,
+            SystemInstallation, SalaryPaymentPolicyLine, SalaryPayment, OperatorSalary, PolicyUsage, PartyDesign, Order,
+            ReceivePaymentLines, Invoice, Production, PartyBalance, Fabric, ExpensePayment
+        };
+
+
         /// <summary>
         /// Queries
         /// </summary>

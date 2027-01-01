@@ -17,7 +17,6 @@ namespace ChMME
             FormClosing += new FormClosingEventHandler(frmExpensePmt_FormClosing);
 
             _ucControlStrip = new ucTopControlsStrip("Expense Payment", AddRecord, SaveRecord, SearchRecord, pnlTopControls);
-            helpHandler.RegisterControls(pnlBody);
         }
 
         void frmExpensePmt_FormClosing(object sender, FormClosingEventArgs e)
@@ -54,7 +53,7 @@ namespace ChMME
                 DateTime fromDate = baseDate.AddDays(-baseDate.Day + 1);
                 DateTime toDate = baseDate.AddMonths(1).AddDays(-baseDate.Day);
 
-                frmSearch searchWindow = new frmSearch("Expense Payment", ExpensePaymentBusiness.GetExpense(fromDate, toDate), ExpensePaymentBusiness.DeleteExpense);
+                frmSearch searchWindow = new frmSearch("Expense Payment", ExpensePaymentBusiness.GetExpense(fromDate, toDate), BusinessGenerics.enmDBTable.ExpensePayment);
                 searchWindow.ShowDialog();
             }
             catch (Exception exp)
@@ -76,9 +75,6 @@ namespace ChMME
             helpHandler.ClearControls();
             expensePaymentDateDateTimePicker.Focus();
         }
-        #endregion
-
-        #region Methods
         #endregion
     }
 }

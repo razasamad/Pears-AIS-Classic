@@ -117,10 +117,11 @@
     <Compile Include="BLL\ProductionBusiness.cs" />
     <Compile Include="BLL\SystemInstallation.cs" />
     <Compile Include="BO\ColorShade.cs" />
-    <Compile Include="BO\CostCalculationPrint.cs" />
-    <Compile Include="BO\ReceivingBalanceSheetPrint.cs" />
-    <Compile Include="BO\InvoiceBalanceSheetPrint.cs" />
-    <Compile Include="BO\PaidSalarySheetPrint.cs" />
+    <Compile Include="BO\ReportPrint\InvoiceBillPrint.cs" />
+    <Compile Include="BO\ReportPrint\CostCalculationPrint.cs" />
+    <Compile Include="BO\ReportPrint\ReceivingBalanceSheetPrint.cs" />
+    <Compile Include="BO\ReportPrint\OrderBalanceSheetPrint.cs" />
+    <Compile Include="BO\ReportPrint\PaidSalarySheetPrint.cs" />
     <Compile Include="BO\Order.cs" />
     <Compile Include="BO\CostCalculation.cs" />
     <Compile Include="BO\Employee.cs" />
@@ -187,10 +188,10 @@
     <Compile Include="Forms\Screen\frmInvoice.Designer.cs">
       <DependentUpon>frmInvoice.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Screen\frmOrderBalanceSheet.cs">
+    <Compile Include="Forms\Sheet\frmOrderBalanceSheet.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Screen\frmOrderBalanceSheet.Designer.cs">
+    <Compile Include="Forms\Sheet\frmOrderBalanceSheet.Designer.cs">
       <DependentUpon>frmOrderBalanceSheet.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Screen\frmLogin.cs">
@@ -211,10 +212,10 @@
     <Compile Include="Forms\Screen\frmOrder.Designer.cs">
       <DependentUpon>frmOrder.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Screen\frmPaidSalaryBalanceSheet.cs">
+    <Compile Include="Forms\Sheet\frmPaidSalaryBalanceSheet.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Screen\frmPaidSalaryBalanceSheet.Designer.cs">
+    <Compile Include="Forms\Sheet\frmPaidSalaryBalanceSheet.Designer.cs">
       <DependentUpon>frmPaidSalaryBalanceSheet.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Screen\frmSalaryPaymentPolicy.cs">
@@ -349,7 +350,7 @@
     <EmbeddedResource Include="Forms\Report\rptCostCal.resx">
       <DependentUpon>rptCostCal.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\rptInvoiceBalanceSheet.rdlc" />
+    <EmbeddedResource Include="Reports\rptOrderBalanceSheet.rdlc" />
     <EmbeddedResource Include="Reports\rptExpense.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -375,7 +376,7 @@
     <EmbeddedResource Include="Forms\Screen\frmInvoice.resx">
       <DependentUpon>frmInvoice.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Screen\frmOrderBalanceSheet.resx">
+    <EmbeddedResource Include="Forms\Sheet\frmOrderBalanceSheet.resx">
       <DependentUpon>frmOrderBalanceSheet.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Screen\frmLogin.resx">
@@ -388,7 +389,7 @@
     <EmbeddedResource Include="Forms\Screen\frmOrder.resx">
       <DependentUpon>frmOrder.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Screen\frmPaidSalaryBalanceSheet.resx">
+    <EmbeddedResource Include="Forms\Sheet\frmPaidSalaryBalanceSheet.resx">
       <DependentUpon>frmPaidSalaryBalanceSheet.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Screen\frmSalaryPaymentPolicy.resx">

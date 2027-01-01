@@ -22,7 +22,6 @@ namespace ChMME
             FormClosing += new FormClosingEventHandler(frmInvoice_FormClosing);
 
             _ucControlStrip = new ucTopControlsStrip("Generate Invoice", AddRecord, SaveRecord, SearchRecord, pnlTopControls);
-            helpHandler.RegisterControls(pnlBody);
         }
 
         protected override void AddRecord()
@@ -85,7 +84,11 @@ namespace ChMME
 
             try
             {
-                frmSearch searchWindow = new frmSearch("Generate Invoice", InvoiceBusiness.GetInvoice(null, null, invoiceNumberTextBox.Text), EmployeeBusiness.DeleteEmployee);
+                frmSearch searchWindow = new frmSearch(
+                                                "Generate Invoice",
+                                                InvoiceBusiness.GetInvoice(null, null, invoiceNumberTextBox.Text),
+                                                BusinessGenerics.enmDBTable.Invoice
+                                                );
                 searchWindow.ShowDialog();
 
 
@@ -232,11 +235,6 @@ namespace ChMME
             pnlOrderStitch.Visible = false;
 
             WindowState = FormWindowState.Maximized;
-        }
-
-        private void tsbtnClear_Click(object sender, EventArgs e)
-        {
-            helpHandler.ClearControls();
         }
         #endregion
 
