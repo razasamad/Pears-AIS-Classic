@@ -28,11 +28,12 @@ As
 			
 			(
 				Select	'Fr: ' + Cast([FrontStitch] as varchar)
-					  + 'Bk: ' + Cast([BackStitch] as varchar)
-					  + 'Dm: ' + Cast([DamanStitch] as varchar)
-					  + 'Ga: ' + Cast([GalaStitch] as varchar)
-					  + 'Dp: ' + Cast([DopattaStitch] as varchar)
+					  + ', Bk: ' + Cast([BackStitch] as varchar)
+					  + ', Dm: ' + Cast([DamanStitch] as varchar)
+					  + ', Ga: ' + Cast([GalaStitch] as varchar)
+					  + ', Dp: ' + Cast([DopattaStitch] as varchar)
 				From	[Order]
+				Where	[PkOrderID] = Pro.[FkOrderID]
 			) as 'DesignDescription',
 			
 			Pro.PreviousStitch, Pro.CurrentStitch,

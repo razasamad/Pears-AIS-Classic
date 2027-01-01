@@ -64,8 +64,7 @@ namespace ChMME.BO
             {
                 XElement policy = new XElement("policy",
                                         new XAttribute("EmployeeID", record.EmployeeID),
-                                        new XAttribute("SalaryAmount", record.EmployeeSalary),
-                                        new XAttribute("PolicyID", string.Empty));
+                                        new XAttribute("SalaryAmount", record.EmployeeSalary));
 
                 list.Add(policy);
             }

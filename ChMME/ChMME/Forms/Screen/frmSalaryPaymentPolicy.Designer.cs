@@ -167,6 +167,7 @@
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmSalaryPaymentPolicy";
             this.Text = "Salary Payment Policy";
+            this.Load += new System.EventHandler(this.frmSalaryPaymentPolicy_Load);
             ((System.ComponentModel.ISupportInitialize)(this.salaryPolicyBindingSource)).EndInit();
             this.pnlBody.ResumeLayout(false);
             this.pnlBody.PerformLayout();

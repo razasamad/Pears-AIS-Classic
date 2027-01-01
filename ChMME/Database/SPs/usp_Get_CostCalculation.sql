@@ -30,9 +30,9 @@ BEGIN
 			Cast(P.[ConsumedZariCost] as decimal(12,2)) as [ConsumedZariCost],
 			Cast(P.[ConsumedSequenceCost] as decimal(12,2)) as [ConsumedSequenceCost],
 			
-			Cast(P.[ThreadPurchasePrice] as decimal(12,2)) as [ThreadPurchasePrice],
-			Cast(P.[ZariPurchasePrice] as decimal(12,2)) as [ZariPurchasePrice],
-			Cast(P.[SequencePurchasePrice] as decimal(12,2)) as [SequencePurchasePrice],
+			Cast(Price.[ThreadPrice] as decimal(12,2)) as [ThreadPurchasePrice],
+			Cast(Price.[ZariPrice] as decimal(12,2)) as [ZariPurchasePrice],
+			Cast(Price.[SequencePrice] as decimal(12,2)) as [SequencePurchasePrice],
 			
 			Cast(P.[ConsumedZariQty] as decimal(12,2)) as [ConsumedZariQty],
 			Cast(P.[ConsumedSequenceQty] as decimal(12,2)) as [ConsumedSequenceQty],
@@ -47,11 +47,14 @@ BEGIN
 			P.[ZariQty],
 			P.[SequenceQty],
 			(100 - P.[ZariQty]) as 'ThreadQty',
-			D.[DesignName], D.[DesignNumber],O.[StitchQuantity],P.[ProductionNumber]
+			Dgn.[DesignName], Dgn.[DesignNumber],Odr.[StitchQuantity],P.[ProductionNumber]
 			
 	From	Production P
-	Inner Join [Order]  O On O.PkOrderID = P.FkOrderID
-	Inner Join [Design] D On D.[PkDesignID] = O.[FkDesignID]
+	Inner Join	[Order]  Odr On Odr.[PkOrderID] = P.[FkOrderID]
+	Inner Join	[PartyDesign] PDgn On PDgn.[PkPartyDesignID] = P.[FkPartyDesignID]
+	Inner Join	[Design] Dgn On Dgn.[PkDesignID] = PDgn.[FkDesignID]
+	Inner Join	[PurchasePrice] Price On Price.[PkPurchasePriceID] = P.[FkPurchasePriceID]
+	
 	Where	P.[ProductionNumber] = @rvcProductionNumber
 	
 END

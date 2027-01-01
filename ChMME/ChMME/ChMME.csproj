@@ -461,7 +461,9 @@
     <EmbeddedResource Include="UserControls\ucTopControlsStrip.resx">
       <DependentUpon>ucTopControlsStrip.cs</DependentUpon>
     </EmbeddedResource>
-    <None Include="app.config" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="dsInvoiceReport.xsc">
       <DependentUpon>dsInvoiceReport.xsd</DependentUpon>
     </None>

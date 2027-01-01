@@ -121,6 +121,7 @@ namespace ChMME.UserControls
             parentControl.Controls.Clear();
             parentControl.Controls.Add(this);
             Dock = WinFrm.DockStyle.Fill;
+            DesignGrid.AutoResizeColumns();
             DesignGrid.RefreshEdit();
             Show();
         }

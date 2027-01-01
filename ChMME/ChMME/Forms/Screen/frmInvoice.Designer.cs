@@ -295,7 +295,7 @@
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(742, 183);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(124, 16);
+            this.label1.Size = new System.Drawing.Size(121, 16);
             this.label1.TabIndex = 163;
             this.label1.Text = "Delivery Amount";
             // 
@@ -306,7 +306,7 @@
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(588, 183);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(110, 16);
+            this.label3.Size = new System.Drawing.Size(104, 16);
             this.label3.TabIndex = 163;
             this.label3.Text = "Cost Per Yard";
             // 
@@ -317,7 +317,7 @@
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(253, 183);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(64, 16);
+            this.label2.Size = new System.Drawing.Size(63, 16);
             this.label2.TabIndex = 163;
             this.label2.Text = "Stitches";
             // 
@@ -342,7 +342,7 @@
             this.lblDeliveryHeading.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDeliveryHeading.Location = new System.Drawing.Point(420, 183);
             this.lblDeliveryHeading.Name = "lblDeliveryHeading";
-            this.lblDeliveryHeading.Size = new System.Drawing.Size(124, 16);
+            this.lblDeliveryHeading.Size = new System.Drawing.Size(121, 16);
             this.lblDeliveryHeading.TabIndex = 163;
             this.lblDeliveryHeading.Text = "Delivered Yards";
             // 
@@ -374,7 +374,7 @@
             this.backDeliveredCostTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.backDeliveredCostTextBox.BackColor = System.Drawing.Color.White;
             this.backDeliveredCostTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.backDeliveredCostTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.invoiceBindingSource, "BackDeliveryCost", true));
+            this.backDeliveredCostTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.invoiceBindingSource, "BackDeliveredCost", true));
             this.backDeliveredCostTextBox.Enabled = false;
             this.backDeliveredCostTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.backDeliveredCostTextBox.ForeColor = System.Drawing.Color.Black;

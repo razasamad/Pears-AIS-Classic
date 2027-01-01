@@ -27,10 +27,7 @@ CREATE PROCEDURE usp_Del_Record
 AS
 BEGIN
 	
-	Declare @vcQuery varchar(1000),
-			@iNewSeed int
-			
-	Create Table #tblSeed(ID int)
+	Declare @vcQuery varchar(1000)
 	
 	
 	Set @vcQuery = 'Delete From [' + @rvcRecordTableName + '] Where Pk' + @rvcRecordTableName + 'ID = ' + cast(@riRecordID as varchar)
@@ -42,22 +39,10 @@ BEGIN
 	End Try
 	Begin Catch
 	
-		RaisError('This record has been used within system.',16,1)
+		RaisError('Manipulation not allowed. This record has been used within system.',16,1)
 		
 		Return
 		
 	End Catch
-	
-	-- if record has been deleted
-	-- then reset its Increment Pointer	
-	Set		@vcQuery = 'Select MAX([Pk' + @rvcRecordTableName + 'ID]) ID Into #tblSeed From [' + @rvcRecordTableName + ']'
-	Exec (@vcQuery)
-	
-	Select	Top(1)
-			@iNewSeed = IsNull(ID, 0)
-	From	#tblSeed
-	
-	Set		@vcQuery = 'DBCC CHECKIDENT([' + @rvcRecordTableName + '], NORESEED, ' + CAST(@iNewSeed as varchar) + ')'
-	Exec (@vcQuery)
 	
 END

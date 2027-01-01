@@ -61,6 +61,7 @@ namespace ChMME
                 catch (Exception exp)
                 {
                     MessageBox.Show(exp.Message);
+                    _ucControlStrip.AllowToMaintainControlStatus();
                 }
             }
             else
@@ -132,13 +133,11 @@ namespace ChMME
         {
             if (modeOfPaymentComboBox.SelectedIndex > 0)
             {
-                //receivedAmountTextBox.Enabled = false;
                 checkNumberTextBox.Enabled =
                 bankNameTextBox.Enabled = true;
             }
             else
             {
-                //receivedAmountTextBox.Enabled = true;
                 checkNumberTextBox.Enabled =
                 bankNameTextBox.Enabled = false;
             }
@@ -219,7 +218,6 @@ namespace ChMME
             {
                 _isAllowedToSave = true;
                 _ucInvoiceLines.DataSource = invoices;
-                ///_ucInvoiceLines.Refresh();
                 _ucInvoiceLines.Size = new System.Drawing.Size(pnlInvoiceLines.Size.Width, pnlPartyNames.Size.Height);
 
 

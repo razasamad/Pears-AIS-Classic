@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Xml.Linq;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace ChMME.BO
 {
@@ -42,7 +39,7 @@ namespace ChMME.BO
             get { return _FkPartyDesignID; }
             set { _FkPartyDesignID = value; }
         }
-        
+
         int _BackDeliveredYards;
         public int BackDeliveredYards
         {
@@ -77,12 +74,12 @@ namespace ChMME.BO
             get { return _FrontDeliveredYards; }
             set { _FrontDeliveredYards = value; }
         }
-        
-        int _BackDeliveryCost;
-        public int BackDeliveryCost
+
+        int _BackDeliveredCost;
+        public int BackDeliveredCost
         {
-            get { return _BackDeliveryCost; }
-            set { _BackDeliveryCost = value; }
+            get { return _BackDeliveredCost; }
+            set { _BackDeliveredCost = value; }
         }
         
         int _DamanDeliveredCost;
@@ -140,7 +137,8 @@ namespace ChMME.BO
 
                                 new XAttribute("GalaDeliveredCost", paramList[12]),
                                 new XAttribute("GalaDeliveredYards", paramList[13]),
-                                new XAttribute("FkOrderID", paramList[14]));
+                                new XAttribute("FkOrderID", paramList[14]),
+                                new XAttribute("PkInvoiceID", paramList[15]));
 
             return invoice.ToString(SaveOptions.DisableFormatting);
         }

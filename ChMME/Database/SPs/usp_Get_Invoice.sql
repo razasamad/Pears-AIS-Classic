@@ -48,15 +48,16 @@ BEGIN
 	If @riInvoiceNumber = ''
 	Begin
 	
-		Select	Inv.[PkInvoiceID],
-				Inv.[InvoiceNumber],Inv.[InvoiceDate],Inv.[FkPartyDesignID],
-				Pty.[PartyName],
-				Inv.[BackDeliveredYards],Inv.[BackDeliveredCost],Inv.[DamanDeliveredCost],Inv.[DamanDeliveredYards],
-				Inv.[DopattaDeliveredCost],Inv.[DopattaDeliveredYards],Inv.[FrontDeliveredCost],Inv.[FrontDeliveredYards],
-				Inv.[GalaDeliveredCost],Inv.[GalaDeliveredYards],
-				Cast(Inv.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
+		Select	Inv.[PkInvoiceID]
+			  , Inv.[InvoiceNumber], Inv.[InvoiceDate], Inv.[FkPartyDesignID], Inv.[FkOrderID],	Pty.[PartyName]
+			  , Inv.[BackDeliveredYards], Inv.[BackDeliveredCost]
+			  , Inv.[DamanDeliveredCost], Inv.[DamanDeliveredYards]
+			  , Inv.[DopattaDeliveredCost], Inv.[DopattaDeliveredYards]
+			  , Inv.[FrontDeliveredCost],Inv.[FrontDeliveredYards]
+			  , Inv.[GalaDeliveredCost],Inv.[GalaDeliveredYards]
+			  , Cast(Inv.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
+			  
 		From	[Invoice] Inv
-		
 		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesignID] = Inv.[FkPartyDesignID]
 		Inner Join	[Party] Pty	On Pty.[PkPartyID] = PD.[FkPartyID]
 		
@@ -70,15 +71,16 @@ BEGIN
 	Else
 	Begin						
 	
-		Select	Inv.[PkInvoiceID],
-				Inv.[InvoiceNumber],Inv.[InvoiceDate],Inv.[FkPartyDesignID],
-				Pty.[PartyName],
-				Inv.[BackDeliveredYards],Inv.[BackDeliveredCost],Inv.[DamanDeliveredCost],Inv.[DamanDeliveredYards],
-				Inv.[DopattaDeliveredCost],Inv.[DopattaDeliveredYards],Inv.[FrontDeliveredCost],Inv.[FrontDeliveredYards],
-				Inv.[GalaDeliveredCost],Inv.[GalaDeliveredYards],
-				Cast(Inv.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
-		From	[Invoice] Inv
-		
+		Select	Inv.[PkInvoiceID]			
+			  , Inv.[InvoiceNumber], Inv.[InvoiceDate], Inv.[FkPartyDesignID], Inv.[FkOrderID],	Pty.[PartyName]
+			  , Inv.[BackDeliveredYards], Inv.[BackDeliveredCost]
+			  , Inv.[DamanDeliveredCost], Inv.[DamanDeliveredYards]
+			  , Inv.[DopattaDeliveredCost], Inv.[DopattaDeliveredYards]
+			  , Inv.[FrontDeliveredCost],Inv.[FrontDeliveredYards]
+			  , Inv.[GalaDeliveredCost],Inv.[GalaDeliveredYards]
+			  , Cast(Inv.[InvoiceAmount] as decimal(12,2)) as InvoiceAmount
+			  
+		From	[Invoice] Inv		
 		Inner Join	[PartyDesign] PD	On PD.[PkPartyDesignID] = Inv.[FkPartyDesignID]
 		Inner Join	[Party] Pty	On Pty.[PkPartyID] = PD.[FkPartyID]
 		

@@ -27,22 +27,56 @@ CREATE PROCEDURE usp_Get_Production
 AS
 BEGIN
 
-	Select	Pro.[PkProductionID],Pro.[FkOperatorID],Pro.[FkHelperID],Pro.[FkOrderID],Pro.[ProductionDate],Pro.[Shift],Pro.[ProductionNumber],
-			Pro.[FkMergedProductionID],ExtPro.[ProductionNumber] as MergedProductionNumber,Pro.[CurrentStitch],
-			Pro.[CompletedNumberOfRounds],
-			Pro.[TotalYardsPrint],Pro.[HeadOff],Pro.[MachineNumber],Pro.[SequenceQty],Pro.[ZariQty],Pro.[TotalStitch],
-			Pro.[FrontStitch],Pro.[BackStitch],Pro.[GalaStitch],Pro.[DamanStitch],Pro.[DopattaStitch],
-			Pro.[PreviousStitch],Pro.[ColorShade1],Pro.[ColorShade2],Pro.[ColorShade3],Pro.[ColorShade4],Pro.[ColorShade5],Pro.[Shade1Qty],
-			Pro.[Shade2Qty],Pro.[Shade3Qty],Pro.[Shade4Qty],Pro.[Shade5Qty],			
-			Emp1.EmployeeName as OperatorName, Emp2.EmployeeName as HelperName, O.OrderNumber, P.PartyName, O.[StitchQuantity]
-			, Pro.[FkPurchasePriceID]
-			, P.[PkPartyID]
+	Select	Pro.[PkProductionID], Pro.[FkOperatorID], Pro.[FkHelperID], Pro.[FkOrderID], Pro.[FkPartyDesignID], Pro.[FkMergedProductionID]
+		  , Pro.[ProductionDate]
+		  , Pro.[Shift]
+		  , Pro.[ProductionNumber]
+		  
+		  ,	ExtPro.[ProductionNumber] as MergedProductionNumber
+		  , Pro.[CurrentStitch]
+		  ,	Pro.[CompletedNumberOfRounds]
+		  ,	Pro.[TotalYardsPrint]
+		  , Pro.[HeadOff]
+		  , Pro.[MachineNumber]
+		  ,	Pro.[SequenceQty]
+		  ,	Pro.[ZariQty]
+		  ,	Pro.[TotalStitch]
+		  ,	Pro.[FrontStitch]
+		  ,	Pro.[BackStitch]
+		  ,	Pro.[GalaStitch]
+		  ,	Pro.[DamanStitch]
+		  ,	Pro.[DopattaStitch]
+		  ,	Pro.[PreviousStitch]
+		  ,	Pro.[ColorShade1]
+		  , Pro.[ColorShade2]
+		  ,	Pro.[ColorShade3]
+		  ,	Pro.[ColorShade4]
+		  ,	Pro.[ColorShade5]
+		  
+		  ,	Pro.[Shade1Qty]
+		  ,	Pro.[Shade2Qty]
+		  ,	Pro.[Shade3Qty]
+		  ,	Pro.[Shade4Qty]
+		  ,	Pro.[Shade5Qty]
+		  
+		  , Emp1.EmployeeName as OperatorName
+		  , Emp2.EmployeeName as HelperName
+		  , Odr.OrderNumber
+		  , Pty.PartyName
+		  , Odr.[StitchQuantity]
+		  , Pro.[FkPurchasePriceID]
+		  , Pty.[PkPartyID]
+		  , Pro.[GalaRound]
+		  , Pro.[DamanRound]
+		  , Pro.[FrontRound]
+		  , Pro.[BackRound]
+		  , Pro.[DopattaRound]
 	
 	From	[Production] Pro
 	
-	Inner Join	[Order] O On O.[PkOrderID] = Pro.[FkOrderID]	
-	Inner Join	[PartyDesign] PD On PD.[PkPartyDesignID] = O.[FkPartyDesignID]
-	Inner Join	[Party] P On P.[PkPartyID] = PD.[FkPartyID]
+	Inner Join	[Order] Odr On Odr.[PkOrderID] = Pro.[FkOrderID]	
+	Inner Join	[PartyDesign] PDgn On PDgn.[PkPartyDesignID] = Odr.[FkPartyDesignID]
+	Inner Join	[Party] Pty On Pty.[PkPartyID] = PDgn.[FkPartyID]
 	Inner Join	[Employee] Emp1 On Emp1.[pkEmployeeId] = Pro.[FkOperatorId]
 	Left Join	[Employee] Emp2 On Emp2.[pkEmployeeId] = Pro.[FkHelperId]
 	Left Join	[Production] ExtPro On ExtPro.[PkProductionID] = Pro.[FkMergedProductionID]

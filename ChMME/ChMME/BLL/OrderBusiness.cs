@@ -30,7 +30,6 @@ namespace ChMME.BLL
             return table;
         }
 
-
         public static DataTable GetOrderBalanceSheet(int partyDesignID)
         {
             DataTable table =

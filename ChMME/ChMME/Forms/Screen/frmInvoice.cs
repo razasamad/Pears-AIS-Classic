@@ -12,6 +12,7 @@ namespace ChMME
     {
         ucSelectionGrid _ucOrderStitch;
         ucSelectionGrid _ucPartyDesign;
+        frmSearch searchWindow;
 
         bool _isAllowedToSave = false;
 
@@ -41,14 +42,19 @@ namespace ChMME
             {
                 try
                 {
-                    string xml = Invoice.GetXmlInvoice(invoiceNumberTextBox.Text, invoiceDateDateTimePicker.Value, invoiceAmountTextBox.Text, _ucPartyDesign.SelectedKeyID,
+                    int invoiceID = (searchWindow == null) ? -1 : searchWindow.SelectedKeyID;
+
+                    string xmlInvoice = Invoice.GetXmlInvoice(
+                        invoiceNumberTextBox.Text, invoiceDateDateTimePicker.Value, invoiceAmountTextBox.Text, _ucPartyDesign.SelectedKeyID,
                         backDeliveredYardsTextBox.Text, backDeliveredCostTextBox.Text, damanDeliveredCostTextBox.Text, damanDeliveredYardsTextBox.Text,
                         dopattaDeliveredCostTextBox.Text, dopattaDeliveredYardsTextBox.Text, frontDeliveredCostTextBox.Text, frontDeliveredYardsTextBox.Text,
-                        galaDeliveredCostTextBox.Text, galaDeliveredYardsTextBox.Text, _ucOrderStitch.SelectedKeyID);
+                        galaDeliveredCostTextBox.Text, galaDeliveredYardsTextBox.Text, _ucOrderStitch.SelectedKeyID, invoiceID
+                        );
+
 
                     using (TransactionScope tran = new TransactionScope())
                     {
-                        if (InvoiceBusiness.SaveInvoice(xml))
+                        if (InvoiceBusiness.SaveInvoice(xmlInvoice))
                             MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
 
                         tran.Complete();
@@ -57,6 +63,7 @@ namespace ChMME
                 catch (Exception exp)
                 {
                     MessageBox.Show(exp.Message);
+                    _ucControlStrip.AllowToMaintainControlStatus();
                 }
             }
             else
@@ -67,16 +74,6 @@ namespace ChMME
 
         protected override void SearchRecord()
         {
-            //try
-            //{
-            //    invoiceBindingSource.DataSource = InvoiceBusiness.GetInvoice(null, null, invoiceNumberTextBox.Text);
-            //    SetFieldsEnable(grid: true);
-            //}
-            //catch (Exception exp)
-            //{
-            //    MessageBox.Show(exp.Message);
-            //}
-
             invoiceBindingSource.EndEdit();
             invoiceBindingSource.ResumeBinding();
 
@@ -84,7 +81,7 @@ namespace ChMME
 
             try
             {
-                frmSearch searchWindow = new frmSearch(
+                searchWindow = new frmSearch(
                                                 "Generate Invoice",
                                                 InvoiceBusiness.GetInvoice(null, null, invoiceNumberTextBox.Text),
                                                 BusinessGenerics.enmDBTable.Invoice
@@ -95,9 +92,32 @@ namespace ChMME
                 // if any record is selected
                 if (searchWindow.SelectedKeyID > 0)
                 {
+                    _ucControlStrip.SetToUpdateMode();
+
                     invoiceBindingSource.DataSource = searchWindow.DataSource;
                     invoiceBindingSource.Position = searchWindow.SearchGrid.Grid.SelectedRows[0].Index;
-                    DataRowView selectedInvoice = invoiceBindingSource.Current as DataRowView;
+
+                    int KeyID = 0;
+
+                    KeyID = Convert.ToInt32(searchWindow.DataSource.Rows[0]["FkPartyDesignID"]);
+
+                    _ucPartyDesign = new ucSelectionGrid(ucSelectionGrid.ControlType.PartyDesign, Conventions.Titles[Conventions.enmTitles.PartyDesigns]);
+                    _ucPartyDesign.DataSource = BusinessControls.GetPartyDesign(string.Empty, KeyID);
+                    _ucPartyDesign.LoadIntoParent(pnlInvoiceItem);
+                    _ucPartyDesign.SelectedKeyID = KeyID;
+
+                    KeyID = Convert.ToInt32(searchWindow.DataSource.Rows[0]["FkOrderID"]);
+
+                    ShowOrderGrid();
+                    _ucOrderStitch.Grid.DataSource = ProductionBusiness.GetProductionOrderSearch(orderID: KeyID);
+                    _ucOrderStitch.SelectedKeyID = KeyID;
+
+                    FillSelectedValues(_ucOrderStitch.RefreshOrderStitches());
+                    _ucOrderStitch.Grid.ClearSelection();
+
+                    _ucPartyDesign.RefreshDesignRates();
+
+                    btnCalculate_Click(null, null);
                 }
             }
             catch (Exception exp)

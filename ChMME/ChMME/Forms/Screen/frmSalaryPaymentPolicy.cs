@@ -12,13 +12,15 @@ namespace ChMME
 {
     public partial class frmSalaryPaymentPolicy : Form
     {
+        frmSearch searchWindow;
+
         public frmSalaryPaymentPolicy()
         {
             InitializeComponent();
 
             FormClosing += new FormClosingEventHandler(frmSalaryPaymentPolicy_FormClosing);
 
-            _ucControlStrip = new ucTopControlsStrip("Salary Payment Policy", AddRecord, SaveRecord, SearchRecord, pnlTopControls);
+            _ucControlStrip = new ucTopControlsStrip("Salary Payment Policy", AddRecord, SaveRecord, SearchRecord, pnlTopControls, SyncRecord);
         }
 
         void frmSalaryPaymentPolicy_FormClosing(object sender, FormClosingEventArgs e)
@@ -55,8 +57,10 @@ namespace ChMME
                 {
                     IEnumerable<SalaryPolicyLine> lines = salaryPolicyLineBindingSource.List as IEnumerable<SalaryPolicyLine>;
 
-                    if (SalaryPaymentPolicyBusiness.SaveSalaryPaymentPolicy(policyNumberTextBox.Text, -1, SalaryPolicyLine.SetSalaryPolicy(lines)))
+                    if (SalaryPaymentPolicyBusiness.SaveSalaryPaymentPolicy(policyNumberTextBox.Text, searchWindow.SelectedKeyID, SalaryPolicyLine.SetSalaryPolicy(lines)))
+                    {
                         MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+                    }
 
                     tran.Complete();
                 }
@@ -65,6 +69,7 @@ namespace ChMME
             catch (Exception exp)
             {
                 MessageBox.Show(exp.Message);
+                _ucControlStrip.AllowToMaintainControlStatus();
             }
         }
 
@@ -76,7 +81,7 @@ namespace ChMME
 
             try
             {
-                frmSearch searchWindow = new frmSearch(
+                searchWindow = new frmSearch(
                                                 "Salary Payment Policy",
                                                 SalaryPaymentPolicyBusiness.GetSalaryPaymentPolicy(policyNumberTextBox.Text),
                                                 SalaryPaymentPolicyBusiness.DeleteSalaryPaymentPolicy
@@ -87,7 +92,13 @@ namespace ChMME
                 // if any record is selected
                 if (searchWindow.SelectedKeyID > 0)
                 {
-                    salaryPolicyLineBindingSource.DataSource = SalaryPaymentPolicyBusiness.GetSalaryPaymentPolicyLine(searchWindow.SelectedKeyID);
+                    _ucControlStrip.SetToUpdateMode(true);
+
+                    string policyNumber = string.Empty;
+
+                    salaryPolicyLineBindingSource.DataSource = SalaryPaymentPolicyBusiness.GetSalaryPaymentPolicyLine(searchWindow.SelectedKeyID, out policyNumber);
+
+                    policyNumberTextBox.Text = policyNumber;
                 }
             }
             catch (Exception exp)
@@ -99,6 +110,11 @@ namespace ChMME
         protected override void SyncRecord()
         {
             AddNewEmployeesForPolicy();
+        }
+
+        private void frmSalaryPaymentPolicy_Load(object sender, EventArgs e)
+        {
+            WindowState = FormWindowState.Maximized;
         }
 
         #region Method
@@ -125,33 +141,34 @@ namespace ChMME
             DataTable employee = EmployeeBusiness.GetEmployees(2);
             string empName;
             int empID;
+            bool isNewEmployee;
 
             foreach (DataRow emp in employee.Rows)
             {
+                isNewEmployee = false;
+
                 // add this employee
                 empID = Convert.ToInt32(emp["PkEmployeeID"]);
                 empName = Convert.ToString(emp["EmployeeName"]);
 
-                BindingSource policy = salaryPolicyLineBindingSource;
-
-                salaryPolicyLineBindingSource.Filter = "EmployeeName = '" + empName + "'";
-
-
-                if (grdEmployeeSalary.Rows.Count == 0)
+                foreach (SalaryPolicyLine line in salaryPolicyLineBindingSource.List)
                 {
-                    salaryPolicyLineBindingSource.List.Add(
-                        new SalaryPolicyLine() { EmployeeID = empID, EmployeeName = empName });
+                    if (line.EmployeeID == empID)
+                    {
+                        isNewEmployee = false;
+                        break;
+                    }
+                    else
+                    {
+                        isNewEmployee = true;
+                    }
                 }
 
-                // find in the list
-                //object policyLine = policy[policy.IndexOf(policy.Find("EmployeeID", empID))];
-
-                // if not exists in the list then add
-                //if (policyLine == null)
-                //{
-                //    salaryPolicyLineBindingSource.List.Add(
-                //        new SalaryPolicyLine() { EmployeeID = empID, EmployeeName = empName });
-                //}
+                if (isNewEmployee)
+                {
+                    salaryPolicyLineBindingSource.Add(
+                                  new SalaryPolicyLine() { EmployeeID = empID, EmployeeName = empName, EmployeeSalary = 0 });
+                }
             }
         }
         #endregion

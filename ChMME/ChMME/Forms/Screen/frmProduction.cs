@@ -26,6 +26,8 @@ namespace ChMME
         private ucSelectionGrid _ucOrderStitch;
         private ucDesignDescription _ucDesignDesc;
 
+        private frmSearch searchWindow;
+
         private int _CurPro_CurSt = 0;
         private int _CurPro_TotSt = 0;
         private int _CurPro_PrevSt = 0;
@@ -121,6 +123,7 @@ namespace ChMME
                 Production p = new Production();
                 CostCalculation cost = new CostCalculation();
 
+                p.PkProductionID = (searchWindow == null) ? -1 : searchWindow.SelectedKeyID;
                 p.ColorShades = new ColorShade();
                 p.ColorShades = p.ColorShades.SetColorShades(grdColorShades);
 
@@ -141,10 +144,10 @@ namespace ChMME
                     // get Production record in XML Format
                     string xmlProduction =
                         Production.GetProductionXml(
-                            -1, operatorComboBox.SelectedValue, helperComboBox.SelectedValue, _FkOrderID, _FkPartyDesignID,
+                            p.PkProductionID, operatorComboBox.SelectedValue, helperComboBox.SelectedValue, _ucOrderStitch.SelectedKeyID, _ucPartyDesigns.SelectedKeyID,
                             _CurPro_ExtProID, productionDateDateTimePicker.Value, productionNumberTextBox.Text, dayRadioButton.Checked,
                             stitchPerYardTextBox.Text, _Current, _CurPro_PrevSt, machineNumberComboBox.Text, headOffTextBox.Text,
-                            _CompletedRounds, _TotalYards, sequenceQtyTextBox.Text, zariQtyTextBox.Text,
+                            _ucDesignDesc.CompletedRounds, _TotalYards, sequenceQtyTextBox.Text, zariQtyTextBox.Text,
 
                             _ucDesignDesc.DesignGrid[1, 0].Value,
                             _ucDesignDesc.DesignGrid[1, 1].Value,
@@ -192,12 +195,11 @@ namespace ChMME
                         MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
                     }
                 }
-
-                //SetButtonsEnable(add: true, search: true);
             }
             catch (Exception exp)
             {
                 MessageBox.Show(exp.Message);
+                _ucControlStrip.AllowToMaintainControlStatus();
             }
         }
 
@@ -217,19 +219,19 @@ namespace ChMME
                     (helperComboBox.SelectedValue != null && Convert.ToInt32(helperComboBox.SelectedValue) > 0) ? Convert.ToInt32(helperComboBox.SelectedValue) : -1;
 
 
-                frmSearch searchWindow = new frmSearch("Production", ProductionBusiness.GetProductionSearch(operatorName, helperName), ProductionBusiness.DeleteProduction);
+                searchWindow = new frmSearch("Production", ProductionBusiness.GetProductionSearch(operatorName, helperName), ProductionBusiness.DeleteProduction);
                 searchWindow.ShowDialog();
 
 
                 // if any record is selected
                 if (searchWindow.SelectedKeyID > 0)
                 {
+                    _ucControlStrip.SetToUpdateMode();
+
                     DataTable production = ProductionBusiness.GetProduction(searchWindow.SelectedKeyID);
 
-                    int partyDesignID = Convert.ToInt32(production.Rows[0]["FkMergedProductionID"]);
-                    int purchaseCostID = Convert.ToInt32(production.Rows[0]["FkPurchasePriceID"]);
-                    int partyID = Convert.ToInt32(production.Rows[0]["PkPartyID"]);
-                    int orderID = Convert.ToInt32(production.Rows[0]["FkOrderID"]);
+                    _CurPro_ExtProID = (production.Rows[0]["FkMergedProductionID"].ToString() == string.Empty) ? 0 : Convert.ToInt32(production.Rows[0]["FkMergedProductionID"]);
+
 
                     productionBindingSource.DataSource = production;
                     productionBindingSource.Position = 0;
@@ -237,32 +239,37 @@ namespace ChMME
                     DataTable operatorDesign = new DataTable();
                     operatorDesign.Columns.AddRange(new DataColumn[]
                                                         {
-                                                            new DataColumn(){ ColumnName ="Design Desc"},
-                                                            new DataColumn(){ ColumnName ="Stitch"}
+                                                            new DataColumn(){ ColumnName ="DesignDesc"},
+                                                            new DataColumn(){ ColumnName ="Stitch"},
+                                                            new DataColumn(){ ColumnName ="Round"}
                                                         });
 
-                    foreach (DataRow row in production.Rows)
-                    {
-                        operatorDesign.Rows.Add("FrontStitch", row["FrontStitch"]);
-                        operatorDesign.Rows.Add("BackStitch", row["BackStitch"]);
-                        operatorDesign.Rows.Add("GalaStitch", row["GalaStitch"]);
-                        operatorDesign.Rows.Add("DamanStitch", row["DamanStitch"]);
-                        operatorDesign.Rows.Add("DopattaStitch", row["DopattaStitch"]);
-                    }
+                    operatorDesign.Rows.Add("Front", production.Rows[0]["FrontStitch"], production.Rows[0]["FrontRound"]);
+                    operatorDesign.Rows.Add("Back", production.Rows[0]["BackStitch"], production.Rows[0]["BackRound"]);
+                    operatorDesign.Rows.Add("Gala", production.Rows[0]["GalaStitch"], production.Rows[0]["GalaRound"]);
+                    operatorDesign.Rows.Add("Daman", production.Rows[0]["DamanStitch"], production.Rows[0]["DamanRound"]);
+                    operatorDesign.Rows.Add("Dopatta", production.Rows[0]["DopattaStitch"], production.Rows[0]["DopattaRound"]);
 
                     FillCostGrid();
-                    _ucPurchaseCost.Grid.DataSource = ProductionBusiness.GetPurchasePrice(purchaseCostID);
+                    _ucPurchaseCost.SelectedKeyID = Convert.ToInt32(production.Rows[0]["FkPurchasePriceID"]);
+                    _ucPurchaseCost.Grid.DataSource = ProductionBusiness.GetPurchasePrice(_ucPurchaseCost.SelectedKeyID);
+
 
                     GetPartyName();
-                    _ucPartyNames.Grid.DataSource = ReceivePaymentBusiness.GetParty(string.Empty, partyID);
+                    _ucPartyNames.Grid.DataSource = ReceivePaymentBusiness.GetParty(string.Empty, Convert.ToInt32(production.Rows[0]["PkPartyID"]));
+
 
                     GetDesignNames();
-                    _ucPartyDesigns.Grid.DataSource = BusinessControls.GetPartyDesign(string.Empty, partyDesignID);
+                    _ucPartyDesigns.SelectedKeyID = (production.Rows[0]["FkPartyDesignID"].ToString() == string.Empty) ? 0 : Convert.ToInt32(production.Rows[0]["FkPartyDesignID"]);
+                    _ucPartyDesigns.Grid.DataSource = BusinessControls.GetPartyDesign(string.Empty, _ucPartyDesigns.SelectedKeyID);
+
 
                     GetOrderStitches();
+                    _ucOrderStitch.Grid.DataSource = ProductionBusiness.GetProductionOrderSearch(searchWindow.SelectedKeyID);
+                    _ucOrderStitch.SelectedKeyID = Convert.ToInt32(production.Rows[0]["FkOrderID"]);
 
-
-                    _ucOrderStitch.Grid.DataSource = OrderBusiness.GetOrder(orderID: orderID);
+                    _ucDesignDesc = new ucDesignDescription(true);
+                    _ucDesignDesc.LoadIntoParent(pnlDesignDesc);
                     _ucDesignDesc.DesignGrid.DataSource = operatorDesign;
 
                     DataRowView selectedProduction = productionBindingSource.Current as DataRowView;
@@ -292,9 +299,8 @@ namespace ChMME
 
 
                 /* set values global values for Current Production */
-                _FkOrderID = _ucOrderStitch.SelectedKeyID;
-                _FkPartyDesignID = _ucPartyDesigns.SelectedKeyID;
-
+                //_FkOrderID = _ucOrderStitch.SelectedKeyID;
+                //_FkPartyDesignID = _ucPartyDesigns.SelectedKeyID;
 
                 // Get Current Stitch
                 // Get Previous Stitch
@@ -381,6 +387,10 @@ namespace ChMME
             string prevProdNum = extensionOfProduction.Text.Trim();
             int stc = 0;
             int prevCurrentStitch = 0;
+
+            // new
+            _CurPro_ExtProID = 0;
+            // end
 
             if (!string.IsNullOrEmpty(prevProdNum) && !prevProdNum.Equals("0"))
             {

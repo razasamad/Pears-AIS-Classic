@@ -19,6 +19,7 @@ namespace ChMME
         /// Order
         /// </summary>
         public const string Get_Order = "usp_Get_Order";
+        public const string Get_MiniOrder = "usp_Get_MiniOrder";
         public const string Get_PartyBalanceSheet = "usp_Get_PartyBalanceSheet";
         public const string Get_OrderReport = "usp_Get_OrderReport";
         public const string Save_Order = "usp_Save_Order";

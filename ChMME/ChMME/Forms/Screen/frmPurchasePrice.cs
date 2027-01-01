@@ -73,9 +73,10 @@ namespace ChMME.Forms.Screen
             catch (Exception exp)
             {
                 MessageBox.Show(exp.Message);
+                _ucControlStrip.AllowToMaintainControlStatus();
             }
         }
-        
+
         private void frmPurchasePrice_Load(object sender, EventArgs e)
         {
             WindowState = FormWindowState.Maximized;

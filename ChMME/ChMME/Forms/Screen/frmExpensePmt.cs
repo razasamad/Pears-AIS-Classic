@@ -39,6 +39,7 @@ namespace ChMME
             catch (Exception exp)
             {
                 MessageBox.Show(exp.Message);
+                _ucControlStrip.AllowToMaintainControlStatus();
             }
         }
 

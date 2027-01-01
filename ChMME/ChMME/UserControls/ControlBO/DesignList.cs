@@ -110,9 +110,15 @@ namespace ChMME.UserControls.ControlBO
                 listItem.DesignName = Convert.ToString(row.Cells["DesignName"].Value);
 
                 if (_RenderWithStitchCount)
+                {
+                    row.Cells["DesignStitch"].Value = (string.IsNullOrEmpty(row.Cells["DesignStitch"].Value.ToString())) ? 0 : row.Cells["DesignStitch"].Value;
                     listItem.DesignStitch = Convert.ToInt32(row.Cells["DesignStitch"].Value);
+                }
                 else
+                {
+                    row.Cells["SelectedDesign"].Value = (row.Cells["SelectedDesign"].Value == null) ? 0 : row.Cells["SelectedDesign"].Value;
                     listItem.IsDesignChecked = Convert.ToBoolean(row.Cells["SelectedDesign"].Value);
+                }
 
                 _DesignList.Add(listItem);
             }

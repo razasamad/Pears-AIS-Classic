@@ -20,6 +20,7 @@ namespace ChMME
         int totalStitch;
         int designCount;
 
+        frmSearch searchWindow;
         Order order = new Order();
 
         ucDesignDescription _ucDesignDesc;
@@ -50,6 +51,8 @@ namespace ChMME
         {
             try
             {
+                order.PkOrderID = (searchWindow == null) ? -1 : searchWindow.SelectedKeyID;
+
                 // save value for DB
                 order.CostPerMStitches = HelperFunction.GetUpto2Decimals(Convert.ToDouble(costPerMStitchesTextBox.Text));
                 order.FabricColorQty = Convert.ToInt32(fabricColorQtyTextBox.Text);
@@ -79,6 +82,7 @@ namespace ChMME
             catch (Exception exp)
             {
                 MessageBox.Show(exp.Message);
+                _ucControlStrip.AllowToMaintainControlStatus();
             }
         }
 
@@ -90,19 +94,23 @@ namespace ChMME
 
             try
             {
-                frmSearch searchWindow = new frmSearch("Place an Order", OrderBusiness.GetOrder(orderNumberTextBox.Text, partyNameTextBox.Text), BusinessGenerics.enmDBTable.Order);
+                searchWindow = new frmSearch("Place an Order", OrderBusiness.GetOrder(orderNumberTextBox.Text, partyNameTextBox.Text), BusinessGenerics.enmDBTable.Order);
                 searchWindow.ShowDialog();
 
 
                 // if any record is selected
                 if (searchWindow.SelectedKeyID > 0)
                 {
+                    _ucControlStrip.SetToUpdateMode();
                     orderBindingSource.DataSource = searchWindow.DataSource;
+                    orderBindingSource.ResumeBinding();
                     orderBindingSource.Position = searchWindow.SearchGrid.Grid.SelectedRows[0].Index;
-                    DataRowView selectedInvoice = orderBindingSource.Current as DataRowView;
 
-                    ucDesignDescription designControl = (ucDesignDescription)pnlDesignDesc.Controls.Find("ucDesignDescription", false)[0];
-                    designControl.Refresh((DataRowView)orderBindingSource.Current);
+                    _ucDesignDesc = new ucDesignDescription(true);
+                    _ucDesignDesc.LoadIntoParent(pnlDesignDesc);
+
+                    //ucDesignDescription designControl = (ucDesignDescription)pnlDesignDesc.Controls.Find("ucDesignDescription", false)[0];
+                    _ucDesignDesc.Refresh((DataRowView)orderBindingSource.Current);
                 }
             }
             catch (Exception exp)

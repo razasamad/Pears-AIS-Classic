@@ -35,9 +35,9 @@ namespace ChMME
                 lblNoRecord.Visible = false;
                 productionDateTextBox.DataBindings[0].FormatString = "dd MMM, yyyy";
 
-                totalCostTextBox.Text = (Convert.ToInt32(consumedThreadCostTextBox.Text)
-                                        + Convert.ToInt32(consumedZariCostTextBox.Text)
-                                        + Convert.ToInt32(consumedSequenceCostTextBox.Text)).ToString();
+                totalCostTextBox.Text = string.Format("{0}",    Convert.ToDouble(consumedThreadCostTextBox.Text)
+                                                              + Convert.ToDouble(consumedZariCostTextBox.Text)
+                                                              + Convert.ToDouble(consumedSequenceCostTextBox.Text));
             }
             else
             {

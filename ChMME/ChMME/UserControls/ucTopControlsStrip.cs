@@ -12,8 +12,6 @@ namespace ChMME.UserControls
 {
     public partial class ucTopControlsStrip : UserControl
     {
-        List<ToolStripButton> _EnabledTopStripItems;
-
         private HelperFunction _HelpHandler;
 
         private SaveRecord _SaveUsingThisMethod;
@@ -37,6 +35,15 @@ namespace ChMME.UserControls
             set { _SearchUsingThisMethod = value; }
         }
 
+        private SyncRecord _SyncRecordUsingThisMethod;
+        public SyncRecord SyncRecordUsingThisMethod
+        {
+            get { return _SyncRecordUsingThisMethod; }
+            set { _SyncRecordUsingThisMethod = value; }
+        }
+
+        private bool _MaintainControlStatus;
+
         public ucTopControlsStrip()
         {
             InitializeComponent();
@@ -46,7 +53,7 @@ namespace ChMME.UserControls
             string titleHeading,
             AddRecord useMethodToAddRecord, SaveRecord useMethodToSaveRecord, SearchRecord useMethodToSearchRecord,
             Control parentControlToIncorporate,
-            bool CanSync = false)
+            SyncRecord useMethodToSyncRecord = null)
             : this()
         {
             tslblFormName.Text = titleHeading;
@@ -54,10 +61,20 @@ namespace ChMME.UserControls
             _SaveUsingThisMethod += useMethodToSaveRecord;
             _SearchUsingThisMethod += useMethodToSearchRecord;
             _AddUsingThisMethod += useMethodToAddRecord;
+            _SyncRecordUsingThisMethod += useMethodToSyncRecord;
 
-            tsbtnSync.Visible = CanSync;
+            if (useMethodToSyncRecord == null)
+                tsbtnSync.Visible = false;
+            else
+            {
+                // when allowed SYNC Button, should be visible but disable
+                // enable this after selection of Record, using Method 'SetToUpdateMode()'
+                tsbtnSync.Visible = true;
+                tsbtnSync.Enabled = false;
+            }
 
-            _EnabledTopStripItems = new List<ToolStripButton>();
+            //_EnabledTopStripItems = new List<ToolStripButton>();
+            _MaintainControlStatus = false;
 
             // use method to Clear all controls,
             // which are placing inside PanelBody
@@ -77,31 +94,28 @@ namespace ChMME.UserControls
 
         private void tsbtnSave_Click(object sender, EventArgs e)
         {
-            _EnabledTopStripItems.Clear();
-            _EnabledTopStripItems.Add(tsbtnSearch);
-            _EnabledTopStripItems.Add(tsbtnAdd);
+            _MaintainControlStatus = false;
 
-            SetButtonsStatus(search: true, add: true);
             _SaveUsingThisMethod();
+
+            if (!_MaintainControlStatus)
+                SetButtonsStatus(search: true, add: true);
         }
 
         private void tsbtnAdd_Click(object sender, EventArgs e)
         {
-            _EnabledTopStripItems.Clear();
-            _EnabledTopStripItems.Add(tsbtnSearch);
-            _EnabledTopStripItems.Add(tsbtnSave);
+            _MaintainControlStatus = false;
 
-            SetButtonsStatus(search: true, save: true);
             _AddUsingThisMethod();
+
+            if (!_MaintainControlStatus)
+                SetButtonsStatus(search: true, save: true);
         }
 
         private void tsbtnSearch_Click(object sender, EventArgs e)
         {
-            _EnabledTopStripItems.Clear();
-            _EnabledTopStripItems.Add(tsbtnSearch);
-            _EnabledTopStripItems.Add(tsbtnAdd);
-
             SetButtonsStatus(search: true, add: true);
+
             _SearchUsingThisMethod();
         }
 
@@ -112,18 +126,11 @@ namespace ChMME.UserControls
 
         private void tsbtnSync_Click(object sender, EventArgs e)
         {
-
+            _SyncRecordUsingThisMethod();
         }
         #endregion
 
         #region Methods
-        private void SetButtonsStatus(bool add = false, bool save = false, bool search = false)
-        {
-            tsbtnAdd.Enabled = add;
-            tsbtnSave.Enabled = save;
-            tsbtnSearch.Enabled = search;
-        }
-
         private void LoadIntoParent(Control parentControl)
         {
             parentControl.Controls.Clear();
@@ -134,14 +141,29 @@ namespace ChMME.UserControls
             Show();
         }
 
-        public void RevertTopControlStatus()
+        private void SetButtonsStatus(bool add = false, bool save = false, bool search = false)
         {
-            SetButtonsStatus();
+            tsbtnAdd.Enabled = add;
+            tsbtnSave.Enabled = save;
+            tsbtnSearch.Enabled = search;
+        }
 
-            foreach (ToolStripButton button in _EnabledTopStripItems)
-            {
-                button.Enabled = true;
-            }
+        public void SetToUpdateMode(bool allowToSync = false)
+        {
+            tsbtnAdd.Enabled = false;
+            tsbtnSave.Enabled = true;
+            tsbtnSearch.Enabled = true;
+
+            tsbtnSync.Enabled = allowToSync;
+        }
+
+        /// <summary>
+        /// This method is used, when error occured during processing,
+        /// then system should recover its control last Enable/Disable state
+        /// </summary>
+        public void AllowToMaintainControlStatus()
+        {
+            _MaintainControlStatus = true;
         }
         #endregion
     }

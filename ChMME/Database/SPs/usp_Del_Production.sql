@@ -25,7 +25,7 @@ CREATE PROCEDURE usp_Del_Production
 		@riProductionID		int
 AS
 BEGIN
-
+/*
 	Declare @dtSalaryMonth datetime,
 			@iDelOrderID int,
 			@iDelOperatorID int
@@ -35,11 +35,12 @@ BEGIN
 	Select	@iDelOrderID = P.[FkOrderID],
 			@dtSalaryMonth = P.[ProductionDate],
 			@iDelOperatorID = P.[FkOperatorID]
+			
 	From	[Production] P
 	Where	P.[PkProductionID] = @riProductionID
 	
 
-	
+
 	/* begin HAS INVOICE FOR THIS ORDER (PRODUCTION) */
 	-- if, this order has invoice
 	If Exists (	Select	1	From	Invoice Inv
@@ -48,8 +49,10 @@ BEGIN
 			-- if, this production is done before invoice generation
 			-- then it means this Production has been invoiced
 			If Exists (	Select	1
+			
 						From	Production Prd
 						Inner Join Invoice Inv On Inv.FkOrderID = Prd.FkOrderID
+						
 						Where	Prd.ProductionDate <= Inv.InvoiceDate
 						And		Prd.PkProductionID = @riProductionID )
 			Begin
@@ -58,7 +61,7 @@ BEGIN
 			End
 	End
 	/* end HAS INVOICE FOR THIS ORDER (PRODUCTION) */
-	
+*/	
 	----------------------------------------------------------------------------------
 		
 	/* begin HAS BEEN USED IN PRODUCTION */

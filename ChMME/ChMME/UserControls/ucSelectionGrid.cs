@@ -7,17 +7,20 @@ namespace ChMME.UserControls
 {
     public partial class ucSelectionGrid : UserControl
     {
+        #region Members
         // an event to handle above delegate
         public event CallBackEvent ParentMethodCall;
-
         public enum ControlType { PartyDesign, OrderStitch, Normal, DataEntry };
+
         private DataTable _DataSource;
         private int _SelectedKeyID;
         private string _KeyColumnName;
         private object[] _Stitches;
         private double _Rates;
         private ControlType _CurrentUseAs;
+        #endregion
 
+        #region Properties
         public double Rates
         {
             get { return _Rates; }
@@ -39,9 +42,31 @@ namespace ChMME.UserControls
         public DataTable DataSource
         {
             get { return _DataSource; }
-            set { _DataSource = value; }
+            set
+            {
+                _DataSource = value;
+
+                //if (_DataSource.Columns.Count > 5)
+                //{
+                Grid.AutoSizeColumnsMode = WinFrm.DataGridViewAutoSizeColumnsMode.None;
+                Grid.AutoResizeColumns();
+                //}
+                //else
+                //{
+                //    Grid.AutoSizeColumnsMode = WinFrm.DataGridViewAutoSizeColumnsMode.Fill;
+                //}
+
+                Grid.RefreshEdit();
+            }
         }
 
+        public WinFrm.DataGridView Grid
+        {
+            get { return grdPartyDesignList; }
+        }
+        #endregion
+
+        #region Constructors
         public ucSelectionGrid()
         {
             InitializeComponent();
@@ -59,36 +84,9 @@ namespace ChMME.UserControls
         {
             _CurrentUseAs = usingAs;
         }
+        #endregion
 
-        public WinFrm.DataGridView Grid
-        {
-            get { return grdPartyDesignList; }
-        }
-
-        public void LoadIntoParent(WinFrm.Control parentControl)
-        {            
-            Grid.RowsDefaultCellStyle.ForeColor = Color.Black;
-            Dock = WinFrm.DockStyle.Fill;
-
-            if (Grid.Size.Width < parentControl.Size.Width)
-            {
-                Grid.AutoSizeColumnsMode = WinFrm.DataGridViewAutoSizeColumnsMode.Fill;
-            }
-            else
-            {
-                //Size = new Size(parentControl.Size.Width, parentControl.Size.Height);
-                Grid.AutoSizeColumnsMode = WinFrm.DataGridViewAutoSizeColumnsMode.None;
-                Grid.AutoResizeColumns();
-            }
-
-            parentControl.Controls.Clear();
-            parentControl.Controls.Add(this);
-
-            Grid.ClearSelection();
-
-            Show();
-        }
-
+        #region Events
         private void ucPartyDesign_Load(object sender, EventArgs e)
         {
             grdPartyDesignList.DataSource = _DataSource;
@@ -115,23 +113,55 @@ namespace ChMME.UserControls
             {
                 _SelectedKeyID = Convert.ToInt32(grdPartyDesignList.Rows[e.RowIndex].Cells[_KeyColumnName].Value);
 
-                if (_CurrentUseAs == ControlType.PartyDesign)
-                {
-                    _Rates =
-                        Convert.ToDouble(
-                            grdPartyDesignList.Rows[e.RowIndex].Cells[
-                            grdPartyDesignList.Columns.IndexOf(grdPartyDesignList.Columns["Rate"])].Value);
-                }
+                RefreshDesignRates(e.RowIndex);
 
-                if (_CurrentUseAs == ControlType.OrderStitch)
-                {
-                    WinFrm.DataGridViewRow row = grdPartyDesignList.Rows[e.RowIndex];
-                    _Stitches = new object[] { row.Cells["Front"].Value, row.Cells["Back"].Value, row.Cells["Gala"].Value, row.Cells["Daman"].Value, row.Cells["Dopatta"].Value };
-                }
+                RefreshOrderStitches(e.RowIndex);
 
                 if (ParentMethodCall != null)
                     ParentMethodCall();
             }
         }
+        #endregion
+
+        #region Method
+        public void LoadIntoParent(WinFrm.Control parentControl)
+        {
+            Grid.RowsDefaultCellStyle.ForeColor = Color.Black;
+            Dock = WinFrm.DockStyle.Fill;
+
+            parentControl.Controls.Clear();
+            parentControl.Controls.Add(this);
+
+            Grid.ClearSelection();
+
+            Show();
+        }
+
+        public double RefreshDesignRates(int selectedRowindex = 0)
+        {
+            if (_CurrentUseAs == ControlType.PartyDesign)
+            {
+                _Rates =
+                            Convert.ToDouble(
+                                grdPartyDesignList.Rows[selectedRowindex].Cells[
+                                grdPartyDesignList.Columns.IndexOf(grdPartyDesignList.Columns["Rate"])].Value);
+            }
+
+            return _Rates;
+        }
+
+        public object[] RefreshOrderStitches(int selectedRowindex = 0)
+        {
+            if (_CurrentUseAs == ControlType.OrderStitch && grdPartyDesignList.Rows.Count > 0 && selectedRowindex >= 0)
+            {
+                WinFrm.DataGridViewRow row;
+                row = grdPartyDesignList.Rows[selectedRowindex];
+
+                _Stitches = new object[] { row.Cells["Front"].Value, row.Cells["Back"].Value, row.Cells["Gala"].Value, row.Cells["Daman"].Value, row.Cells["Dopatta"].Value };
+            }
+
+            return _Stitches;
+        }
+        #endregion
     }
 }

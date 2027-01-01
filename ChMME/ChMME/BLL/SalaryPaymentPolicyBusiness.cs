@@ -8,9 +8,9 @@ namespace ChMME.BLL
 {
     abstract class SalaryPaymentPolicyBusiness : BaseBusiness
     {
-        public static DataTable GetSalaryPaymentPolicy(string policyNumber = "", bool onlyActive = false)
+        public static DataTable GetSalaryPaymentPolicy(string policyNumber = "", bool onlyActive = false, int policyID = -1)
         {
-            return ChocosDb.ExecuteDataSet(SPsName.Get_SalaryPolicy, policyNumber, onlyActive).Tables[0];
+            return ChocosDb.ExecuteDataSet(SPsName.Get_SalaryPolicy, policyNumber, onlyActive, policyID).Tables[0];
         }
 
         public static bool GetPolicyUsageBySalaryMonth(DateTime paymentMonth)
@@ -18,7 +18,7 @@ namespace ChMME.BLL
             return (bool)ChocosDb.ExecuteScalar(SPsName.Get_PolicyUsageBySalaryMonth, paymentMonth);
         }
 
-        public static List<SalaryPolicyLine> GetSalaryPaymentPolicyLine(int salaryPolicyId)
+        public static List<SalaryPolicyLine> GetSalaryPaymentPolicyLine(int salaryPolicyId, out string policyNumber)
         {
             DataTable table = ChocosDb.ExecuteDataSet(SPsName.Get_SalaryPolicyLine, salaryPolicyId).Tables[0];
             List<SalaryPolicyLine> list = new List<SalaryPolicyLine>();
@@ -28,8 +28,10 @@ namespace ChMME.BLL
             {
                 double.TryParse(row["MonthlySalaryAmount"].ToString(), out salary);
 
-                list.Add(new SalaryPolicyLine() { EmployeeName = row["EmployeeName"].ToString(), EmployeeSalary = salary });
+                list.Add(new SalaryPolicyLine() { EmployeeID = Convert.ToInt32(row["PkEmployeeID"]), EmployeeName = row["EmployeeName"].ToString(), EmployeeSalary = salary });
             }
+
+            policyNumber = ChocosDb.ExecuteScalar(SPsName.Get_SalaryPolicy, string.Empty, 0, salaryPolicyId).ToString();
 
             return list;
         }
@@ -39,12 +41,12 @@ namespace ChMME.BLL
         /// </summary>
         /// <param name="policyNumber"></param>
         /// <param name="policyId">Requires while Amend New PolicyLine into Previous poliy (when add new employees)</param>
-        /// <param name="salaryPolicy"></param>
+        /// <param name="salaryPolicyXml"></param>
         /// <returns></returns>
-        public static bool SaveSalaryPaymentPolicy(string policyNumber, int policyId, string salaryPolicy)
+        public static bool SaveSalaryPaymentPolicy(string policyNumber, int policyId, string salaryPolicyXml)
         {
             int result = -1;
-            result = ChocosDb.ExecuteNonQuery(SPsName.Save_SalaryPolicy, policyNumber, policyId, salaryPolicy);
+            result = ChocosDb.ExecuteNonQuery(SPsName.Save_SalaryPolicy, policyNumber, policyId, salaryPolicyXml);
 
             return result > 0;
         }

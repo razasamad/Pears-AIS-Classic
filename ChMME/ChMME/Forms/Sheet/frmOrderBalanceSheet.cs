@@ -41,7 +41,8 @@ namespace ChMME
             }
 
             grdSearchResult.DataSource = OrderBusiness.GetOrderBalanceSheet(_ucPartyDesigns.SelectedKeyID);
-            grdSearchResult.AutoResizeColumns();
+            //grdSearchResult.AutoResizeColumns();
+            grdSearchResult.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
             if (grdSearchResult.Rows.Count > 0)
             {

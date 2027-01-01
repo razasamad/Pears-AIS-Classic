@@ -14,6 +14,7 @@ namespace ChMME
     public delegate void SaveRecord();
     public delegate void SearchRecord();
     public delegate void AddRecord();
+    public delegate void SyncRecord();
 
     static class Program
     {

@@ -9,6 +9,8 @@ namespace ChMME
 {
     public partial class frmEmployee : Form
     {
+        private frmSearch searchWindow;
+
         public frmEmployee()
         {
             InitializeComponent();
@@ -44,41 +46,40 @@ namespace ChMME
             {
                 Employee emp = new Employee();
 
-                //// update
-                //if (employeeBindingSource.Position > -1 && employeeBindingSource.Current != null)
-                //{
-                //    employeeBindingSource.EndEdit();
-                //    employeeBindingSource.Position = grdSearch.SelectedRows[0].Index;
-                //    DataRowView row = (DataRowView)employeeBindingSource.Current;
+                // update
+                if (employeeBindingSource.Position > -1 && employeeBindingSource.Current != null)
+                {
+                    employeeBindingSource.EndEdit();
+                    DataRowView row = (DataRowView)employeeBindingSource.Current;
 
-                //    emp.PkEmployeeId = Convert.ToInt32(row["PkEmployeeId"]);
-                //    emp.Contact = row["Contact"].ToString();
-                //    emp.Designation = designationComboBox.SelectedItem.ToString();
-                //    emp.Address = row["Address"].ToString();
-                //    emp.EmployeeCode = row["EmployeeCode"].ToString();
-                //    emp.EmployeeName = row["EmployeeName"].ToString();
-                //    emp.JoiningDate = DateTime.Parse(row["JoiningDate"].ToString());
-                //    emp.NIC = row["NIC"].ToString();
+                    emp.PkEmployeeId = searchWindow.SelectedKeyID;
+                    emp.Contact = row["Contact"].ToString();
+                    emp.Designation = designationComboBox.SelectedItem.ToString();
+                    emp.Address = row["Address"].ToString();
+                    emp.EmployeeCode = row["EmployeeCode"].ToString();
+                    emp.EmployeeName = row["EmployeeName"].ToString();
+                    emp.JoiningDate = DateTime.Parse(row["JoiningDate"].ToString());
+                    emp.NIC = row["NIC"].ToString();
 
-                //    if (EmployeeBusiness.SaveEmployee(emp))
-                //        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
-                //}
-                //// insert
-                //else
-                //{
-                emp.PkEmployeeId = -1;
+                    if (EmployeeBusiness.SaveEmployee(emp))
+                        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+                }
+                // insert
+                else
+                {
+                    emp.PkEmployeeId = -1;
 
-                emp.Contact = contactTextBox.Text;
-                emp.Designation = designationComboBox.SelectedItem.ToString();
-                emp.Address = addressTextBox.Text;
-                emp.EmployeeCode = employeeCodeTextBox.Text;
-                emp.EmployeeName = employeeNameTextBox.Text;
-                emp.JoiningDate = DateTime.Parse(joiningDateDateTimePicker.Text);
-                emp.NIC = nICTextBox.Text;
+                    emp.Contact = contactTextBox.Text;
+                    emp.Designation = designationComboBox.SelectedItem.ToString();
+                    emp.Address = addressTextBox.Text;
+                    emp.EmployeeCode = employeeCodeTextBox.Text;
+                    emp.EmployeeName = employeeNameTextBox.Text;
+                    emp.JoiningDate = DateTime.Parse(joiningDateDateTimePicker.Text);
+                    emp.NIC = nICTextBox.Text;
 
-                if (EmployeeBusiness.SaveEmployee(emp))
-                    MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
-                //}
+                    if (EmployeeBusiness.SaveEmployee(emp))
+                        MessageBox.Show(HelperFunction.GetMessageById(100), HelperFunction.GetMessageById(990));
+                }
             }
             catch (Exception exp)
             {
@@ -95,13 +96,15 @@ namespace ChMME
 
             try
             {
-                frmSearch searchWindow = new frmSearch("Employee", EmployeeBusiness.GetEmployees(-1, employeeCodeTextBox.Text, employeeNameTextBox.Text), BusinessGenerics.enmDBTable.Employee);
+                searchWindow = new frmSearch("Employee", EmployeeBusiness.GetEmployees(-1, employeeCodeTextBox.Text, employeeNameTextBox.Text), BusinessGenerics.enmDBTable.Employee);
                 searchWindow.ShowDialog();
 
 
                 // if any record is selected
                 if (searchWindow.SelectedKeyID > 0)
                 {
+                    _ucControlStrip.SetToUpdateMode();
+
                     employeeBindingSource.DataSource = searchWindow.DataSource;
                     employeeBindingSource.Position = searchWindow.SearchGrid.Grid.SelectedRows[0].Index;
                     designationComboBox.SelectedIndex = designationComboBox.Items.IndexOf(((DataRowView)employeeBindingSource.Current)["Designation"]);
@@ -110,6 +113,7 @@ namespace ChMME
             catch (Exception exp)
             {
                 MessageBox.Show(exp.Message);
+                _ucControlStrip.AllowToMaintainControlStatus();
             }
         }
         #endregion
